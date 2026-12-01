@@ -1,0 +1,419 @@
+{
+  "spu_version": "0.9.3b0",
+  "gpu_indices": [
+    0,
+    1,
+    2
+  ],
+  "gpus": [
+    "Tesla V100-SXM2-32GB",
+    "Tesla V100-SXM2-32GB",
+    "Tesla V100-SXM2-32GB"
+  ],
+  "steps": 10,
+  "checkpoint_sha256": "192e8257ae9e8f796f764630f4a488a6a16d1461762d62b49ef7405df951a283",
+  "runtime_config": {
+    "protocol": "ABY3",
+    "field": "FM64",
+    "enable_pphlo_profile": false,
+    "enable_hal_profile": false,
+    "fxp_exp_mode": 1,
+    "max_concurrency": 16
+  },
+  "cuda_calls": null,
+  "samples": [
+    {
+      "e2e_ms": 120545.320265,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.93719482421875,
+      "mean_abs_logit_error": 0.23244240880012512,
+      "vm_ms": 100203.717492,
+      "rank_vm_windows_ns": [
+        [
+          11776974210829,
+          11877177535381
+        ],
+        [
+          11776974488174,
+          11877176218472
+        ],
+        [
+          11776973817889,
+          11877176420832
+        ]
+      ],
+      "batch": 1,
+      "warmup": true
+    },
+    {
+      "e2e_ms": 105482.154359,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9455718994140625,
+      "mean_abs_logit_error": 0.23692840337753296,
+      "vm_ms": 100270.601381,
+      "rank_vm_windows_ns": [
+        [
+          11882402497053,
+          11982672741995
+        ],
+        [
+          11882402795826,
+          11982672764942
+        ],
+        [
+          11882402163561,
+          11982672578714
+        ]
+      ],
+      "batch": 2,
+      "warmup": true
+    },
+    {
+      "e2e_ms": 105224.94079,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.93585205078125,
+      "mean_abs_logit_error": 0.23807410895824432,
+      "vm_ms": 100258.089619,
+      "rank_vm_windows_ns": [
+        [
+          11987654127432,
+          12087911161123
+        ],
+        [
+          11987653479000,
+          12087910904735
+        ],
+        [
+          11987653369794,
+          12087911459413
+        ]
+      ],
+      "batch": 3,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 105746.301671,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9349822998046875,
+      "mean_abs_logit_error": 0.23515014350414276,
+      "vm_ms": 100736.926686,
+      "rank_vm_windows_ns": [
+        [
+          12092920396675,
+          12193657105430
+        ],
+        [
+          12092920297160,
+          12193657048237
+        ],
+        [
+          12092920490153,
+          12193657223846
+        ]
+      ],
+      "batch": 4,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 105758.016406,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9335479736328125,
+      "mean_abs_logit_error": 0.24516025185585022,
+      "vm_ms": 100777.900171,
+      "rank_vm_windows_ns": [
+        [
+          12198650390998,
+          12299406940628
+        ],
+        [
+          12198650419689,
+          12299428260731
+        ],
+        [
+          12198650360560,
+          12299428050967
+        ]
+      ],
+      "batch": 5,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 105063.543577,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9530563354492188,
+      "mean_abs_logit_error": 0.23413270711898804,
+      "vm_ms": 100182.73692,
+      "rank_vm_windows_ns": [
+        [
+          12304322053760,
+          12404504585641
+        ],
+        [
+          12304322031323,
+          12404504768243
+        ],
+        [
+          12304322731788,
+          12404504437199
+        ]
+      ],
+      "batch": 6,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 104964.282455,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9422607421875,
+      "mean_abs_logit_error": 0.23946911096572876,
+      "vm_ms": 100020.493198,
+      "rank_vm_windows_ns": [
+        [
+          12409439746222,
+          12509459138091
+        ],
+        [
+          12409439163245,
+          12509459656443
+        ],
+        [
+          12409439356424,
+          12509459164079
+        ]
+      ],
+      "batch": 7,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 104758.431507,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.9238433837890625,
+      "mean_abs_logit_error": 0.2391861528158188,
+      "vm_ms": 99801.619338,
+      "rank_vm_windows_ns": [
+        [
+          12514438512020,
+          12614239525622
+        ],
+        [
+          12514438526031,
+          12614239974618
+        ],
+        [
+          12514438355280,
+          12614239895080
+        ]
+      ],
+      "batch": 8,
+      "warmup": false
+    },
+    {
+      "e2e_ms": 103254.276775,
+      "ids": [
+        40,
+        2883,
+        6155,
+        351,
+        616,
+        13779,
+        3290,
+        11,
+        475,
+        314,
+        1101,
+        407,
+        1654,
+        611,
+        314,
+        1183,
+        1683
+      ],
+      "new_token_matches": 10,
+      "max_abs_logit_error": 0.955780029296875,
+      "mean_abs_logit_error": 0.24016514420509338,
+      "vm_ms": 98560.581877,
+      "rank_vm_windows_ns": [
+        [
+          12618906662267,
+          12717466851518
+        ],
+        [
+          12618906865826,
+          12717467244144
+        ],
+        [
+          12618907327611,
+          12717466490230
+        ]
+      ],
+      "batch": 9,
+      "warmup": false
+    }
+  ],
+  "prompt": "I enjoy walking with my cute dog",
+  "batch_size": 1,
+  "kv_cache": false,
+  "warmups": 2,
+  "formal_batches": 7,
+  "placement": "One SPU party per Docker container and V100; input shares in host memory.",
+  "timing": "Same-host CLOCK_MONOTONIC from earliest Runtime.run entry after all three ranks have installed inputs to latest Runtime.run return. Initial share transfer, runtime infeed, outfeed and final reconstruction excluded. In-protocol transfers included.",
+  "summary": {
+    "p50_vm_ms": 100182.73692,
+    "p95_vm_ms": 100765.6081255,
+    "percentile_method": "linear",
+    "max_abs_logit_error": 0.955780029296875,
+    "new_token_matches": 70,
+    "new_tokens_checked": 70
+  }
+}

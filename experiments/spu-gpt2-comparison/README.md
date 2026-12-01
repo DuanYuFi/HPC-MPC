@@ -99,3 +99,16 @@ PYTHONPATH="$cuda_work/python" LD_LIBRARY_PATH="$CUDA_HOME/lib64" \
 - [spu_cuda.py](spu_cuda.py)：SPU CUDA 密态测量脚本
 - [spu-0.9.3b0-volta.patch](spu-0.9.3b0-volta.patch)：SPU 0.9.3b0 Volta 构建补丁
 - [results.json](results.json) / [spu-cuda-results.json](spu-cuda-results.json)：逐批输出、误差、显存与 CUDA 调用记录
+
+## Table 4 的 SPU 密态协议窗口
+
+[逐批结果](table4-results.json)记录了两批预热、七批正式推理的三方单调时钟时间戳、生成 token 和末步 logits 误差。SPU 0.9.3b0 的三方分别在独立容器中使用一张 V100，份额驻留在主机内存。权重与固定提示词在预热前分享一次。每批三方将份额装入运行时并同步，然后从最早进入 `Runtime.run` 计到最晚返回。这个窗口包含协议内通信及 CUDA 算子的主机与设备间传输。最终输出在窗口外重构并与明文参考比对。摘要取后七条 `vm_ms` 的中位数和线性插值 P95，`e2e_ms` 仅供诊断。
+
+在配置相同的阿里云执行机上，从仓库根目录将以下文件复制到独立目录运行。启动脚本沿用本机已有的 CUDA SPU 构建、Python 环境、checkpoint 和 GPU 镜像。每次运行使用一个新目录。
+
+```bash
+suite=$(mktemp -d /root/projects/spu-table4.XXXXXX)
+exp=experiments/spu-gpt2-comparison
+cp "$exp"/{benchmark.py,spu_cuda.py,table4.patch,table4-run.sh} "$suite/"
+(cd "$suite" && patch -p1 < table4.patch && bash table4-run.sh)
+```
