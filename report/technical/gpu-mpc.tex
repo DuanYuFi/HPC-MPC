@@ -36,7 +36,7 @@
 \titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{2pt}
 \captionsetup{font=small,labelfont={sf,bf},labelsep=period,skip=6pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily GPU-MPC}
+\fancyhead[L]{\footnotesize\sffamily HPC-MPC}
 \fancyhead[R]{\footnotesize\sffamily\nouppercase{\leftmark}}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \fancyfoot[C]{\small\thepage}
@@ -47,26 +47,26 @@
 \renewcommand{\topfraction}{.90}
 \renewcommand{\bottomfraction}{.80}
 \renewcommand{\textfraction}{.08}
-\hypersetup{pdftitle={GPU-MPC for Private GPT-2 Inference with One NVLink GPU per Party},pdfsubject={GPU-MPC technical report}}
+\hypersetup{pdftitle={HPC-MPC for Private GPT-2 Inference with One NVLink GPU per Party},pdfsubject={HPC-MPC technical report}}
 \begin{document}
 \thispagestyle{plain}
-{\sffamily\fontsize{24}{26}\selectfont\bfseries GPU-MPC for Private GPT-2 Inference with One NVLink GPU per Party\par}
+{\sffamily\fontsize{24}{26}\selectfont\bfseries HPC-MPC for Private GPT-2 Inference with One NVLink GPU per Party\par}
 \vspace{3pt}
-{\sffamily GPU-MPC technical report\enspace\textbar\enspace December 2026\par}
+{\sffamily HPC-MPC technical report\enspace\textbar\enspace December 2026\par}
 \vspace{5pt}\hrule\vspace{4pt}
 \begingroup\small\tableofcontents\endgroup
 \vspace{9pt}\hrule\vspace{6pt}
-{\itshape GPU-MPC runs private GPT-2 inference with three parties on three NVLink-connected V100 GPUs using replicated secret sharing under a trusted single-host, semi-honest single-corruption model. Benchmarks compare GPU-MPC against a single-GPU PyTorch FP32 baseline under one GPU-resident timing boundary. Both start with weights and inputs resident on device (tensors or replicated shares) and end with CPU-readable logits on host, including resident copies, host transfer, and GPU-MPC's fresh PRG masks. Measured median latency spans $44.60\times$--$50.24\times$ single-GPU PyTorch for synthetic single-forward GPT-2 Small, Medium, and Large, and $45.58\times$ for separately measured pretrained Small ten-step decoding.\par}
+{\itshape HPC-MPC runs private GPT-2 inference with three parties on three NVLink-connected V100 GPUs using replicated secret sharing under a trusted single-host, semi-honest single-corruption model. Benchmarks compare HPC-MPC against a single-GPU PyTorch FP32 baseline under one GPU-resident timing boundary. Both start with weights and inputs resident on device (tensors or replicated shares) and end with CPU-readable logits on host, including resident copies, host transfer, and HPC-MPC's fresh PRG masks. Measured median latency spans $44.60\times$--$50.24\times$ single-GPU PyTorch for synthetic single-forward GPT-2 Small, Medium, and Large, and $45.58\times$ for separately measured pretrained Small ten-step decoding.\par}
 
 \section{Introduction}
 
-Serving a proprietary model on sensitive queries creates a direct conflict between two distrusting stakeholders. The model owner wants to protect its parameters, while the data owner cannot expose private inputs in plaintext. GPU-MPC studies interactive three-party secure transformer inference across logical parties P1, P2, and P3 (internal ranks 0, 1, and 2), where P1 owns the weights, P2 supplies the inputs and receives the output, and P3 assists. Three-party secret sharing trades communication rounds for lightweight ring arithmetic. Systems such as FlashProve \cite{flashprove} answer a different question by verifying model execution rather than keeping inputs and weights private during inference.
+Serving a proprietary model on sensitive queries creates a direct conflict between two distrusting stakeholders. The model owner wants to protect its parameters, while the data owner cannot expose private inputs in plaintext. HPC-MPC studies interactive three-party secure transformer inference across logical parties P1, P2, and P3 (internal ranks 0, 1, and 2), where P1 owns the weights, P2 supplies the inputs and receives the output, and P3 assists. Three-party secret sharing trades communication rounds for lightweight ring arithmetic. Systems such as FlashProve \cite{flashprove} answer a different question by verifying model execution rather than keeping inputs and weights private during inference.
 
 This report asks how closely co-located GPU execution brings three-party private transformer inference to a PyTorch plaintext baseline when each party uses one matching GPU. Under one GPU-resident latency boundary, the evaluation separates synthetic single-forward GPT-2 Small, Medium, and Large at batch~2, length~8 (Table~\ref{tab:resident-forward}) from pretrained GPT-2 Small ten-step decoding at batch~1 without KV-cache. These workloads differ in model state, batch shape, decode depth, and copy plan rather than timing definition.
 
 \section{Overview}
 
-GPU-MPC adopts the three-party honest-majority setup against one semi-honest corruption using ABY3 replicated secret sharing \cite{aby3}. Each ring value splits into three additive shares modulo $2^k$, and each of P1, P2, and P3 holds two shares while missing the third. To share an input $x$ on the mainline path, its owner samples one pseudorandom mask $r$ and forms $(r, x - r, 0)$, rotated by owner role. The owner keeps $(r, x - r)$, while each non-owner receives a public zero alongside one random-looking component, either the mask $r$ or the masked share $x - r$.
+HPC-MPC adopts the three-party honest-majority setup against one semi-honest corruption using ABY3 replicated secret sharing \cite{aby3}. Each ring value splits into three additive shares modulo $2^k$, and each of P1, P2, and P3 holds two shares while missing the third. To share an input $x$ on the mainline path, its owner samples one pseudorandom mask $r$ and forms $(r, x - r, 0)$, rotated by owner role. The owner keeps $(r, x - r)$, while each non-owner receives a public zero alongside one random-looking component, either the mask $r$ or the masked share $x - r$.
 
 Because neither non-owner holds the complementary component needed to cancel $r$, that initial sharing alone hides $x$ from each non-owner. This example illustrates only input sharing rather than full execution security. At the protocol level, ABY3 targets conditional privacy so that a prescribed semi-honest participant's view reveals nothing beyond its own inputs, allowable public information, and authorized outputs, whereas the concrete implementation lacks a full simulation proof.
 
@@ -74,7 +74,7 @@ Because replicated share multiplication needs only a few local ring operations a
 
 Co-location also defines an explicit trust boundary. Running on one host places the NVIDIA and CUDA drivers, host operating system, administrators, and control fabric inside the trusted computing base. Although each worker executes on one GPU and exports handles only for dedicated peer mailboxes, the evaluated container deployment authorizes all three physical GPUs per container and relies on semi-honest worker cooperation rather than hardware per-device isolation.
 
-Machine learning requires fractional values, whereas three-party ring protocols operate modulo $2^k$. GPU-MPC adopts the FM64 fixed-point encoding, scaling each finite in-range real input by $2^f$ and truncating toward zero before sharing while saturating values outside its comparison-safe interval. Our experiments use \texttt{FM64/fxp18} ($f = 18$), while an illustrative scale of $f = 10$ ($2^{10} = 1024$) demonstrates rescaling cleanly.
+Machine learning requires fractional values, whereas three-party ring protocols operate modulo $2^k$. HPC-MPC adopts the FM64 fixed-point encoding, scaling each finite in-range real input by $2^f$ and truncating toward zero before sharing while saturating values outside its comparison-safe interval. Our experiments use \texttt{FM64/fxp18} ($f = 18$), while an illustrative scale of $f = 10$ ($2^{10} = 1024$) demonstrates rescaling cleanly.
 
 Because multiplying two $2^f$-scaled integers squares the scale from $2^f$ to $2^{2f}$ (doubling the number of fractional bits), encoding $x = 1.5$ and $y = 0.5$ yields $\hat{x} = 1536$ and $\hat{y} = 512$, whose exact integer product $786432 = 768 \cdot 2^{10}$ carries the squared scale $2^{20}$ and divides cleanly by $2^{10}$ to $768$, representing $0.75$. Writing $\langle \cdot \rangle$ for replicated shares across P1, P2, and P3, fixed-point multiplication forms the product of shares and applies bounded probabilistic truncation $\mathrm{TruncPrSp}_f$ to shift right by $f$ bits,
 \begin{equation}
@@ -92,7 +92,7 @@ Even with graph replay, dependent rounds on small tensors pay peer transfer late
 
 \subsection{Overall design}
 
-GPU-MPC splits secure inference into an offline compiler, \texttt{mc}, and a lean GPU runtime, \texttt{me}.
+HPC-MPC splits secure inference into an offline compiler, \texttt{mc}, and a lean GPU runtime, \texttt{me}.
 Ahead-of-time compilation emits three rank-specific execution plans, leaving runtime workers with no MLIR or compiler dependency.
 A standard deployment places three containerized workers on one host with one GPU each.
 The public party labels P1, P2, and P3 map to internal ranks 0, 1, and 2.
@@ -168,7 +168,7 @@ All GPT-2 benchmarks in this report use the GPU-resident path, where each worker
   % Shared runtime caption bar
   \node[font=\scriptsize, text=ink] at (7.525, -1.24) {\textbf{Runtime (\texttt{me}), single trusted host} --- persistent arena, pinned staging, one serial CUDA graph per worker};
 \end{tikzpicture}
-\caption{Architecture of GPU-MPC from offline compilation in \texttt{mc} through three relocatable rank plans to concurrent GPU execution in \texttt{me} across P1, P2, and P3 on a single trusted host.}
+\caption{Architecture of HPC-MPC from offline compilation in \texttt{mc} through three relocatable rank plans to concurrent GPU execution in \texttt{me} across P1, P2, and P3 on a single trusted host.}
 \label{fig:architecture}
 \end{figure}
 
@@ -211,7 +211,7 @@ Arena reuse, the mailbox handshake and transport route selection, protocol appro
 \FloatBarrier
 \section{Optimizations}\label{sec:opt}
 
-GPU-MPC latency is shaped by launch overhead, nonlinear protocol communication, and mask generation rather than raw arithmetic alone. Each optimization below targets one of these costs in plans compiled by \texttt{mc} and executed by \texttt{me}.
+HPC-MPC latency is shaped by launch overhead, nonlinear protocol communication, and mask generation rather than raw arithmetic alone. Each optimization below targets one of these costs in plans compiled by \texttt{mc} and executed by \texttt{me}.
 
 \subsection{GPU Scheduling and Communication}\label{sec:opt-sched}
 
@@ -268,7 +268,7 @@ While ring multiplication itself requires only the single exchange of Equation~(
 
 Default \texttt{TruncPrSp}, following Dalskov, Escudero, and Keller's ring truncation~\cite{truncation}, assumes signed pre-truncation inputs in $[-2^{62}, 2^{62})$. It adds a public bias, rotates a compile-time helper for pairwise mask corrections, opens the masked sum between two computing parties, and corrects carry and bias. Its adjacent stochastic rounding property applies at that truncation only within $[-2^{62}, 2^{62})$, without automatic range proofs or a general accuracy guarantee.
 
-For private token indexing in GPT-2 inference (public model graph and tensor shapes, private weights and token IDs), GPU-MPC adopts a MAESTRO-style masked one-hot lookup~\cite{maestro}. Out-of-range token IDs are first replaced on secret shares by a single out-of-table sentinel within a padded power-of-two domain, while valid IDs remain unchanged.
+For private token indexing in GPT-2 inference (public model graph and tensor shapes, private weights and token IDs), HPC-MPC adopts a MAESTRO-style masked one-hot lookup~\cite{maestro}. Out-of-range token IDs are first replaced on secret shares by a single out-of-table sentinel within a padded power-of-two domain, while valid IDs remain unchanged.
 
 The protocol then rotates a public unit vector by a fresh secret $r$, opens the masked index $(i - r)$ modulo the padded power of two, aligns locally, crops the indicator to the vocabulary size, and multiplies secretly against the embedding table. Because the sentinel falls in the cropped padding region, its cropped indicator is all zeros and reproduces ordinary zero-row behavior without revealing which invalid ID occurred or running vocabulary-wide equality checks, while still processing full rows.
 
@@ -310,7 +310,7 @@ Pair Unix sockets carry only VMM file descriptors and rounded sizes rather than 
 \begin{table}[H]
 \centering
 \small
-\caption{Security boundary of the evaluated three-container GPU-MPC deployment.}
+\caption{Security boundary of the evaluated three-container HPC-MPC deployment.}
 \label{tab:security-boundary}
 \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -331,7 +331,7 @@ Repository acceptance checks verify six-direction 16\,MiB container transfers, s
 \FloatBarrier
 \section{Experimental results}\label{sec:evaluation}
 
-Three-container GPU-MPC evaluations target one Alibaba Cloud NVLink V100-SXM2 32\,GiB server (one executing GPU per party), alongside single-GPU plaintext baselines on the same host~\cite{hostdata,resdata}, with archived ten-step operator profiles and V100/A100 AES validation~\cite{profiledata,aesdata}. All GPT-2 benchmarks share one GPU-resident end-to-end wall-clock definition on the common monotonic clock, without summing per-party times. Although production \texttt{me} supports a raw-host request path, benchmark workers begin from each party's pre-positioned replicated input and weight shares on device. Timing starts at the minimum rank start across all three workers (P1, P2, and P3) and ends when P2 holds complete CPU-readable decoded logits in host RAM, excluding raw host input and weight construction, staging, H2D upload, encoding, and initial sharing while keeping resident D2D share copies, fresh PRG mask generation and exchange (without cross-batch prefetch), protocol execution, reconstruction, decoding, and terminal D2H transfer inside the measured interval.
+Three-container HPC-MPC evaluations target one Alibaba Cloud NVLink V100-SXM2 32\,GiB server (one executing GPU per party), alongside single-GPU plaintext baselines on the same host~\cite{hostdata,resdata}, with archived ten-step operator profiles and V100/A100 AES validation~\cite{profiledata,aesdata}. All GPT-2 benchmarks share one GPU-resident end-to-end wall-clock definition on the common monotonic clock, without summing per-party times. Although production \texttt{me} supports a raw-host request path, benchmark workers begin from each party's pre-positioned replicated input and weight shares on device. Timing starts at the minimum rank start across all three workers (P1, P2, and P3) and ends when P2 holds complete CPU-readable decoded logits in host RAM, excluding raw host input and weight construction, staging, H2D upload, encoding, and initial sharing while keeping resident D2D share copies, fresh PRG mask generation and exchange (without cross-batch prefetch), protocol execution, reconstruction, decoding, and terminal D2H transfer inside the measured interval.
 
 The single-GPU PyTorch FP32 baseline mirrors this boundary by holding model weights and the selected input resident on device before timing while including the final complete host logits, omitting file I/O, setup, compilation, and checks. The two subsections below separate standalone synthetic single-forward GPT-2 Small/Medium/Large from pretrained ten-step GPT-2 Small decoding because they evaluate different workloads under this same start and end convention. A deployment with resident weights and fresh per-request host prompts was not directly measured, and no separate prompt-sharing stage was timed to add directly to resident latency.
 
@@ -345,13 +345,13 @@ Under the eager-copy resident plan, GPT-2 Large exhausted device memory on the 3
 
 \begin{table}[H]
 \centering
-\caption{Matched three-container GPU-MPC (first-use bitsliced) versus single-GPU PyTorch FP32 single-forward inference on Alibaba Cloud NVLink V100-SXM2 (32\,GiB), batch size 2, sequence length 8, synthetic weights (\texttt{seed=63}), two alternating preloaded token batches (2 prewarm, 20 formal batches; all $804{,}112$ FP32 logits checked per batch)~\cite{hostdata}.}
+\caption{Matched three-container HPC-MPC (first-use bitsliced) versus single-GPU PyTorch FP32 single-forward inference on Alibaba Cloud NVLink V100-SXM2 (32\,GiB), batch size 2, sequence length 8, synthetic weights (\texttt{seed=63}), two alternating preloaded token batches (2 prewarm, 20 formal batches; all $804{,}112$ FP32 logits checked per batch)~\cite{hostdata}.}
 \label{tab:resident-forward}
 \small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{PyTorch FP32 (ms)} & \multicolumn{2}{c}{GPU-MPC (ms)} & \multicolumn{1}{c}{MPC / PyTorch} & \multicolumn{1}{c}{Max abs.} & \multicolumn{1}{c}{Top-1} \\
+ & \multicolumn{2}{c}{PyTorch FP32 (ms)} & \multicolumn{2}{c}{HPC-MPC (ms)} & \multicolumn{1}{c}{MPC / PyTorch} & \multicolumn{1}{c}{Max abs.} & \multicolumn{1}{c}{Top-1} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Model & P50 & P95 & P50 & P95 & \multicolumn{1}{c}{P50 ratio} & \multicolumn{1}{c}{error} & \multicolumn{1}{c}{(/320)} \\
 \midrule
@@ -362,7 +362,7 @@ Large (36L)  & 30.11 & 30.27 & 1{,}513.05 & 1{,}513.41 & $50.24\times$ & 0.0171 
 \end{tabular}
 \end{table}
 
-Across the three matched sizes, first-use bitsliced GPU-MPC spans $44.60\times$--$50.24\times$ PyTorch FP32 P50 latency with tight P95 tail dispersion across all 20 formal batches (Table~\ref{tab:resident-forward}). Separately sampled at 200\,ms intervals, peak device memory (the maximum among the three GPU-MPC GPUs, not single-GPU plaintext) reaches $5{,}130$\,MiB on Small, $11{,}508$\,MiB on Medium, and $21{,}768$\,MiB on Large. All 20/20 formal batches per size passed full-logit verification over $804{,}112$ FP32 outputs per request, with bounded maximum absolute error of $0.0142$--$0.0182$ and argmax top-1 agreement on $320/320$ (Small), $309/320$ (Medium), and $320/320$ (Large) token positions ($20 \times 2 \times 8$); because these runs use synthetic weights and two alternating token batches, they establish numerical agreement only within this synthetic scope and do not establish real-prompt accuracy.
+Across the three matched sizes, first-use bitsliced HPC-MPC spans $44.60\times$--$50.24\times$ PyTorch FP32 P50 latency with tight P95 tail dispersion across all 20 formal batches (Table~\ref{tab:resident-forward}). Separately sampled at 200\,ms intervals, peak device memory (the maximum among the three HPC-MPC GPUs, not single-GPU plaintext) reaches $5{,}130$\,MiB on Small, $11{,}508$\,MiB on Medium, and $21{,}768$\,MiB on Large. All 20/20 formal batches per size passed full-logit verification over $804{,}112$ FP32 outputs per request, with bounded maximum absolute error of $0.0142$--$0.0182$ and argmax top-1 agreement on $320/320$ (Small), $309/320$ (Medium), and $320/320$ (Large) token positions ($20 \times 2 \times 8$); because these runs use synthetic weights and two alternating token batches, they establish numerical agreement only within this synthetic scope and do not establish real-prompt accuracy.
 
 \paragraph{Single-Forward Stage Breakdown.}
 Table~\ref{tab:single-forward-breakdown} profiles one synthetic batch-$2\times 8$ forward pass on Small and Medium in three NVLink V100 Docker containers using the original eager resident-copy plan~\cite{hostdata}, BOLT, TruncPrSp, hybrid VMM, and paired bitsliced AES (2 warmup, 20 formal runs). Stock and instrumented wall medians cross-check closely (433.22 vs.\ 433.23\,ms on Small; 905.76 vs.\ 905.61\,ms on Medium; all 20/20 runs pass with max absolute error $\le 0.0170$).
@@ -413,13 +413,13 @@ A December 2026 run evaluates pretrained GPT-2 Small (124M) from one Flax checkp
 
 Timed work runs from the earliest party's batch start across D2D share copies, fresh PRG mask generation and exchange without prefetch, ten-step protocol execution, reconstruction, decoding, and D2H transfer until P2 holds all 17 token IDs and final $[1,16,50257]$ FP32 logits ready in host RAM. This resident \texttt{mc}/\texttt{me} patch and bitsliced AES overlay are experimental, not mainline defaults, and no resident secure SPU figure exists because SPU 0.9.3b0 keeps shares on the host.
 
-Table~\ref{tab:resident-decode} compares single-GPU FP32 baselines (20 formal batches each on GPU 0) with scalar and bitsliced three-container GPU-MPC (7 formal records each, PRG-boundary events only), all after 2 warmups~\cite{resdata,aesdata}. Relative to the primary PyTorch FP32 baseline (native gather), GPU-MPC runs at 72.86$\times$ with scalar AES and 45.58$\times$ with bitsliced AES, compared with 2.04$\times$ and 1.27$\times$ against the slower SPU-example Flax/JAX FP32 path. Matching tokens (200/200 per FP32 backend, and 70/70 per MPC variant from seven repetitions of the same ten new tokens on that fixed prompt) reflect repeating one prompt rather than multi-prompt accuracy, perplexity, or KV-cached throughput. An independent 20-batch scalar run measured 6,674.75/6,679.32\,ms (P50/P95) and 0.34259 max error and stays separate~\cite{resdata}.
+Table~\ref{tab:resident-decode} compares single-GPU FP32 baselines (20 formal batches each on GPU 0) with scalar and bitsliced three-container HPC-MPC (7 formal records each, PRG-boundary events only), all after 2 warmups~\cite{resdata,aesdata}. Relative to the primary PyTorch FP32 baseline (native gather), HPC-MPC runs at 72.86$\times$ with scalar AES and 45.58$\times$ with bitsliced AES, compared with 2.04$\times$ and 1.27$\times$ against the slower SPU-example Flax/JAX FP32 path. Matching tokens (200/200 per FP32 backend, and 70/70 per MPC variant from seven repetitions of the same ten new tokens on that fixed prompt) reflect repeating one prompt rather than multi-prompt accuracy, perplexity, or KV-cached throughput. An independent 20-batch scalar run measured 6,674.75/6,679.32\,ms (P50/P95) and 0.34259 max error and stays separate~\cite{resdata}.
 
 \begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\caption{Resident-weight ten-step greedy GPT-2 Small (124M) decoding on one fixed prompt (batch 1, no KV-cache, 2 warmups, 1 GPU for FP32, 3 GPUs for GPU-MPC, no cross-batch prefetch)~\cite{resdata,aesdata}.}
+\caption{Resident-weight ten-step greedy GPT-2 Small (124M) decoding on one fixed prompt (batch 1, no KV-cache, 2 warmups, 1 GPU for FP32, 3 GPUs for HPC-MPC, no cross-batch prefetch)~\cite{resdata,aesdata}.}
 \label{tab:resident-decode}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -433,8 +433,8 @@ Table~\ref{tab:resident-decode} compares single-GPU FP32 baselines (20 formal ba
 \midrule
 PyTorch FP32         & 20 &   91.61 / 91.72   & --            & --           & $8.0109\times 10^{-5}$ & 200/200 \\
 SPU-ex.\ Flax FP32   & 20 & 3277.23 / 3403.99 & --            & --           & $6.1035\times 10^{-5}$ & 200/200 \\
-GPU-MPC scalar AES   &  7 & 6674.18 / 6674.96 & 72.86$\times$ & 2.04$\times$ & 0.32414                &  70/70  \\
-GPU-MPC bitsliced AES&  7 & 4175.50 / 4176.54 & 45.58$\times$ & 1.27$\times$ & 0.33014                &  70/70  \\
+HPC-MPC scalar AES   &  7 & 6674.18 / 6674.96 & 72.86$\times$ & 2.04$\times$ & 0.32414                &  70/70  \\
+HPC-MPC bitsliced AES&  7 & 4175.50 / 4176.54 & 45.58$\times$ & 1.27$\times$ & 0.33014                &  70/70  \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -534,12 +534,12 @@ Evaluated scope covers only short-context GPT-2 inference under topology-specifi
 
 \bibitem{nvaccess} NVIDIA Corporation, \textit{NVIDIA Container Toolkit, GPU Enumeration}, \url{https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html#gpu-enumeration}.
 
-\bibitem{hostdata} GPU-MPC. Resident single-forward synthetic GPT-2 raw measurement records, \path{RESULTS.md}, and first-use plan audit under \path{experiments/resident-gpt2/single-forward/}.
+\bibitem{hostdata} HPC-MPC. Resident single-forward synthetic GPT-2 raw measurement records, \path{RESULTS.md}, and first-use plan audit under \path{experiments/resident-gpt2/single-forward/}.
 
-\bibitem{resdata} GPU-MPC. Resident GPT-2 Small ten-step decode. \path{experiments/resident-gpt2/}, files \path{torch.json}, \path{flax.json}, \path{mpc.json}, and \path{bitsliced/results.json}.
+\bibitem{resdata} HPC-MPC. Resident GPT-2 Small ten-step decode. \path{experiments/resident-gpt2/}, files \path{torch.json}, \path{flax.json}, \path{mpc.json}, and \path{bitsliced/results.json}.
 
-\bibitem{profiledata} GPU-MPC. Resident GPT-2 Small per-operator event intervals, medians, and plaintext profiles. \path{experiments/AES-Bitsliced-Opt/operator-summary.json}, \path{experiments/AES-Bitsliced-Opt/stages.tsv.gz}, and \path{experiments/resident-gpt2/profile/}.
+\bibitem{profiledata} HPC-MPC. Resident GPT-2 Small per-operator event intervals, medians, and plaintext profiles. \path{experiments/AES-Bitsliced-Opt/operator-summary.json}, \path{experiments/AES-Bitsliced-Opt/stages.tsv.gz}, and \path{experiments/resident-gpt2/profile/}.
 
-\bibitem{aesdata} GPU-MPC. Matched AES implementations and round-elision diagnostic. \path{experiments/AES-Bitsliced-Opt/README.md} and \path{experiments/resident-gpt2/profile/prg-aes-rounds.json}.
+\bibitem{aesdata} HPC-MPC. Matched AES implementations and round-elision diagnostic. \path{experiments/AES-Bitsliced-Opt/README.md} and \path{experiments/resident-gpt2/profile/prg-aes-rounds.json}.
 \end{thebibliography}
 \end{document}

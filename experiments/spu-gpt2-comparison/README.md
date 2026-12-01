@@ -2,16 +2,16 @@
 
 2026-11-30，阿里云三张 Tesla V100-SXM2 32 GiB，GPU 0/1/2，0↔1、0↔2 为 NV1，1↔2 为 NV2。三个后端使用相同的 GPT-2 Small checkpoint 和 7-token prompt，无 KV cache，贪心生成 10 个 token，比较 17 个 token ID 和末步完整 logits。
 
-- 该次 GPU-MPC 实验使用三方 ABY3/FM64，每批生成 PRG 掩码。P1 持有权重，P2 持有输入并接收输出。20 个正式批次的 200 个新 token 均与明文一致，最大 logits 绝对误差为 0.33067。三卡最高采样显存为 30,618 MiB（250 ms 间隔）。[GPU-MPC 和明文的验证记录](results.json)
+- 该次 HPC-MPC 实验使用三方 ABY3/FM64，每批生成 PRG 掩码。P1 持有权重，P2 持有输入并接收输出。20 个正式批次的 200 个新 token 均与明文一致，最大 logits 绝对误差为 0.33067。三卡最高采样显存为 30,618 MiB（250 ms 间隔）。[HPC-MPC 和明文的验证记录](results.json)
 - SPU 0.9.3b0 CUDA 使用两个 PYU 持有输入和权重，三方执行 ABY3/FM64，驱动端重构。保持 `fxp_exp_mode=1` 和 16 个计算线程，正式批每方有 291 次 CUDA `MatMulAA` 调用。预热和正式批的 10 个新 token 均与明文一致，正式批末步 logits 最大和平均绝对误差为 0.93577 和 0.23741。三卡最高采样显存为 1,200 MiB（500 ms 间隔）。此版本的份额驻留在主机。[SPU 验证与派发记录](spu-cuda-results.json)
 
-Flax/JAX、PyTorch 和 GPU-MPC 的同口径显存驻留时间见[十步解码实验](../resident-gpt2/README.md)。以下命令保留用于构建旧版执行器、准备 checkpoint 和复现数值校验。
+Flax/JAX、PyTorch 和 HPC-MPC 的同口径显存驻留时间见[十步解码实验](../resident-gpt2/README.md)。以下命令保留用于构建旧版执行器、准备 checkpoint 和复现数值校验。
 
 ## 历史校验复现
 
-以下命令均从仓库根目录执行。准备数值参考使用当前版本的 `benchmark.py fixture`。历史 GPU-MPC 运行需要当时的编译器与 worker。需先按安装说明准备 `build/mc-venv`、Bazel 6.5.0 和 CUDA 执行器。明文命令使用本地 CUDA 12，需在库搜索路径中提供与 JAX 兼容的 CUDA 和 cuDNN（阿里云实测复用了 `~/.venvs/gpu-mpc` 中的 NVIDIA 库）。[根目录安装说明](../../README.md#安装方法)
+以下命令均从仓库根目录执行。准备数值参考使用当前版本的 `benchmark.py fixture`。历史 HPC-MPC 运行需要当时的编译器与 worker。需先按安装说明准备 `build/mc-venv`、Bazel 6.5.0 和 CUDA 执行器。明文命令使用本地 CUDA 12，需在库搜索路径中提供与 JAX 兼容的 CUDA 和 cuDNN（阿里云实测复用了 `~/.venvs/gpu-mpc` 中的 NVIDIA 库）。[根目录安装说明](../../README.md#安装方法)
 
-### 1. 明文（Flax/JAX）与 GPU-MPC
+### 1. 明文（Flax/JAX）与 HPC-MPC
 
 ```bash
 root=$PWD
@@ -51,7 +51,7 @@ env -u VIRTUAL_ENV ./src/mc "$exp/generate.py" --protocol aby3 -o "$work/generat
 "$py" "$exp/benchmark.py" mpc "$work" --batches 22
 ```
 
-历史脚本将 GPU-MPC 的执行记录与 `validation.json` 写入 `$work`，默认使用物理卡 0、1、2，前两批为预热。
+历史脚本将 HPC-MPC 的执行记录与 `validation.json` 写入 `$work`，默认使用物理卡 0、1、2，前两批为预热。
 
 ### 2. 构建与运行 SPU 0.9.3b0 CUDA 密态
 
@@ -90,12 +90,12 @@ PYTHONPATH="$cuda_work/python" LD_LIBRARY_PATH="$CUDA_HOME/lib64" \
   --steps 10 --batches 2 --threads 16 --trace-cuda
 ```
 
-脚本会在输出目录写出 `run.json`、逐节点日志和 PPHLO（首样本为预热），日志中的 `SPU_ABY3_CUDA_MATMUL` 记录实际派发到 CUDA 的矩阵乘形状。显存可在独立进程中用 `nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -lms 500`（GPU-MPC 组使用 `-lms 250`）采样。
+脚本会在输出目录写出 `run.json`、逐节点日志和 PPHLO（首样本为预热），日志中的 `SPU_ABY3_CUDA_MATMUL` 记录实际派发到 CUDA 的矩阵乘形状。显存可在独立进程中用 `nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -lms 500`（HPC-MPC 组使用 `-lms 250`）采样。
 
 ## 目录文件
 
-- [benchmark.py](benchmark.py)：明文与 GPU-MPC 测量脚本
-- [generate.py](generate.py)：GPU-MPC 十步贪心解码模型定义
+- [benchmark.py](benchmark.py)：明文与 HPC-MPC 测量脚本
+- [generate.py](generate.py)：HPC-MPC 十步贪心解码模型定义
 - [spu_cuda.py](spu_cuda.py)：SPU CUDA 密态测量脚本
 - [spu-0.9.3b0-volta.patch](spu-0.9.3b0-volta.patch)：SPU 0.9.3b0 Volta 构建补丁
 - [results.json](results.json) / [spu-cuda-results.json](spu-cuda-results.json)：逐批输出、误差、显存与 CUDA 调用记录

@@ -1,4 +1,4 @@
-"""Benchmark the SPU example's Flax generation and compare GPU-MPC outputs."""
+"""Benchmark the SPU example's Flax generation and compare HPC-MPC outputs."""
 
 import argparse
 import hashlib
@@ -46,7 +46,7 @@ def write_mpc_inputs(work, params, prompt):
     tokens = work / "tokens"
     tokens.mkdir(exist_ok=True)
     prompt.tofile(tokens / "input0.bin")
-    # Flax GPT-2's Conv1D stores (out, in), like GPU-MPC's torch.Linear.
+    # Flax GPT-2's Conv1D stores (out, in), like HPC-MPC's torch.Linear.
     flat = flatten_dict(params["transformer"])
     if flat[("h", "0", "attn", "c_attn", "kernel")].shape != (2304, 768):
         raise ValueError("unexpected Flax Conv1D weight layout")

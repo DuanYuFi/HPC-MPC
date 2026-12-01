@@ -2,7 +2,7 @@
 
 ## GPT-2 显存驻留实验
 
-GPT-2 推理从输入和权重已在 GPU 显存中就绪时开始计时。GPU-MPC 使用三个容器，每方持有自己的输入和权重份额，每批生成新掩码。一次请求结束于输出方主机可读取完整结果。
+GPT-2 推理从输入和权重已在 GPU 显存中就绪时开始计时。HPC-MPC 使用三个容器，每方持有自己的输入和权重份额，每批生成新掩码。一次请求结束于输出方主机可读取完整结果。
 
 | 任务 | 工作负载与记录 |
 |---|---|
@@ -13,7 +13,7 @@ GPT-2 推理从输入和权重已在 GPU 显存中就绪时开始计时。GPU-MP
 
 ## 与 SPU 的对照实验
 
-相同 checkpoint 和 prompt 的十步解码中，GPU-MPC 正式批的 200 个新 token、SPU 0.9.3b0 CUDA ABY3 正式批的 10 个新 token 均与 Flax 参考一致。SPU 密态实现持有主机份额，当前无同口径的驻留推理耗时。[逐批误差、环境与代码](spu-gpt2-comparison/README.md)
+相同 checkpoint 和 prompt 的十步解码中，HPC-MPC 正式批的 200 个新 token、SPU 0.9.3b0 CUDA ABY3 正式批的 10 个新 token 均与 Flax 参考一致。SPU 密态实现持有主机份额，当前无同口径的驻留推理耗时。[逐批误差、环境与代码](spu-gpt2-comparison/README.md)
 
 ## 三容器 GPT-2 推理
 

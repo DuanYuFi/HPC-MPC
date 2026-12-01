@@ -42,7 +42,7 @@ int main(int argc, char **argv) {
   llvm::cl::opt<bool> stage("input-stage", llvm::cl::desc("Identify the input dialect"));
   llvm::cl::opt<std::string> supplement("input-bindings");
   llvm::cl::ParseCommandLineOptions(argc, argv,
-                                    "GPU-MPC PPHLO to HAL compiler\n");
+                                    "HPC-MPC PPHLO to HAL compiler\n");
   try {
     MLIRContext ctx;
     ctx.loadDialect<spu::pphlo::PPHloDialect, func::FuncDialect,

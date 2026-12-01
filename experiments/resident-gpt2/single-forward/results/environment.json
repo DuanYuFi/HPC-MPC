@@ -146,5 +146,5 @@
     "sample_interval_ms": 200,
     "plaintext_gpu_physical_id": 0
   },
-  "source_archive": "GPU-MPC local source and experiment overlay; CUDA compilation includes SM70 and SM80"
+  "source_archive": "HPC-MPC local source and experiment overlay; CUDA compilation includes SM70 and SM80"
 }

@@ -1,4 +1,4 @@
-"""Python entry points for the native GPU-MPC PPHLO compiler."""
+"""Python entry points for the native HPC-MPC PPHLO compiler."""
 import os
 import shutil
 import subprocess
