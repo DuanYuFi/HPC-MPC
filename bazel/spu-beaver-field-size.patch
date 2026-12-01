@@ -1,0 +1,6 @@
+--- a/libspu/mpc/semi2k/beaver/beaver_impl/beaver_ttp.cc
++++ b/libspu/mpc/semi2k/beaver/beaver_impl/beaver_ttp.cc
+@@ -66,2 +66,2 @@
+-  uint32_t field_size;
++  uint32_t field_size = 0;
+   ElementType eltype = ElementType::kRing;

@@ -1,0 +1,208 @@
+{
+  "signals": [
+    {
+      "src": 1,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "storage": "device"
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "storage": "device"
+    }
+  ],
+  "arenas": [
+    {
+      "src": 1,
+      "dst": 0,
+      "bytes": 201326592
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "bytes": 69206016
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "bytes": 1084227584
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "bytes": 245366784
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "bytes": 228589568
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "bytes": 100663296
+    }
+  ],
+  "batches": [
+    {
+      "prg_base": 0,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013848379254341125
+    },
+    {
+      "prg_base": 120211168,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012878656387329102
+    },
+    {
+      "prg_base": 240422336,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013546109199523926
+    },
+    {
+      "prg_base": 360633504,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01336546242237091
+    },
+    {
+      "prg_base": 480844672,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013497620820999146
+    },
+    {
+      "prg_base": 601055840,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012659743428230286
+    },
+    {
+      "prg_base": 721267008,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01332247257232666
+    },
+    {
+      "prg_base": 841478176,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013036131858825684
+    },
+    {
+      "prg_base": 961689344,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01387527585029602
+    },
+    {
+      "prg_base": 1081900512,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012979626655578613
+    },
+    {
+      "prg_base": 1202111680,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01380312442779541
+    },
+    {
+      "prg_base": 1322322848,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013031244277954102
+    },
+    {
+      "prg_base": 1442534016,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013558655977249146
+    },
+    {
+      "prg_base": 1562745184,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012821435928344727
+    },
+    {
+      "prg_base": 1682956352,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013872861862182617
+    },
+    {
+      "prg_base": 1803167520,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013668149709701538
+    },
+    {
+      "prg_base": 1923378688,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01341402530670166
+    },
+    {
+      "prg_base": 2043589856,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013035058975219727
+    },
+    {
+      "prg_base": 2163801024,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01367264986038208
+    },
+    {
+      "prg_base": 2284012192,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01300656795501709
+    },
+    {
+      "prg_base": 2404223360,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.014245301485061646
+    },
+    {
+      "prg_base": 2524434528,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013130426406860352
+    }
+  ],
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "mlp_max_abs_error": 1.3321638107299805e-05,
+  "mlp": {
+    "start_ns": 143028623144,
+    "end_ns": 143034749700,
+    "protocol_ms": 6.106333,
+    "io_inclusive_ms": 6.126556,
+    "prg_base": 0,
+    "prg_blocks": 549189,
+    "worker_host_windows_ns": [
+      [
+        143028623144,
+        143034665520
+      ],
+      [
+        143028633415,
+        143034749700
+      ],
+      [
+        143028635197,
+        143034727385
+      ]
+    ],
+    "host_start_ns": 143028623144,
+    "logits_ready_ns": 143034749700,
+    "e2e_ms": 6.126556
+  }
+}

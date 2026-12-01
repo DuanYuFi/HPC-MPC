@@ -1,0 +1,923 @@
+{
+  "signals": [
+    {
+      "src": 1,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "storage": "device"
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "storage": "device"
+    }
+  ],
+  "routing": [
+    {
+      "src": 0,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 1688,
+      "p2p_memcpy": 157
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "cutoff_bytes": 458752,
+      "put_signal": 4526,
+      "p2p_memcpy": 3
+    },
+    {
+      "src": 1,
+      "dst": 0,
+      "cutoff_bytes": 196608,
+      "put_signal": 3898,
+      "p2p_memcpy": 421
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "cutoff_bytes": 196608,
+      "put_signal": 1687,
+      "p2p_memcpy": 136
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "cutoff_bytes": 458752,
+      "put_signal": 1697,
+      "p2p_memcpy": 2
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 4044,
+      "p2p_memcpy": 495
+    }
+  ],
+  "mask_exchange": [
+    {
+      "src": 0,
+      "peer": 1,
+      "total_blocks": 20417472,
+      "first_block": 0,
+      "generated_blocks": 10208736
+    },
+    {
+      "src": 0,
+      "peer": 2,
+      "total_blocks": 20317400,
+      "first_block": 0,
+      "generated_blocks": 10158700
+    },
+    {
+      "src": 1,
+      "peer": 0,
+      "total_blocks": 20417472,
+      "first_block": 10208736,
+      "generated_blocks": 10208736
+    },
+    {
+      "src": 1,
+      "peer": 2,
+      "total_blocks": 17256384,
+      "first_block": 0,
+      "generated_blocks": 8628192
+    },
+    {
+      "src": 2,
+      "peer": 0,
+      "total_blocks": 20317400,
+      "first_block": 10158700,
+      "generated_blocks": 10158700
+    },
+    {
+      "src": 2,
+      "peer": 1,
+      "total_blocks": 17256384,
+      "first_block": 8628192,
+      "generated_blocks": 8628192
+    }
+  ],
+  "startup_ms": 4002.614666,
+  "session_ms": 14042.209898,
+  "arenas": [
+    {
+      "src": 1,
+      "dst": 0,
+      "bytes": 201326592
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "bytes": 69206016
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "bytes": 88080384
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "bytes": 245366784
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "bytes": 228589568
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "bytes": 100663296
+    }
+  ],
+  "batches": [
+    {
+      "start_ns": 694383903801,
+      "end_ns": 694835694670,
+      "protocol_ms": 448.869291,
+      "io_inclusive_ms": 451.790869,
+      "prg_base": 0,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          694383903801,
+          694832360060
+        ],
+        [
+          694383913125,
+          694835694670
+        ],
+        [
+          694383912471,
+          694832473767
+        ]
+      ],
+      "host_start_ns": 694383903801,
+      "logits_ready_ns": 694835694670,
+      "e2e_ms": 451.790869,
+      "request": 0,
+      "token_set": 0,
+      "ms": 451.790869,
+      "plain_ms": 1489.769895,
+      "passed": true,
+      "max_abs": 0.014058709144592285,
+      "mae": 0.0022270837798714638,
+      "top1": 16
+    },
+    {
+      "start_ns": 694832370096,
+      "end_ns": 695265667920,
+      "protocol_ms": 430.369709,
+      "io_inclusive_ms": 433.297824,
+      "prg_base": 57991256,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          694832370096,
+          695262313736
+        ],
+        [
+          694835700793,
+          695265667920
+        ],
+        [
+          694832480189,
+          695262427601
+        ]
+      ],
+      "host_start_ns": 694832370096,
+      "logits_ready_ns": 695265667920,
+      "e2e_ms": 433.297824,
+      "request": 1,
+      "token_set": 1,
+      "ms": 433.297824,
+      "plain_ms": 9.391506,
+      "passed": true,
+      "max_abs": 0.013590529561042786,
+      "mae": 0.002121211960911751,
+      "top1": 16
+    },
+    {
+      "start_ns": 695262319982,
+      "end_ns": 695695583297,
+      "protocol_ms": 430.288134,
+      "io_inclusive_ms": 433.263315,
+      "prg_base": 115982512,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          695262319982,
+          695692185519
+        ],
+        [
+          695265673754,
+          695695583297
+        ],
+        [
+          695262432538,
+          695692298832
+        ]
+      ],
+      "host_start_ns": 695262319982,
+      "logits_ready_ns": 695695583297,
+      "e2e_ms": 433.263315,
+      "request": 2,
+      "token_set": 0,
+      "ms": 433.263315,
+      "plain_ms": 8.988821,
+      "passed": true,
+      "max_abs": 0.01389816403388977,
+      "mae": 0.002233543200418353,
+      "top1": 16
+    },
+    {
+      "start_ns": 695692192139,
+      "end_ns": 696125485176,
+      "protocol_ms": 430.357074,
+      "io_inclusive_ms": 433.293037,
+      "prg_base": 173973768,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          695692192139,
+          696122127291
+        ],
+        [
+          695695588374,
+          696125485176
+        ],
+        [
+          695692304831,
+          696122238799
+        ]
+      ],
+      "host_start_ns": 695692192139,
+      "logits_ready_ns": 696125485176,
+      "e2e_ms": 433.293037,
+      "request": 3,
+      "token_set": 1,
+      "ms": 433.293037,
+      "plain_ms": 8.922099,
+      "passed": true,
+      "max_abs": 0.014301389455795288,
+      "mae": 0.002090003341436386,
+      "top1": 16
+    },
+    {
+      "start_ns": 696122134499,
+      "end_ns": 696555306364,
+      "protocol_ms": 430.23297,
+      "io_inclusive_ms": 433.171865,
+      "prg_base": 231965024,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          696122134499,
+          696551941770
+        ],
+        [
+          696125489815,
+          696555306364
+        ],
+        [
+          696122244091,
+          696552056429
+        ]
+      ],
+      "host_start_ns": 696122134499,
+      "logits_ready_ns": 696555306364,
+      "e2e_ms": 433.171865,
+      "request": 4,
+      "token_set": 0,
+      "ms": 433.171865,
+      "plain_ms": 8.888455,
+      "passed": true,
+      "max_abs": 0.013587400317192078,
+      "mae": 0.002249823184683919,
+      "top1": 16
+    },
+    {
+      "start_ns": 696551948706,
+      "end_ns": 696985219800,
+      "protocol_ms": 430.278574,
+      "io_inclusive_ms": 433.271094,
+      "prg_base": 289956280,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          696551948706,
+          696981800525
+        ],
+        [
+          696555311894,
+          696985219800
+        ],
+        [
+          696552061321,
+          696981914490
+        ]
+      ],
+      "host_start_ns": 696551948706,
+      "logits_ready_ns": 696985219800,
+      "e2e_ms": 433.271094,
+      "request": 5,
+      "token_set": 1,
+      "ms": 433.271094,
+      "plain_ms": 8.917306,
+      "passed": true,
+      "max_abs": 0.012621372938156128,
+      "mae": 0.002125169150531292,
+      "top1": 16
+    },
+    {
+      "start_ns": 696981806320,
+      "end_ns": 697414820381,
+      "protocol_ms": 430.092496,
+      "io_inclusive_ms": 433.014061,
+      "prg_base": 347947536,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          696981806320,
+          697411471114
+        ],
+        [
+          696985224826,
+          697414820381
+        ],
+        [
+          696981919675,
+          697411585134
+        ]
+      ],
+      "host_start_ns": 696981806320,
+      "logits_ready_ns": 697414820381,
+      "e2e_ms": 433.014061,
+      "request": 6,
+      "token_set": 0,
+      "ms": 433.014061,
+      "plain_ms": 8.797248,
+      "passed": true,
+      "max_abs": 0.01393282413482666,
+      "mae": 0.0022644703276455402,
+      "top1": 16
+    },
+    {
+      "start_ns": 697411477383,
+      "end_ns": 697844580230,
+      "protocol_ms": 430.133815,
+      "io_inclusive_ms": 433.102847,
+      "prg_base": 405938792,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          697411477383,
+          697841181611
+        ],
+        [
+          697414824513,
+          697844580230
+        ],
+        [
+          697411590267,
+          697841295880
+        ]
+      ],
+      "host_start_ns": 697411477383,
+      "logits_ready_ns": 697844580230,
+      "e2e_ms": 433.102847,
+      "request": 7,
+      "token_set": 1,
+      "ms": 433.102847,
+      "plain_ms": 8.942869,
+      "passed": true,
+      "max_abs": 0.013059824705123901,
+      "mae": 0.00210557715035975,
+      "top1": 16
+    },
+    {
+      "start_ns": 697841187234,
+      "end_ns": 698274346767,
+      "protocol_ms": 430.265839,
+      "io_inclusive_ms": 433.159533,
+      "prg_base": 463930048,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          697841187234,
+          698271023293
+        ],
+        [
+          697844584838,
+          698274346767
+        ],
+        [
+          697841300988,
+          698271136352
+        ]
+      ],
+      "host_start_ns": 697841187234,
+      "logits_ready_ns": 698274346767,
+      "e2e_ms": 433.159533,
+      "request": 8,
+      "token_set": 0,
+      "ms": 433.159533,
+      "plain_ms": 8.878794,
+      "passed": true,
+      "max_abs": 0.014040529727935791,
+      "mae": 0.0022510357666760683,
+      "top1": 16
+    },
+    {
+      "start_ns": 698271029668,
+      "end_ns": 698704419669,
+      "protocol_ms": 430.475479,
+      "io_inclusive_ms": 433.390001,
+      "prg_base": 521921304,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          698271029668,
+          698701077904
+        ],
+        [
+          698274352319,
+          698704419669
+        ],
+        [
+          698271141226,
+          698701190576
+        ]
+      ],
+      "host_start_ns": 698271029668,
+      "logits_ready_ns": 698704419669,
+      "e2e_ms": 433.390001,
+      "request": 9,
+      "token_set": 1,
+      "ms": 433.390001,
+      "plain_ms": 8.858451,
+      "passed": true,
+      "max_abs": 0.013898104429244995,
+      "mae": 0.002125036669895053,
+      "top1": 16
+    },
+    {
+      "start_ns": 698701085235,
+      "end_ns": 699134217705,
+      "protocol_ms": 430.187991,
+      "io_inclusive_ms": 433.13247,
+      "prg_base": 579912560,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          698701085235,
+          699130845592
+        ],
+        [
+          698704426480,
+          699134217705
+        ],
+        [
+          698701195875,
+          699130961349
+        ]
+      ],
+      "host_start_ns": 698701085235,
+      "logits_ready_ns": 699134217705,
+      "e2e_ms": 433.13247,
+      "request": 10,
+      "token_set": 0,
+      "ms": 433.13247,
+      "plain_ms": 8.840171,
+      "passed": true,
+      "max_abs": 0.013730645179748535,
+      "mae": 0.002228696830570698,
+      "top1": 16
+    },
+    {
+      "start_ns": 699130851307,
+      "end_ns": 699564219078,
+      "protocol_ms": 430.46412,
+      "io_inclusive_ms": 433.367771,
+      "prg_base": 637903816,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          699130851307,
+          699560891721
+        ],
+        [
+          699134223970,
+          699564219078
+        ],
+        [
+          699130966601,
+          699561008514
+        ]
+      ],
+      "host_start_ns": 699130851307,
+      "logits_ready_ns": 699564219078,
+      "e2e_ms": 433.367771,
+      "request": 11,
+      "token_set": 1,
+      "ms": 433.367771,
+      "plain_ms": 8.886581,
+      "passed": true,
+      "max_abs": 0.012853026390075684,
+      "mae": 0.002159761032089591,
+      "top1": 16
+    },
+    {
+      "start_ns": 699560897485,
+      "end_ns": 699994140034,
+      "protocol_ms": 430.298345,
+      "io_inclusive_ms": 433.242549,
+      "prg_base": 695895072,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          699560897485,
+          699990767703
+        ],
+        [
+          699564224708,
+          699994140034
+        ],
+        [
+          699561013906,
+          699990879619
+        ]
+      ],
+      "host_start_ns": 699560897485,
+      "logits_ready_ns": 699994140034,
+      "e2e_ms": 433.242549,
+      "request": 12,
+      "token_set": 0,
+      "ms": 433.242549,
+      "plain_ms": 8.789745,
+      "passed": true,
+      "max_abs": 0.01430666446685791,
+      "mae": 0.002269292948767543,
+      "top1": 16
+    },
+    {
+      "start_ns": 699990773226,
+      "end_ns": 700424064173,
+      "protocol_ms": 430.376305,
+      "io_inclusive_ms": 433.290947,
+      "prg_base": 753886328,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          699990773226,
+          700420722653
+        ],
+        [
+          699994145790,
+          700424064173
+        ],
+        [
+          699990885019,
+          700420836560
+        ]
+      ],
+      "host_start_ns": 699990773226,
+      "logits_ready_ns": 700424064173,
+      "e2e_ms": 433.290947,
+      "request": 13,
+      "token_set": 1,
+      "ms": 433.290947,
+      "plain_ms": 8.88499,
+      "passed": true,
+      "max_abs": 0.012901544570922852,
+      "mae": 0.0021057454869151115,
+      "top1": 16
+    },
+    {
+      "start_ns": 700420728044,
+      "end_ns": 700853804349,
+      "protocol_ms": 430.154753,
+      "io_inclusive_ms": 433.076305,
+      "prg_base": 811877584,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          700420728044,
+          700850458925
+        ],
+        [
+          700424070359,
+          700853804349
+        ],
+        [
+          700420842112,
+          700850573534
+        ]
+      ],
+      "host_start_ns": 700420728044,
+      "logits_ready_ns": 700853804349,
+      "e2e_ms": 433.076305,
+      "request": 14,
+      "token_set": 0,
+      "ms": 433.076305,
+      "plain_ms": 8.844696,
+      "passed": true,
+      "max_abs": 0.014176636934280396,
+      "mae": 0.0022263957653194666,
+      "top1": 16
+    },
+    {
+      "start_ns": 700850464851,
+      "end_ns": 701283747813,
+      "protocol_ms": 430.326856,
+      "io_inclusive_ms": 433.282962,
+      "prg_base": 869868840,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          700850464851,
+          701280365271
+        ],
+        [
+          700853808786,
+          701283747813
+        ],
+        [
+          700850578831,
+          701280476371
+        ]
+      ],
+      "host_start_ns": 700850464851,
+      "logits_ready_ns": 701283747813,
+      "e2e_ms": 433.282962,
+      "request": 15,
+      "token_set": 1,
+      "ms": 433.282962,
+      "plain_ms": 8.74853,
+      "passed": true,
+      "max_abs": 0.012821286916732788,
+      "mae": 0.0020892920438200235,
+      "top1": 16
+    },
+    {
+      "start_ns": 701280370787,
+      "end_ns": 701713389991,
+      "protocol_ms": 430.100658,
+      "io_inclusive_ms": 433.019204,
+      "prg_base": 927860096,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          701280370787,
+          701710048077
+        ],
+        [
+          701283751762,
+          701713389991
+        ],
+        [
+          701280480980,
+          701710163812
+        ]
+      ],
+      "host_start_ns": 701280370787,
+      "logits_ready_ns": 701713389991,
+      "e2e_ms": 433.019204,
+      "request": 16,
+      "token_set": 0,
+      "ms": 433.019204,
+      "plain_ms": 8.731162,
+      "passed": true,
+      "max_abs": 0.013266965746879578,
+      "mae": 0.0022348554339259863,
+      "top1": 16
+    },
+    {
+      "start_ns": 701710054098,
+      "end_ns": 702143164524,
+      "protocol_ms": 430.22089,
+      "io_inclusive_ms": 433.110426,
+      "prg_base": 985851352,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          701710054098,
+          702139844368
+        ],
+        [
+          701713394560,
+          702143164524
+        ],
+        [
+          701710168867,
+          702139955934
+        ]
+      ],
+      "host_start_ns": 701710054098,
+      "logits_ready_ns": 702143164524,
+      "e2e_ms": 433.110426,
+      "request": 17,
+      "token_set": 1,
+      "ms": 433.110426,
+      "plain_ms": 8.802988,
+      "passed": true,
+      "max_abs": 0.013504117727279663,
+      "mae": 0.002126144478097558,
+      "top1": 16
+    },
+    {
+      "start_ns": 702139852101,
+      "end_ns": 702573045716,
+      "protocol_ms": 430.225762,
+      "io_inclusive_ms": 433.193615,
+      "prg_base": 1043842608,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          702139852101,
+          702569661896
+        ],
+        [
+          702143170840,
+          702573045716
+        ],
+        [
+          702139961583,
+          702569775456
+        ]
+      ],
+      "host_start_ns": 702139852101,
+      "logits_ready_ns": 702573045716,
+      "e2e_ms": 433.193615,
+      "request": 18,
+      "token_set": 0,
+      "ms": 433.193615,
+      "plain_ms": 8.792614,
+      "passed": true,
+      "max_abs": 0.01398622989654541,
+      "mae": 0.002235432853922248,
+      "top1": 16
+    },
+    {
+      "start_ns": 702569669587,
+      "end_ns": 703002937998,
+      "protocol_ms": 430.325389,
+      "io_inclusive_ms": 433.268411,
+      "prg_base": 1101833864,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          702569669587,
+          702999586549
+        ],
+        [
+          702573051689,
+          703002937998
+        ],
+        [
+          702569782633,
+          702999700338
+        ]
+      ],
+      "host_start_ns": 702569669587,
+      "logits_ready_ns": 703002937998,
+      "e2e_ms": 433.268411,
+      "request": 19,
+      "token_set": 1,
+      "ms": 433.268411,
+      "plain_ms": 8.688284,
+      "passed": true,
+      "max_abs": 0.013641446828842163,
+      "mae": 0.002115783281624317,
+      "top1": 16
+    },
+    {
+      "start_ns": 702999594212,
+      "end_ns": 703432685174,
+      "protocol_ms": 430.062508,
+      "io_inclusive_ms": 433.090962,
+      "prg_base": 1159825120,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          702999594212,
+          703429246768
+        ],
+        [
+          703002943741,
+          703432685174
+        ],
+        [
+          702999706742,
+          703429355528
+        ]
+      ],
+      "host_start_ns": 702999594212,
+      "logits_ready_ns": 703432685174,
+      "e2e_ms": 433.090962,
+      "request": 20,
+      "token_set": 0,
+      "ms": 433.090962,
+      "plain_ms": 8.77004,
+      "passed": true,
+      "max_abs": 0.014440178871154785,
+      "mae": 0.0022581680677831173,
+      "top1": 16
+    },
+    {
+      "start_ns": 703429255925,
+      "end_ns": 703862585698,
+      "protocol_ms": 430.382967,
+      "io_inclusive_ms": 433.329773,
+      "prg_base": 1217816376,
+      "prg_blocks": 57991256,
+      "worker_host_windows_ns": [
+        [
+          703429255925,
+          703859254575
+        ],
+        [
+          703432691865,
+          703862585698
+        ],
+        [
+          703429362476,
+          703859367334
+        ]
+      ],
+      "host_start_ns": 703429255925,
+      "logits_ready_ns": 703862585698,
+      "e2e_ms": 433.329773,
+      "request": 21,
+      "token_set": 1,
+      "ms": 433.329773,
+      "plain_ms": 8.788378,
+      "passed": true,
+      "max_abs": 0.014412015676498413,
+      "mae": 0.0021503649186342955,
+      "top1": 16
+    }
+  ],
+  "p50_ms": 433.218082,
+  "p95_ms": 433.3688825,
+  "model": "small",
+  "aes": "bitsliced",
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "shape": [
+    2,
+    8,
+    50257
+  ],
+  "smoke": false,
+  "peak_mib_by_gpu": {
+    "0": 6440,
+    "1": 6430,
+    "2": 6424
+  },
+  "max_error_threshold": 0.02,
+  "passed_formal": 20,
+  "plain_p50_ms": 8.8424335,
+  "p50_ratio": 48.99308340854358,
+  "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+  "worker_build": {
+    "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+    "source_sha256": "963a8b18dd43cf05ebba1002ce758d8c8e68ff4b74ace7893f885c63faf6cb29",
+    "aes": "bitsliced",
+    "mask_header_sha256": "e2a15686093be2785ea18a73b1623a51595c319c8831d4c582e628decb983f29"
+  },
+  "plan_sha256": {
+    "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+    "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+    "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+  },
+  "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+  "worker_env": [],
+  "profiled": false,
+  "prg_prefetch": false
+}

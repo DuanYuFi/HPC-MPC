@@ -1,0 +1,48 @@
+#!/bin/sh
+# Build the compiler and three-party CUDA executor on Linux x86_64.
+set -eu
+cd "$(dirname "$0")"
+if [ "$(uname -sm)" != 'Linux x86_64' ]; then
+    echo 'setup requires Linux x86_64' >&2
+    exit 1
+fi
+cuda=${CUDA_HOME:-/usr/local/cuda-12.9}
+if [ ! -x "$cuda/bin/nvcc" ]; then
+    echo 'Set CUDA_HOME to the installed CUDA toolkit directory.' >&2
+    exit 1
+fi
+
+missing=
+need() { command -v "$1" >/dev/null 2>&1 || missing="$missing $2"; }
+need git git
+need curl curl
+need cmake cmake
+need ninja ninja-build
+need make make
+need g++ g++
+if ! grep -qw avx /proc/cpuinfo; then
+    need qemu-x86_64 qemu-user
+fi
+if ! command -v uv >/dev/null 2>&1; then
+    export PATH="$PWD/build/setup-tools/bin:$PATH"
+    if ! command -v uv >/dev/null 2>&1 && ! python3 -c 'import ensurepip' 2>/dev/null; then
+        missing="$missing python3-venv"
+    fi
+fi
+if [ -n "$missing" ]; then
+    if [ "$(id -u)" != 0 ] || ! command -v apt-get >/dev/null; then
+        echo "Install the missing build packages:$missing" >&2
+        exit 1
+    fi
+    apt-get update
+    apt-get install -y --no-install-recommends $missing
+fi
+if ! command -v uv >/dev/null 2>&1; then
+    python3 -m venv build/setup-tools
+    build/setup-tools/bin/pip install uv
+fi
+
+unset VIRTUAL_ENV
+./configure
+CUDA_HOME="$cuda" bash experiments/aby3-graph/build-worker.sh
+echo 'Compiler and ABY3 CUDA worker ready.'

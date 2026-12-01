@@ -1,0 +1,66 @@
+--- Resident.cu
++++ SingleForward.cu
+@@ -126,6 +126,12 @@
+   std::vector<void *> addresses;
+   std::vector<cudaGraphNode_t> nodes;
+   GraphHandles handles;
++  struct TokenShares {
++    void *active;
++    void *choices[2];
++    size_t bytes;
++  };
++  std::vector<TokenShares> tokens;
+   ReplayBatch *batch = nullptr;
+   void *out = nullptr;
+   size_t outBytes = 0;
+@@ -411,6 +417,22 @@
+           throw std::runtime_error("could not read resident share");
+         checkCuda(cudaMalloc(&addr, b.bytes), "allocate resident share");
+         checkCuda(cudaMemcpy(addr, data.data(), b.bytes, cudaMemcpyHostToDevice), "install resident share");
++        const auto alternate = fs::path("/resident/alternate") / (std::to_string(b.index) + ".bin");
++        if (fs::exists(alternate)) {
++          if (fs::file_size(alternate) != b.bytes)
++            throw std::runtime_error("incorrect alternate token share size");
++          TokenShares staging{addr, {nullptr, nullptr}, b.bytes};
++          for (void *&choice : staging.choices)
++            checkCuda(cudaMalloc(&choice, b.bytes), "allocate token shares");
++          checkCuda(cudaMemcpy(staging.choices[0], addr, b.bytes, cudaMemcpyDeviceToDevice),
++                    "install first token share");
++          std::ifstream second(alternate, std::ios::binary);
++          if (!second.read(reinterpret_cast<char *>(data.data()), b.bytes))
++            throw std::runtime_error("could not read alternate token share");
++          checkCuda(cudaMemcpy(staging.choices[1], data.data(), b.bytes, cudaMemcpyHostToDevice),
++                    "install second token share");
++          tokens.push_back(staging);
++        }
+         break;
+       }
+       case Region::Device:
+@@ -474,6 +496,8 @@
+         throw std::runtime_error("unresolved plan buffer");
+       addresses.push_back(addr);
+     }
++    if (tokens.size() != 2)
++      throw std::runtime_error("expected two alternating replicated token components");
+     if (!batch || (party.rank == 1 && !out))
+       throw std::runtime_error("incomplete plan bindings");
+     checkCuda(cudaGraphCreate(&handles.graph, 0), "create plan graph");
+@@ -501,6 +525,9 @@
+     for (size_t i = 0; i < inputs.size(); ++i)
+       if (inputs[i].bytes)
+         std::memcpy(inputs[i].pinned, raw.at(i).data(), inputs[i].bytes);
++    for (const auto &share : tokens)
++      checkCuda(cudaMemcpyAsync(share.active, share.choices[(epoch - 1) % 2], share.bytes,
++                                cudaMemcpyDeviceToDevice, stream.handle), "select resident token share");
+     *batch = {base, epoch};
+     auto ready = now();
+     checkCuda(cudaGraphLaunch(handles.exec, stream.handle), "launch plan");
+@@ -522,6 +549,8 @@
+     party.barrier();
+   }
+   ~Session() {
++    for (const auto &share : tokens)
++      for (auto choice : share.choices) cudaFree(choice);
+     for (size_t i = 0; i < addresses.size(); ++i) {
+       switch (program.buffers[i].kind) {
+       case Region::HostShare:

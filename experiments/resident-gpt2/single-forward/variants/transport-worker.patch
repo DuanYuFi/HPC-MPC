@@ -1,0 +1,50 @@
+--- original
++++ variant
+@@ -43,7 +43,7 @@
+   case Op::Widen:
+     return {(const void *)widenInput, {ptr, ptr, 8}};
+   case Op::MaskRanges:
+-    return {(const void *)generateMaskRanges, {ptr, ptr, 8, 8, ptr, ptr}};
++    return {(const void *)generateLocalMasks, {ptr, ptr, 8, 8, ptr, ptr}};
+   case Op::Decode:
+     return {(const void *)decodeOutput, {ptr, ptr, 8}};
+   case Op::Element:
+@@ -189,6 +189,9 @@
+   }
+ 
+   void openMaskExchange(const std::array<int, 3> &descriptors, std::ostream *metrics) {
++    const char *mode = std::getenv("RESIDENT_MASKS");
++    if (mode && std::string(mode) == "local") return;
++    if (!mode || std::string(mode) != "split") throw std::runtime_error("invalid RESIDENT_MASKS");
+     // Only transform the compiler's serial batch-header + initial mask prefix.
+     const auto cutoffs = linkCutoffs();
+     if (std::none_of(cutoffs.begin(), cutoffs.end(), [](U c) { return c != 0; })) return;
+@@ -301,7 +304,17 @@
+   }
+ 
+   void bindCommands(std::ostream *metrics) {
+-    const auto cutoff = linkCutoffs();
++    auto cutoff = linkCutoffs();
++    const char *setting = std::getenv("RESIDENT_ROUTE");
++    const std::string route = setting ? setting : "";
++    if (route != "copy" && route != "fused" && route != "hybrid")
++      throw std::runtime_error("invalid RESIDENT_ROUTE");
++    for (unsigned peer = 0; peer < 3; ++peer) {
++      if (peer == party.rank) continue;
++      if (!cutoff[peer]) throw std::runtime_error("variant requires calibrated native V100 NVLink");
++      if (route == "copy") cutoff[peer] = 0;
++      if (route == "fused") cutoff[peer] = UINT64_MAX;
++    }
+     std::array<U, 3> fused{}, copied{};
+     const auto &commands = program.commands;
+     for (size_t i = 0; i < commands.size(); ++i) {
+@@ -312,6 +325,9 @@
+           sendMasks(e);
+           continue;
+         }
++        const auto peer = program.buffers.at(c.args.at(5).buffer).index;
++        std::cerr << "resident_local_bitsliced " << party.rank << ' ' << peer << ' '
++                  << immediate(c.args.at(3)) << '\n';
+       } else {
+         for (auto &e : exchanges)
+           if (e.pending) receiveMasks(e);

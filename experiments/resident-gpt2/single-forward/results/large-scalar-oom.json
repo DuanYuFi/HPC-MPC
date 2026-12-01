@@ -1,0 +1,2381 @@
+{
+  "model": "large",
+  "aes": "scalar",
+  "status": "worker_failure",
+  "timed_batches": 0,
+  "requested_warmup": 2,
+  "requested_formal": 20,
+  "sample_interval_ms": 200,
+  "peak_mib_by_gpu": {
+    "0": 30038,
+    "1": 32466,
+    "2": 32494
+  },
+  "gpu_memory_samples": [
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 4
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 4
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 1
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 16664
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 16686
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 16672
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 16664
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 16686
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 16672
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 16664
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 16686
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 16672
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17156
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17178
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17164
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17156
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17178
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17164
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17156
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17178
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17164
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17648
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17670
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17656
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17748
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17770
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17756
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 17952
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 17936
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 17922
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18052
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18074
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18060
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18218
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18240
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18226
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18356
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18378
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18364
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18560
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18544
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18530
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18660
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18682
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18668
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18864
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18848
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18834
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 18964
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 18986
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 18972
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19170
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19192
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19178
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19270
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19342
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19328
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19474
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19496
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19482
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19624
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19596
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19632
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19778
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19762
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19786
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 19928
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 19900
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 19936
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20082
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20066
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20090
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20232
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20204
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20240
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20386
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20370
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20394
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20536
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20508
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20544
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20690
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20636
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20698
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20790
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20762
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 20798
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 20994
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 20940
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21002
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21094
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21066
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21102
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21260
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21230
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21268
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21398
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21370
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21406
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21564
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21520
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21572
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21702
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21674
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21710
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 21870
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21824
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 21878
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22008
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 21980
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22016
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22174
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22080
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22182
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22312
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22284
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22320
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22478
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22384
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22486
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22616
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22538
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22624
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22820
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22688
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22828
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 22920
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22842
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 22928
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23124
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 22992
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23132
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23224
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23146
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23232
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23428
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23296
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23436
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23528
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23450
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23536
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23732
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23600
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23740
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23832
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23754
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 23840
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 23998
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 23904
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24044
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24136
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24058
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24194
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24302
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24208
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24348
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24440
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24362
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24498
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24644
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24512
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24652
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24746
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24666
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24804
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 24950
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24818
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 24958
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25050
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 24972
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25108
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25254
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25072
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25262
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25404
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25276
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25412
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25558
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25376
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25566
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25708
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25542
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25716
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 25862
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25680
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 25870
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26012
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25846
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26020
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26166
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 25984
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26174
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26316
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26150
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26324
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26470
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26288
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26478
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26620
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26454
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26628
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26774
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26592
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26782
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 26924
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26758
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 26932
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27078
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 26896
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27086
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27228
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27062
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27236
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27382
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27200
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27390
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27534
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27404
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27542
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27688
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27506
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27696
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27838
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27710
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 27846
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 27992
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 27860
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28000
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 28142
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 28014
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28150
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 28296
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 28164
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28304
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 28446
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 28318
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28454
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 28622
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 28468
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28630
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 28622
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 28642
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 28630
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 29934
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 29966
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32376
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 32426
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 32494
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 32494
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 32494
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 30038
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 32494
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 1620
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 30750
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    },
+    {
+      "index": 0,
+      "uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "used_mib": 1620
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "used_mib": 32466
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "used_mib": 968
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-22db0079-61c3-4c73-a708-c59cfa995430",
+      "used_mib": 0
+    }
+  ],
+  "worker_build": {
+    "worker_sha256": "3a39e76f5c700d876b603d33c024cb6017faa2e86603c0e1f020d06abb4c2d16",
+    "source_sha256": "963a8b18dd43cf05ebba1002ce758d8c8e68ff4b74ace7893f885c63faf6cb29",
+    "aes": "scalar",
+    "mask_header_sha256": "7733af4f3a3d009a18fd06d355703425d9f3e79a8459bb37293b344c86c1deaf"
+  },
+  "worker_logs": {
+    "1": [
+      "P1 pid=17 gpu=GPU-704498c2-6260-4df7-86c6-841c87666a2a",
+      "instantiate plan: out of memory",
+      "me: P1 exited with status 1"
+    ],
+    "2": [
+      "P2 pid=17 gpu=GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0",
+      "me: peer exited before the local worker completed"
+    ],
+    "3": [
+      "P3 pid=17 gpu=GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f",
+      "instantiate plan: out of memory",
+      "me: peer exited before the local worker completed"
+    ]
+  },
+  "plan_analysis": [
+    {
+      "rank": 0,
+      "prg_blocks": 264284888,
+      "commands": 394735,
+      "buffer_bytes": {
+        "Device": 15880435816,
+        "HostInput": 0,
+        "HostOutput": 0,
+        "HostBatch": 16,
+        "PairKey": 352,
+        "Incoming": 1260388352,
+        "Outgoing": 1463812096,
+        "InSignal": 170272,
+        "OutSignal": 178688,
+        "HostShare": 12384481536
+      },
+      "edges_by_peer": [
+        {
+          "data_bytes": 0,
+          "with_signals_bytes": 0
+        },
+        {
+          "data_bytes": 975175680,
+          "with_signals_bytes": 977272832
+        },
+        {
+          "data_bytes": 285212672,
+          "with_signals_bytes": 287309824
+        }
+      ],
+      "largest_four_device_buffers_bytes": [
+        15878840320,
+        536808,
+        534336,
+        524288
+      ]
+    },
+    {
+      "rank": 1,
+      "prg_blocks": 264284888,
+      "commands": 390396,
+      "buffer_bytes": {
+        "Device": 15623509960,
+        "HostInput": 0,
+        "HostOutput": 3216448,
+        "HostBatch": 16,
+        "PairKey": 352,
+        "Incoming": 1539309568,
+        "Outgoing": 1350565888,
+        "InSignal": 178960,
+        "OutSignal": 173184,
+        "HostShare": 12384481536
+      },
+      "edges_by_peer": [
+        {
+          "data_bytes": 402653184,
+          "with_signals_bytes": 404750336
+        },
+        {
+          "data_bytes": 0,
+          "with_signals_bytes": 0
+        },
+        {
+          "data_bytes": 1136656384,
+          "with_signals_bytes": 1138753536
+        }
+      ],
+      "largest_four_device_buffers_bytes": [
+        15622464768,
+        534336,
+        510792,
+        64
+      ]
+    },
+    {
+      "rank": 2,
+      "prg_blocks": 264284888,
+      "commands": 393308,
+      "buffer_bytes": {
+        "Device": 15712052336,
+        "HostInput": 0,
+        "HostOutput": 0,
+        "HostBatch": 16,
+        "PairKey": 352,
+        "Incoming": 1436549120,
+        "Outgoing": 1421869056,
+        "InSignal": 178128,
+        "OutSignal": 175488,
+        "HostShare": 12384481536
+      },
+      "edges_by_peer": [
+        {
+          "data_bytes": 1061158912,
+          "with_signals_bytes": 1063256064
+        },
+        {
+          "data_bytes": 375390208,
+          "with_signals_bytes": 377487360
+        },
+        {
+          "data_bytes": 0,
+          "with_signals_bytes": 0
+        }
+      ],
+      "largest_four_device_buffers_bytes": [
+        15711004672,
+        536808,
+        510792,
+        64
+      ]
+    }
+  ],
+  "plan_sha256": {
+    "P1": "876882fbf82c60ad9848e2b3c3d7496aef1482b310de096e119622573197e142",
+    "P2": "399d50d077c8e845211668f4850e497751c48cfdb54d26bb0daf7522491eea59",
+    "P3": "e380edebdf13127d0522c62b69f5e3c0ba121298fc743e85bbdc254428da6e4a"
+  },
+  "compose_services": [
+    "p1",
+    "p2",
+    "p3"
+  ]
+}

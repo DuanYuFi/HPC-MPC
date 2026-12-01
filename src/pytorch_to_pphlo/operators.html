@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPHLO 算子符号集 × GPU-MPC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182626;
+      --muted: #4e5e5c;
+      --paper: #f5f4ef;
+      --white: #fffefa;
+      --line: #d8ded8;
+      --hero: #172725;
+      --hero-text: #f4f5ee;
+      --hero-muted: #c8d6cf;
+      --accent: #0e6453;
+      --accent-soft: #e4f0e8;
+      --hero-accent: #9ce3c6;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+    body.pphlo {
+      --accent: #8e3c24;
+      --accent-soft: #f7e9e1;
+      --hero-accent: #ffc5a9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 1.25rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      z-index: 2;
+      left: 1rem;
+      top: 1rem;
+      padding: .5rem 1rem;
+      background: var(--white);
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+    .shell { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+    .masthead { background: var(--hero); color: var(--hero-text); }
+    .masthead a { color: var(--hero-text); }
+    .masthead a:focus-visible { outline-color: var(--hero-accent); }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid #4b6059;
+      font-size: .9rem;
+    }
+    .topline nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
+    .topline [aria-current] { color: var(--hero-accent); font-weight: 700; }
+    .intro { padding-block: 2.25rem 1.6rem; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2.35rem, 5.6vw, 4.55rem); line-height: 1.12; letter-spacing: -.045em; }
+    .intro p { margin-top: .9rem; max-width: 48rem; color: var(--hero-muted); }
+    .intro code { color: var(--hero-text); }
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: .65rem;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0 0 2.25rem;
+    }
+    .pipeline li:not(.arrow) {
+      padding: .65rem .8rem;
+      border: 1px solid #597169;
+      border-radius: .5rem;
+      font-size: .88rem;
+      color: var(--hero-muted);
+    }
+    .pipeline strong { display: block; color: var(--hero-text); font-size: 1rem; }
+    .pipeline li[aria-current] { border-color: var(--hero-accent); background: #ffffff0b; }
+    .pipeline li[aria-current] strong { color: var(--hero-accent); }
+    .arrow { color: var(--hero-muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: clamp(1.4rem, 4vw, 3rem);
+      align-items: start;
+      padding-block: 2rem 3rem;
+    }
+    .toc {
+      position: sticky;
+      top: 1.25rem;
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+      border-left: 2px solid var(--line);
+      padding: .5rem 0 .5rem .85rem;
+      font-size: .9rem;
+    }
+    .toc h2 { font-size: .87rem; margin-bottom: .45rem; }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: .4rem;
+      padding: .3rem .2rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc a span { font: .8rem/1.8 var(--mono); }
+    .toc .additional { border-top: 1px solid var(--line); margin-top: .55rem; padding-top: .55rem; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: .7rem 1rem;
+      padding: .85rem 1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+    }
+    .filters label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 650; }
+    .filters .search { flex: 1 1 15rem; }
+    input, select {
+      width: 100%;
+      min-height: 2.5rem;
+      border: 1px solid #8c9a94;
+      border-radius: .35rem;
+      background: var(--white);
+      color: var(--ink);
+      padding: .4rem .6rem;
+      font: inherit;
+      font-weight: 400;
+    }
+    .filters output { color: var(--muted); font-size: .85rem; margin: 0 0 .5rem auto; }
+    .empty { margin-top: 1rem; }
+    .group, .supplement { margin-top: 1.7rem; }
+    .group:first-child { margin-top: 0; }
+    .filters:not([hidden]) + .empty + .groups .group:first-child { margin-top: 1.35rem; }
+    .section-heading { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .5rem; }
+    h2 { font-size: 1.3rem; line-height: 1.4; letter-spacing: -.015em; }
+    .count { font: .82rem var(--mono); color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      font-size: .92rem;
+    }
+    td, th { text-align: left; padding: .55rem .75rem; vertical-align: top; }
+    tbody > tr > * { border-top: 1px solid var(--line); }
+    thead th { background: var(--accent-soft); font-size: .82rem; font-weight: 680; }
+    thead th:first-child { border-top-left-radius: .5rem; }
+    thead th:last-child { border-top-right-radius: .5rem; }
+    th[scope="row"] { width: 15rem; font-weight: 650; }
+    th[scope="row"] a { text-decoration: none; }
+    th[scope="row"] a:hover, th[scope="row"] a:focus-visible { text-decoration: underline; }
+    tbody tr:target > * { background: var(--accent-soft); }
+    code, pre { font-family: var(--mono); }
+    code { overflow-wrap: anywhere; font-size: .94em; }
+    .meta { width: 7.1rem; white-space: nowrap; font-size: .84rem; color: var(--muted); }
+    .meta code { font-variant-numeric: tabular-nums; }
+    .warning { font-weight: 650; color: #8b3121; }
+    .supplement {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+    .supplement p + p { margin-top: .65rem; }
+    .supplement h2 + p, .supplement p + table, .supplement table + p { margin-top: .65rem; }
+    .supplement a { overflow-wrap: anywhere; }
+    .unregistered th[scope="row"] { width: 10rem; }
+    .mnemonics th[scope="row"] { width: 68%; font-weight: 500; }
+    .mnemonics code { display: inline-block; margin-right: .55rem; }
+    pre {
+      margin: .75rem 0 0;
+      overflow: auto;
+      padding: .9rem 1rem;
+      background: var(--hero);
+      color: var(--hero-text);
+      border-radius: .5rem;
+      font-size: .83rem;
+    }
+    pre code { overflow-wrap: normal; font-size: inherit; }
+    .foot { display: flex; gap: .3rem 1rem; flex-wrap: wrap; margin-top: .6rem; }
+    @media (max-width: 53rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+      .toc { position: static; max-height: none; padding-inline: .65rem; }
+      .toc ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+      .toc a { justify-content: flex-start; }
+    }
+    @media (max-width: 36rem) {
+      .shell { width: calc(100% - 1.5rem); }
+      .intro { padding-top: 1.7rem; }
+      .pipeline { gap: .3rem; padding-bottom: 1.6rem; }
+      .pipeline li:not(.arrow) { padding: .45rem .38rem; font-size: .68rem; }
+      .pipeline strong { font-size: .74rem; }
+      .layout { padding-top: 1.1rem; }
+      th[scope="row"], .unregistered th[scope="row"] { width: 40%; }
+      td, th { padding: .42rem .42rem; overflow-wrap: anywhere; }
+      .meta { width: 3.6rem; white-space: normal; }
+      .mnemonics th[scope="row"] { width: 55%; }
+    }
+    @media print {
+      .shell { width: 100%; }
+      .masthead { background: white; color: black; }
+      .topline, .pipeline, .toc, .filters, .skip { display: none; }
+      .layout { display: block; }
+      .intro p, .intro code { color: black; }
+      .intro { padding-block: 0 .5rem; }
+      body { background: white; }
+      .section-heading { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="pphlo">
+  <a class="skip" href="#catalog">跳到算子表</a>
+  <header class="masthead">
+    <div class="shell">
+      <div class="topline">
+        <a href="../../README.md">GPU-MPC 编译器指南</a>
+        <nav aria-label="算子文档">
+          <a href="operators.html" aria-current="page">PPHLO 算子</a>
+          <a href="../pphlo_to_hal/operators.html">HAL 算子</a>
+        </nav>
+      </div>
+      <div class="intro">
+        <h1>PPHLO 算子符号集</h1>
+        <p>以 SecretFlow-SPU 0.9.3b0 的方言注册为准，共 78 个符号。GPU-MPC 后端为其中 77 个注册了 HAL 降级入口。</p>
+      </div>
+      <ol class="pipeline" aria-label="编译流程">
+        <li><strong>PyTorch 程序</strong>SPU 前端</li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li aria-current="step"><strong>PPHLO IR</strong>隐私感知的张量算子</li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li><strong>HAL IR</strong>FM64 环指令及张量结构</li>
+      </ol>
+    </div>
+  </header>
+  <div class="shell layout">
+    <nav class="toc" aria-label="文档目录">
+      <h2>按类别跳转</h2>
+      <ul>
+        <li><a href="#arithmetic">逐元素算术<span>11</span></a></li>
+        <li><a href="#math">数学函数与舍入<span>17</span></a></li>
+        <li><a href="#predicates">比较、选择与位运算<span>15</span></a></li>
+        <li><a href="#tensors">张量构造、类型与布局<span>19</span></a></li>
+        <li><a href="#linear">线性代数与窗口运算<span>8</span></a></li>
+        <li><a href="#sorting">排序<span>2</span></a></li>
+        <li><a href="#control">控制流与生命周期<span>5</span></a></li>
+        <li><a href="#extensibility">扩展调用<span>1</span></a></li>
+      </ul>
+      <ul class="additional">
+        <li><a href="#custom-targets">扩展调用目标</a></li>
+        <li><a href="#boundary">方言与降级入口</a></li>
+        <li><a href="#sources">源码入口</a></li>
+      </ul>
+    </nav>
+    <main id="catalog" tabindex="-1">
+      <form class="filters" role="search" aria-label="PPHLO 方言算子" hidden>
+        <label class="search">搜索符号或说明
+          <input type="search" name="query" placeholder="如 pphlo.dot 或 卷积" autocomplete="off">
+        </label>
+        <label>类别
+          <select name="category">
+            <option value="">全部类别</option>
+            <option value="arithmetic">逐元素算术</option>
+            <option value="math">数学函数与舍入</option>
+            <option value="predicates">比较、选择与位运算</option>
+            <option value="tensors">张量构造、类型与布局</option>
+            <option value="linear">线性代数与窗口运算</option>
+            <option value="sorting">排序</option>
+            <option value="control">控制流与生命周期</option>
+            <option value="extensibility">扩展调用</option>
+          </select>
+        </label>
+        <label>降级入口
+          <select name="lowering">
+            <option value="">全部</option>
+            <option value="registered">已注册</option>
+            <option value="missing">未注册</option>
+          </select>
+        </label>
+        <output aria-live="polite">显示 78 / 78 项</output>
+      </form>
+      <p class="empty" hidden>没有匹配的算子。可清空搜索或调整筛选条件。</p>
+      <div class="groups">
+      <section class="group" id="arithmetic">
+        <div class="section-heading"><h2 id="arithmetic-heading">逐元素算术</h2><span class="count">11 项</span></div>
+        <table aria-labelledby="arithmetic-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.abs" data-lowering="registered"><th scope="row"><a href="#pphlo.abs"><code>pphlo.abs</code></a></th><td class="meta">已注册</td><td>取绝对值 <code>abs(x)</code>。</td></tr>
+            <tr id="pphlo.add" data-lowering="registered"><th scope="row"><a href="#pphlo.add"><code>pphlo.add</code></a></th><td class="meta">已注册</td><td>计算 <code>x + y</code>。</td></tr>
+            <tr id="pphlo.subtract" data-lowering="registered"><th scope="row"><a href="#pphlo.subtract"><code>pphlo.subtract</code></a></th><td class="meta">已注册</td><td>计算 <code>x - y</code>。</td></tr>
+            <tr id="pphlo.multiply" data-lowering="registered"><th scope="row"><a href="#pphlo.multiply"><code>pphlo.multiply</code></a></th><td class="meta">已注册</td><td>A × 单比特 B 可命中 <code>hal.mul_a1b</code>，最小集先 B2A 再执行 AA 乘法。两个定点数的原始环乘积需截断一次。</td></tr>
+            <tr id="pphlo.divide" data-lowering="registered"><th scope="row"><a href="#pphlo.divide"><code>pphlo.divide</code></a></th><td class="meta">已注册</td><td>计算 <code>x / y</code>。实数在当前后端使用定点表示。</td></tr>
+            <tr id="pphlo.remainder" data-lowering="registered"><th scope="row"><a href="#pphlo.remainder"><code>pphlo.remainder</code></a></th><td class="meta">已注册</td><td>计算除法余数，商向零取整。</td></tr>
+            <tr id="pphlo.negate" data-lowering="registered"><th scope="row"><a href="#pphlo.negate"><code>pphlo.negate</code></a></th><td class="meta">已注册</td><td>取加法逆元 <code>-x</code>。</td></tr>
+            <tr id="pphlo.maximum" data-lowering="registered"><th scope="row"><a href="#pphlo.maximum"><code>pphlo.maximum</code></a></th><td class="meta">已注册</td><td>在两个输入的对应元素中取较大值。</td></tr>
+            <tr id="pphlo.minimum" data-lowering="registered"><th scope="row"><a href="#pphlo.minimum"><code>pphlo.minimum</code></a></th><td class="meta">已注册</td><td>在两个输入的对应元素中取较小值。</td></tr>
+            <tr id="pphlo.clamp" data-lowering="registered"><th scope="row"><a href="#pphlo.clamp"><code>pphlo.clamp</code></a></th><td class="meta">已注册</td><td>把各元素限制在给定下界和上界之间。</td></tr>
+            <tr id="pphlo.sign" data-lowering="registered"><th scope="row"><a href="#pphlo.sign"><code>pphlo.sign</code></a></th><td class="meta">已注册</td><td>提取符号，通常返回 <code>-1</code>、<code>0</code> 或 <code>1</code>。<code>ignore_zero</code> 可省去对零的单独处理。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="math">
+        <div class="section-heading"><h2 id="math-heading">数学函数与舍入</h2><span class="count">17 项</span></div>
+        <table aria-labelledby="math-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.atan2" data-lowering="registered"><th scope="row"><a href="#pphlo.atan2"><code>pphlo.atan2</code></a></th><td class="meta">已注册</td><td>计算四象限反正切 <code>atan2(y, x)</code>。</td></tr>
+            <tr id="pphlo.cosine" data-lowering="registered"><th scope="row"><a href="#pphlo.cosine"><code>pphlo.cosine</code></a></th><td class="meta">已注册</td><td>计算余弦 <code>cos(x)</code>。</td></tr>
+            <tr id="pphlo.sine" data-lowering="registered"><th scope="row"><a href="#pphlo.sine"><code>pphlo.sine</code></a></th><td class="meta">已注册</td><td>计算正弦 <code>sin(x)</code>。</td></tr>
+            <tr id="pphlo.exponential" data-lowering="registered"><th scope="row"><a href="#pphlo.exponential"><code>pphlo.exponential</code></a></th><td class="meta">已注册</td><td>计算自然指数 <code>exp(x)</code>。</td></tr>
+            <tr id="pphlo.exponential_minus_one" data-lowering="registered"><th scope="row"><a href="#pphlo.exponential_minus_one"><code>pphlo.exponential_minus_one</code></a></th><td class="meta">已注册</td><td>计算 <code>exp(x) - 1</code>。</td></tr>
+            <tr id="pphlo.log" data-lowering="registered"><th scope="row"><a href="#pphlo.log"><code>pphlo.log</code></a></th><td class="meta">已注册</td><td>计算自然对数 <code>ln(x)</code>。</td></tr>
+            <tr id="pphlo.log_plus_one" data-lowering="registered"><th scope="row"><a href="#pphlo.log_plus_one"><code>pphlo.log_plus_one</code></a></th><td class="meta">已注册</td><td>计算 <code>ln(1 + x)</code>。</td></tr>
+            <tr id="pphlo.logistic" data-lowering="registered"><th scope="row"><a href="#pphlo.logistic"><code>pphlo.logistic</code></a></th><td class="meta">已注册</td><td>计算 sigmoid，即 <code>1 / (1 + exp(-x))</code>。</td></tr>
+            <tr id="pphlo.tanh" data-lowering="registered"><th scope="row"><a href="#pphlo.tanh"><code>pphlo.tanh</code></a></th><td class="meta">已注册</td><td>计算双曲正切 <code>tanh(x)</code>。</td></tr>
+            <tr id="pphlo.power" data-lowering="registered"><th scope="row"><a href="#pphlo.power"><code>pphlo.power</code></a></th><td class="meta">已注册</td><td>计算以第一个输入为底、第二个输入为指数的幂。</td></tr>
+            <tr id="pphlo.reciprocal" data-lowering="registered"><th scope="row"><a href="#pphlo.reciprocal"><code>pphlo.reciprocal</code></a></th><td class="meta">已注册</td><td>计算倒数 <code>1 / x</code>。</td></tr>
+            <tr id="pphlo.sqrt" data-lowering="registered"><th scope="row"><a href="#pphlo.sqrt"><code>pphlo.sqrt</code></a></th><td class="meta">已注册</td><td>计算平方根 <code>√x</code>。</td></tr>
+            <tr id="pphlo.rsqrt" data-lowering="registered"><th scope="row"><a href="#pphlo.rsqrt"><code>pphlo.rsqrt</code></a></th><td class="meta">已注册</td><td>计算平方根的倒数 <code>1 / √x</code>。</td></tr>
+            <tr id="pphlo.ceil" data-lowering="registered"><th scope="row"><a href="#pphlo.ceil"><code>pphlo.ceil</code></a></th><td class="meta">已注册</td><td>向正无穷方向取整。</td></tr>
+            <tr id="pphlo.floor" data-lowering="registered"><th scope="row"><a href="#pphlo.floor"><code>pphlo.floor</code></a></th><td class="meta">已注册</td><td>向负无穷方向取整。</td></tr>
+            <tr id="pphlo.round_nearest_afz" data-lowering="registered"><th scope="row"><a href="#pphlo.round_nearest_afz"><code>pphlo.round_nearest_afz</code></a></th><td class="meta">已注册</td><td>舍入到最近整数，恰好居中时向远离零的方向舍入。</td></tr>
+            <tr id="pphlo.round_nearest_even" data-lowering="registered"><th scope="row"><a href="#pphlo.round_nearest_even"><code>pphlo.round_nearest_even</code></a></th><td class="meta">已注册</td><td>舍入到最近整数，恰好居中时取偶数。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="predicates">
+        <div class="section-heading"><h2 id="predicates-heading">比较、选择与位运算</h2><span class="count">15 项</span></div>
+        <table aria-labelledby="predicates-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.equal" data-lowering="registered"><th scope="row"><a href="#pphlo.equal"><code>pphlo.equal</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x == y</code>，产生布尔张量。</td></tr>
+            <tr id="pphlo.not_equal" data-lowering="registered"><th scope="row"><a href="#pphlo.not_equal"><code>pphlo.not_equal</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x != y</code>。</td></tr>
+            <tr id="pphlo.less" data-lowering="registered"><th scope="row"><a href="#pphlo.less"><code>pphlo.less</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x &lt; y</code>。</td></tr>
+            <tr id="pphlo.less_equal" data-lowering="registered"><th scope="row"><a href="#pphlo.less_equal"><code>pphlo.less_equal</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x &lt;= y</code>。</td></tr>
+            <tr id="pphlo.greater" data-lowering="registered"><th scope="row"><a href="#pphlo.greater"><code>pphlo.greater</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x &gt; y</code>。</td></tr>
+            <tr id="pphlo.greater_equal" data-lowering="registered"><th scope="row"><a href="#pphlo.greater_equal"><code>pphlo.greater_equal</code></a></th><td class="meta">已注册</td><td>逐元素比较 <code>x &gt;= y</code>。</td></tr>
+            <tr id="pphlo.select" data-lowering="registered"><th scope="row"><a href="#pphlo.select"><code>pphlo.select</code></a></th><td class="meta">已注册</td><td>按布尔张量逐元素在两个输入间选择。</td></tr>
+            <tr id="pphlo.and" data-lowering="registered"><th scope="row"><a href="#pphlo.and"><code>pphlo.and</code></a></th><td class="meta">已注册</td><td>布尔逻辑与或整数按位与。</td></tr>
+            <tr id="pphlo.or" data-lowering="registered"><th scope="row"><a href="#pphlo.or"><code>pphlo.or</code></a></th><td class="meta">已注册</td><td>布尔逻辑或或整数按位或。</td></tr>
+            <tr id="pphlo.xor" data-lowering="registered"><th scope="row"><a href="#pphlo.xor"><code>pphlo.xor</code></a></th><td class="meta">已注册</td><td>布尔异或或整数按位异或。</td></tr>
+            <tr id="pphlo.not" data-lowering="registered"><th scope="row"><a href="#pphlo.not"><code>pphlo.not</code></a></th><td class="meta">已注册</td><td>布尔逻辑非或整数按位取反。</td></tr>
+            <tr id="pphlo.popcnt" data-lowering="registered"><th scope="row"><a href="#pphlo.popcnt"><code>pphlo.popcnt</code></a></th><td class="meta">已注册</td><td>统计整数元素中置为 1 的比特数。当前降级按结果元素类型的位宽展开。</td></tr>
+            <tr id="pphlo.shift_left" data-lowering="registered"><th scope="row"><a href="#pphlo.shift_left"><code>pphlo.shift_left</code></a></th><td class="meta">已注册</td><td>将整数按指定位数左移。</td></tr>
+            <tr id="pphlo.shift_right_arithmetic" data-lowering="registered"><th scope="row"><a href="#pphlo.shift_right_arithmetic"><code>pphlo.shift_right_arithmetic</code></a></th><td class="meta">已注册</td><td>算术右移，以符号位填充高位。</td></tr>
+            <tr id="pphlo.shift_right_logical" data-lowering="registered"><th scope="row"><a href="#pphlo.shift_right_logical"><code>pphlo.shift_right_logical</code></a></th><td class="meta">已注册</td><td>逻辑右移，以零填充高位。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="tensors">
+        <div class="section-heading"><h2 id="tensors-heading">张量构造、类型与布局</h2><span class="count">19 项</span></div>
+        <table aria-labelledby="tensors-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.constant" data-lowering="registered"><th scope="row"><a href="#pphlo.constant"><code>pphlo.constant</code></a></th><td class="meta">已注册</td><td>从字面值构造张量。</td></tr>
+            <tr id="pphlo.iota" data-lowering="registered"><th scope="row"><a href="#pphlo.iota"><code>pphlo.iota</code></a></th><td class="meta">已注册</td><td>沿指定维度填入从 0 开始的递增序列。</td></tr>
+            <tr id="pphlo.epsilon" data-lowering="registered"><th scope="row"><a href="#pphlo.epsilon"><code>pphlo.epsilon</code></a></th><td class="meta">已注册</td><td>生成运行时的定点精度单位。当前目标为 <code>2⁻¹⁸</code>。</td></tr>
+            <tr id="pphlo.rng" data-lowering="registered"><th scope="row"><a href="#pphlo.rng"><code>pphlo.rng</code></a></th><td class="meta">已注册</td><td>按给定形状在区间 <code>[a, b)</code> 内均匀采样。当前 HAL 要求公开边界。</td></tr>
+            <tr id="pphlo.convert" data-lowering="registered"><th scope="row"><a href="#pphlo.convert"><code>pphlo.convert</code></a></th><td class="meta">已注册</td><td>转换元素类型或可见性。公开值转秘密值时使用 <code>hal.p2a</code>，显式公开 A 时使用 <code>hal.a2p</code>。需要 B 表示时再做 A2B。</td></tr>
+            <tr id="pphlo.bitcast_convert" data-lowering="registered"><th scope="row"><a href="#pphlo.bitcast_convert"><code>pphlo.bitcast_convert</code></a></th><td class="meta">已注册</td><td>按目标元素类型重新解释位表示。</td></tr>
+            <tr id="pphlo.complex" data-lowering="registered"><th scope="row"><a href="#pphlo.complex"><code>pphlo.complex</code></a></th><td class="meta">已注册</td><td>使用实部和虚部构造复数张量。</td></tr>
+            <tr id="pphlo.real" data-lowering="registered"><th scope="row"><a href="#pphlo.real"><code>pphlo.real</code></a></th><td class="meta">已注册</td><td>提取实部。</td></tr>
+            <tr id="pphlo.imag" data-lowering="registered"><th scope="row"><a href="#pphlo.imag"><code>pphlo.imag</code></a></th><td class="meta">已注册</td><td>提取虚部。</td></tr>
+            <tr id="pphlo.reshape" data-lowering="registered"><th scope="row"><a href="#pphlo.reshape"><code>pphlo.reshape</code></a></th><td class="meta">已注册</td><td>改变张量形状，保持元素总数和线性顺序。</td></tr>
+            <tr id="pphlo.transpose" data-lowering="registered"><th scope="row"><a href="#pphlo.transpose"><code>pphlo.transpose</code></a></th><td class="meta">已注册</td><td>按维度排列改变轴顺序。</td></tr>
+            <tr id="pphlo.broadcast" data-lowering="registered"><th scope="row"><a href="#pphlo.broadcast"><code>pphlo.broadcast</code></a></th><td class="meta">已注册</td><td>按 <code>broadcast_dimensions</code> 将输入广播至结果形状。</td></tr>
+            <tr id="pphlo.broadcast_as" data-lowering="registered"><th scope="row"><a href="#pphlo.broadcast_as"><code>pphlo.broadcast_as</code></a></th><td class="meta">已注册</td><td>用第二个操作数的形状作为第一个操作数的广播目标。</td></tr>
+            <tr id="pphlo.concatenate" data-lowering="registered"><th scope="row"><a href="#pphlo.concatenate"><code>pphlo.concatenate</code></a></th><td class="meta">已注册</td><td>沿给定轴按输入顺序拼接张量。</td></tr>
+            <tr id="pphlo.reverse" data-lowering="registered"><th scope="row"><a href="#pphlo.reverse"><code>pphlo.reverse</code></a></th><td class="meta">已注册</td><td>沿指定轴反转元素顺序。</td></tr>
+            <tr id="pphlo.pad" data-lowering="registered"><th scope="row"><a href="#pphlo.pad"><code>pphlo.pad</code></a></th><td class="meta">已注册</td><td>用给定值在边缘和元素之间填充。负的边缘填充会裁剪。</td></tr>
+            <tr id="pphlo.slice" data-lowering="registered"><th scope="row"><a href="#pphlo.slice"><code>pphlo.slice</code></a></th><td class="meta">已注册</td><td>按静态起点、开区间终点和步长切片。</td></tr>
+            <tr id="pphlo.dynamic_slice" data-lowering="registered"><th scope="row"><a href="#pphlo.dynamic_slice"><code>pphlo.dynamic_slice</code></a></th><td class="meta">已注册</td><td>给定运行时起点和静态大小，提取切片。ABY3 可以使用 ORAM 行读取，最小集通过逐轴比较与选择读取。</td></tr>
+            <tr id="pphlo.dynamic_update_slice" data-lowering="registered"><th scope="row"><a href="#pphlo.dynamic_update_slice"><code>pphlo.dynamic_update_slice</code></a></th><td class="meta">已注册</td><td>在运行时指定的位置用更新张量替换局部切片。当前实现首个索引公开时会显式公开后续秘密索引。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="linear">
+        <div class="section-heading"><h2 id="linear-heading">线性代数与窗口运算</h2><span class="count">8 项</span></div>
+        <table aria-labelledby="linear-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.dot" data-lowering="registered"><th scope="row"><a href="#pphlo.dot"><code>pphlo.dot</code></a></th><td class="meta">已注册</td><td>向量点积以及向量和矩阵乘法。优先匹配协议声明的 P/A/B 签名。未命中时降为矩阵内核或逐项乘法与归约。</td></tr>
+            <tr id="pphlo.dot_general" data-lowering="registered"><th scope="row"><a href="#pphlo.dot_general"><code>pphlo.dot_general</code></a></th><td class="meta">已注册</td><td>按批次维和收缩维做张量点积。当前后端按三维 <code>[B,M,K] × [B,K,N]</code> 规范布局展开。</td></tr>
+            <tr id="pphlo.convolution" data-lowering="registered"><th scope="row"><a href="#pphlo.convolution"><code>pphlo.convolution</code></a></th><td class="meta">已注册</td><td>在输入窗口与卷积核之间计算点积。当前后端按通道末尾的一维或二维布局展开。</td></tr>
+            <tr id="pphlo.reduce" data-lowering="registered"><th scope="row"><a href="#pphlo.reduce"><code>pphlo.reduce</code></a></th><td class="meta">已注册</td><td>在指定轴上，用归约区域和初始值规约一个或多个输入。当前后端展开为归约树。</td></tr>
+            <tr id="pphlo.reduce_window" data-lowering="registered"><th scope="row"><a href="#pphlo.reduce_window"><code>pphlo.reduce_window</code></a></th><td class="meta">已注册</td><td>在滑动窗口内应用归约区域，例如池化。</td></tr>
+            <tr id="pphlo.argmax" data-lowering="registered"><th scope="row"><a href="#pphlo.argmax"><code>pphlo.argmax</code></a></th><td class="meta">已注册</td><td>返回窗口最大值及其 one-hot 位置掩码。当前后端不支持膨胀选择窗口。</td></tr>
+            <tr id="pphlo.maxpool_scatter" data-lowering="registered"><th scope="row"><a href="#pphlo.maxpool_scatter"><code>pphlo.maxpool_scatter</code></a></th><td class="meta">已注册</td><td>按 one-hot 掩码把更新值散布到对应池化窗口位置，并累加重叠更新。</td></tr>
+            <tr id="pphlo.select_and_scatter" data-lowering="registered"><th scope="row"><a href="#pphlo.select_and_scatter"><code>pphlo.select_and_scatter</code></a></th><td class="meta">已注册</td><td>先用选择区域找出各窗口的位置，再用散布区域合并相应更新。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="sorting">
+        <div class="section-heading"><h2 id="sorting-heading">排序</h2><span class="count">2 项</span></div>
+        <table aria-labelledby="sorting-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.sort" data-lowering="registered"><th scope="row"><a href="#pphlo.sort"><code>pphlo.sort</code></a></th><td class="meta">已注册</td><td>沿指定轴使用比较区域同步重排多个输入。公开比较用行排序，秘密比较用排序网络。</td></tr>
+            <tr id="pphlo.simple_sort" data-lowering="registered"><th scope="row"><a href="#pphlo.simple_sort"><code>pphlo.simple_sort</code></a></th><td class="meta">已注册</td><td>沿指定轴按前 <code>num_keys</code> 个输入键进行升序或降序排序，并同步重排其余值。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="control">
+        <div class="section-heading"><h2 id="control-heading">控制流与生命周期</h2><span class="count">5 项</span></div>
+        <table aria-labelledby="control-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.if" data-lowering="registered"><th scope="row"><a href="#pphlo.if"><code>pphlo.if</code></a></th><td class="meta">已注册</td><td>按标量条件选择区域。公开条件生成 <code>scf.if</code>，秘密条件计算两个分支，再选择结果。</td></tr>
+            <tr id="pphlo.case" data-lowering="missing"><th scope="row"><a href="#pphlo.case"><code>pphlo.case</code></a></th><td class="meta warning">未注册</td><td>按整数索引选择多分支区域。项目后端未注册该算子的降级。</td></tr>
+            <tr id="pphlo.while" data-lowering="registered"><th scope="row"><a href="#pphlo.while"><code>pphlo.while</code></a></th><td class="meta">已注册</td><td>在条件区域返回真时重复执行循环体。当前后端要求公开标量 <code>i1</code> 条件。</td></tr>
+            <tr id="pphlo.return" data-lowering="registered"><th scope="row"><a href="#pphlo.return"><code>pphlo.return</code></a></th><td class="meta">已注册</td><td>结束 PPHLO 区域并返回结果，例如归约体的结果或排序比较结果。</td></tr>
+            <tr id="pphlo.free" data-lowering="registered"><th scope="row"><a href="#pphlo.free"><code>pphlo.free</code></a></th><td class="meta">已注册</td><td>上游用于释放运行时值。当前降级直接消去此操作。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="group" id="extensibility">
+        <div class="section-heading"><h2 id="extensibility-heading">扩展调用</h2><span class="count">1 项</span></div>
+        <table aria-labelledby="extensibility-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">降级入口</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.custom_call" data-lowering="registered"><th scope="row"><a href="#pphlo.custom_call"><code>pphlo.custom_call</code></a></th><td class="meta">已注册</td><td>用 <code>call_target_name</code> 选择扩展实现。见下方本项目识别的目标。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      </div>
+      <section class="supplement" id="custom-targets">
+        <h2 id="custom-targets-heading"><code>pphlo.custom_call</code> 扩展目标</h2>
+        <p>当前后端识别下表中的 <code>call_target_name</code>。协议也可通过能力表注册其他目标。</p>
+        <table aria-labelledby="custom-targets-heading">
+          <thead><tr><th scope="col">调用目标</th><th scope="col">含义与限制</th></tr></thead>
+          <tbody>
+            <tr id="gpu_mpc.embedding"><th scope="row"><code>gpu_mpc.embedding</code></th><td>使用秘密整型 ID 读取私有二维权重表，输出形状为 ID 的形状加上行宽。PPHLO → HAL 编译在 ABY3 配置下生成 <code>hal.one_hot_a</code> 和矩阵乘。</td></tr>
+            <tr id="gpu_mpc.one_hot"><th scope="row"><code>gpu_mpc.one_hot</code></th><td>末维按公开 depth 展开为 i1 指示位。HAL 原生调用接收长度 N 的 ID 向量，返回长度 N × depth 的向量。</td></tr>
+            <tr id="gpu_mpc.gelu_tanh"><th scope="row"><code>gpu_mpc.gelu_tanh</code></th><td>逐元素的 tanh 近似 GELU。HAL 原生调用接收、返回等长 f32 向量。两种调用均按展平后的签名匹配协议能力，未命中时分解。</td></tr>
+            <tr id="spu.prefer_a"><th scope="row"><a href="#spu.prefer_a"><code>spu.prefer_a</code></a></th><td>为秘密值选用算术分享。最终 IR 使用与零相加表达该转换。</td></tr>
+            <tr id="spu.make_cached_var"><th scope="row"><a href="#spu.make_cached_var"><code>spu.make_cached_var</code></a></th><td>缓存提示。当前 ABY3 降级直接传回输入。</td></tr>
+            <tr id="spu.drop_cached_var"><th scope="row"><a href="#spu.drop_cached_var"><code>spu.drop_cached_var</code></a></th><td>取消缓存提示。当前 ABY3 降级直接传回输入。</td></tr>
+            <tr id="spu.dbg_print"><th scope="row"><a href="#spu.dbg_print"><code>spu.dbg_print</code></a></th><td>调试打印，生成 <code>hal.dbg_print</code>。</td></tr>
+            <tr id="spu.gather"><th scope="row"><a href="#spu.gather"><code>spu.gather</code></a></th><td>按索引收集元素或切片。当前实现要求公开索引。</td></tr>
+            <tr id="mhlo.topk"><th scope="row"><a href="#mhlo.topk"><code>mhlo.topk</code></a></th><td>沿最后一维取最大或最小的若干项，可同时返回索引。公开值用部分排序，秘密值用排序网络。</td></tr>
+            <tr id="mhlo.erf"><th scope="row"><a href="#mhlo.erf"><code>mhlo.erf</code></a></th><td>逐元素计算误差函数。公开值用 <code>hal.public</code> 的 public_erf 语义，秘密值使用定点近似。</td></tr>
+            <tr id="example"><th scope="row"><a href="#example"><code>example</code></a></th><td>示例调用，原样返回输入。</td></tr>
+            <tr id="example_binary"><th scope="row"><a href="#example_binary"><code>example_binary</code></a></th><td>示例调用，生成结果类型对应的零值。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="supplement" id="boundary">
+        <h2 id="boundary-heading">方言与降级入口</h2>
+        <p>表中的“已注册”表示 原生后端提供通用降级。能否生成 HAL 还取决于操作数类型、形状、可见性和属性。</p>
+        <table class="unregistered" aria-labelledby="boundary-heading">
+          <thead><tr><th scope="col">符号</th><th scope="col">来源</th><th scope="col">含义</th></tr></thead>
+          <tbody>
+            <tr id="pphlo.acos"><th scope="row"><a href="#pphlo.acos"><code>pphlo.acos</code></a></th><td>后端入口</td><td>反余弦。SPU 0.9.3b0 方言未注册此符号。</td></tr>
+            <tr id="pphlo.asin"><th scope="row"><a href="#pphlo.asin"><code>pphlo.asin</code></a></th><td>后端入口</td><td>反正弦。SPU 0.9.3b0 方言未注册此符号。</td></tr>
+            <tr id="builtin.module"><th scope="row"><a href="#builtin.module"><code>builtin.module</code></a></th><td>MLIR Builtin</td><td>承载函数及模块级属性，例如 <code>pphlo.version</code>。</td></tr>
+            <tr id="func.func"><th scope="row"><a href="#func.func"><code>func.func</code></a></th><td>MLIR Func</td><td>声明函数签名并承载函数体。</td></tr>
+            <tr id="func.return"><th scope="row"><a href="#func.return"><code>func.return</code></a></th><td>MLIR Func</td><td>结束函数并返回值。后端复用 <code>pphlo.return</code> 的值传递逻辑。</td></tr>
+          </tbody>
+        </table>
+        <p>默认编译入口经过上游 SPU 方言验证。<code>pphlo.acos</code> 和 <code>pphlo.asin</code> 仅有内部降级入口，计数采用上游的 78 个注册符号。</p>
+      </section>
+      <section class="supplement" id="sources">
+        <h2>源码入口</h2>
+        <p>前端从 SPU 的 <code>ExecutableProto.code</code> 取得 PPHLO，PyTorch → PPHLO 继续依赖 SPU。A/B 表示在后端选择。秘密张量通过元素类型标记，例如 <code>tensor&lt;4x!pphlo.secret&lt;f32&gt;&gt;</code>。公开张量使用普通张量类型。</p>
+        <div class="foot">
+          <a href="https://github.com/secretflow/spu/blob/0.9.3b0/libspu/dialect/pphlo/IR/ops.td">SPU 0.9.3b0 方言定义</a>
+          <a href="spu_compiler.py">SPU 编译适配器</a>
+          <a href="../pphlo_to_hal/native/Lower.cc">原生降级入口</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const filters = document.querySelector(".filters");
+    const query = filters.querySelector('input[type="search"]');
+    const category = filters.querySelector('[name="category"]');
+    const status = filters.querySelector('[name="lowering"]');
+    const count = filters.querySelector("output");
+    const empty = document.querySelector(".empty");
+    const groups = Array.from(document.querySelectorAll(".group"), section => ({
+      section,
+      count: section.querySelector(".count"),
+      rows: Array.from(section.querySelectorAll("tbody tr"), row => ({
+        row,
+        text: row.textContent.toLowerCase(),
+      })),
+    }));
+    const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+
+    function update() {
+      const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      for (const {section, count, rows} of groups) {
+        const categoryMatches = !category.value || category.value === section.id;
+        let matches = 0;
+
+        for (const {row, text} of rows) {
+          const statusMatches = !status?.value || status.value === row.dataset.lowering;
+          const show = categoryMatches && statusMatches && terms.every(term => text.includes(term));
+          row.hidden = !show;
+          matches += Number(show);
+        }
+
+        section.hidden = matches === 0;
+        count.textContent = matches + " 项";
+        visible += matches;
+      }
+
+      count.textContent = "显示 " + visible + " / " + total + " 项";
+      empty.hidden = visible > 0;
+    }
+
+    function showAnchor() {
+      // A direct link must remain usable even when its row is filtered out.
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest("[hidden]")) {
+        filters.reset();
+        update();
+      }
+      target?.scrollIntoView();
+    }
+
+    filters.addEventListener("input", update);
+    filters.addEventListener("submit", event => event.preventDefault());
+    document.querySelector(".toc").addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (link?.hash === location.hash) showAnchor();
+    });
+    window.addEventListener("hashchange", showAnchor);
+    filters.hidden = false;
+    update();
+    if (location.hash) showAnchor();
+  </script>
+</body>
+</html>

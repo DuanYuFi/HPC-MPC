@@ -1,0 +1,162 @@
+{
+  "model": "GPT-2 Small, 2 x 8, FM64/fxp18 TruncPrSp",
+  "plan_sha256": "810a3354b22149a61fe27a431d40b9de0d8427e9f5fd9dfdac710fcb865c9538",
+  "full_plan": {
+    "sharing": {
+      "p2p_payload_all_senders_bytes": 995518592,
+      "messages_all_senders": 149,
+      "p2_commands": 302,
+      "unique_aes_blocks": 62219912
+    },
+    "selector": {
+      "p2p_payload_all_senders_bytes": 1029263360,
+      "messages_all_senders": 160,
+      "p2_commands": 655,
+      "unique_aes_blocks": 64328960
+    },
+    "embedding_mm": {
+      "p2p_payload_all_senders_bytes": 294912,
+      "messages_all_senders": 3,
+      "p2_commands": 17,
+      "unique_aes_blocks": 18432
+    },
+    "norm": {
+      "p2p_payload_all_senders_bytes": 66460800,
+      "messages_all_senders": 1500,
+      "p2_commands": 25100,
+      "unique_aes_blocks": 4153800
+    },
+    "norm_rsqrt": {
+      "p2p_payload_all_senders_bytes": 620800,
+      "messages_all_senders": 4850,
+      "p2_commands": 37125,
+      "unique_aes_blocks": 38800
+    },
+    "qkv": {
+      "p2p_payload_all_senders_bytes": 31850496,
+      "messages_all_senders": 108,
+      "p2_commands": 324,
+      "unique_aes_blocks": 1990656
+    },
+    "qk": {
+      "p2p_payload_all_senders_bytes": 2211840,
+      "messages_all_senders": 2664,
+      "p2_commands": 11448,
+      "unique_aes_blocks": 138240
+    },
+    "softmax_pre": {
+      "p2p_payload_all_senders_bytes": 5806080,
+      "messages_all_senders": 1620,
+      "p2_commands": 6866,
+      "unique_aes_blocks": 362880
+    },
+    "softmax_exp": {
+      "p2p_payload_all_senders_bytes": 11501568,
+      "messages_all_senders": 936,
+      "p2_commands": 2748,
+      "unique_aes_blocks": 718848
+    },
+    "softmax_div": {
+      "p2p_payload_all_senders_bytes": 30965760,
+      "messages_all_senders": 2520,
+      "p2_commands": 14460,
+      "unique_aes_blocks": 1935360
+    },
+    "pv": {
+      "p2p_payload_all_senders_bytes": 10616832,
+      "messages_all_senders": 2592,
+      "p2_commands": 11160,
+      "unique_aes_blocks": 663552
+    },
+    "att_out": {
+      "p2p_payload_all_senders_bytes": 10616832,
+      "messages_all_senders": 108,
+      "p2_commands": 324,
+      "unique_aes_blocks": 663552
+    },
+    "mlp_up": {
+      "p2p_payload_all_senders_bytes": 42467328,
+      "messages_all_senders": 108,
+      "p2_commands": 348,
+      "unique_aes_blocks": 2654208
+    },
+    "gelu": {
+      "p2p_payload_all_senders_bytes": 212336640,
+      "messages_all_senders": 540,
+      "p2_commands": 1860,
+      "unique_aes_blocks": 13271040
+    },
+    "gelu_tanh": {
+      "p2p_payload_all_senders_bytes": 863502336,
+      "messages_all_senders": 2196,
+      "p2_commands": 8448,
+      "unique_aes_blocks": 53968896
+    },
+    "mlp_down": {
+      "p2p_payload_all_senders_bytes": 10616832,
+      "messages_all_senders": 108,
+      "p2_commands": 348,
+      "unique_aes_blocks": 663552
+    },
+    "lm_mm": {
+      "p2p_payload_all_senders_bytes": 57896064,
+      "messages_all_senders": 9,
+      "p2_commands": 21,
+      "unique_aes_blocks": 3618504
+    },
+    "prg": {
+      "p2_commands": 3
+    },
+    "setup": {
+      "p2_commands": 23
+    },
+    "softmax_sum": {
+      "p2_commands": 372
+    },
+    "residual": {
+      "p2_commands": 48
+    },
+    "lm_layout": {
+      "p2_commands": 4
+    },
+    "reveal": {
+      "p2_commands": 7,
+      "p2p_payload_all_senders_bytes": 6432896,
+      "messages_all_senders": 1
+    }
+  },
+  "test_a100_one_block": {
+    "warmup": 2,
+    "measured": 8,
+    "weights_seed": 63,
+    "tf32_matmul": false,
+    "plan_sha256_uncompressed": "a4f6856d5b356856dd9bc4707cf01f1ba4537491fced62e8b8d58e1c4606eac8",
+    "plain": {
+      "gpu": "NVIDIA A100-PCIE-40GB"
+    },
+    "errors": [
+      0.006823182106018066,
+      0.006843686103820801,
+      0.007971450686454773,
+      0.007502198219299316,
+      0.009302079677581787,
+      0.008344799280166626,
+      0.009229540824890137,
+      0.007757335901260376,
+      0.0077870190143585205,
+      0.009142071008682251
+    ],
+    "top1": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ]
+  }
+}

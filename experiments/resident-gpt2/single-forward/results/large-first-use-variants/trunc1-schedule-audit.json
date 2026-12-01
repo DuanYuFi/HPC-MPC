@@ -1,0 +1,44 @@
+{
+  "model": "large",
+  "workload": "single forward",
+  "schedule": "defer each P1 weight-share copy until first local use; P2 token-share copies stay in their original positions",
+  "hal_sha256": "2bf1cad61e505874f2fe34e35ac897845506002486499984ee618baa6c8e788f",
+  "compiler_sha256": "650773847ecbd936a7e31057aad6b20dd3b9738738417bf0b2b55dd56bf74cc0",
+  "audit_tool_sha256": "c4c7c5be838a5a7f6ca291702863f079197652cb0205d408d21fa43f706ae8f0",
+  "prior_plan_sha256": {
+    "P1": "edc7d0263573f760267cb2874588758e83de9fffc2fb0bba267865e261c61bc9",
+    "P2": "01f0e5db15e5387d2e710eec37445b41307c0010ef697855261706dd160cbeaa",
+    "P3": "96579b7bf431975c4b7795751a0cfa3f459ebe7e51211bd07ba2b5926af76c8c"
+  },
+  "reordered_plan_sha256": {
+    "P1": "ab2378034fe4ec061ccbde722bdadfc506a023939bf27b4a1c4115e3c8c57d35",
+    "P2": "f82416ed4a4d74d313abc29f2c314958e83951385cabd9627e0d5ce6e6459d5b",
+    "P3": "0cd2ef8938c13cd92d4a337872bfef14d5c8ff9f37961866ea19bd46a10ee55f"
+  },
+  "parties": {
+    "P1": {
+      "old_arena": 16070990848,
+      "new_arena": 4715783168,
+      "share_copy_bytes": 12384481536,
+      "share_copies": 874,
+      "other_commands": 327356,
+      "prg_blocks": 312275712
+    },
+    "P2": {
+      "old_arena": 16364503296,
+      "new_arena": 5009295616,
+      "share_copy_bytes": 12384481536,
+      "share_copies": 874,
+      "other_commands": 339003,
+      "prg_blocks": 312275712
+    },
+    "P3": {
+      "old_arena": 16461614336,
+      "new_arena": 5106406656,
+      "share_copy_bytes": 12384481536,
+      "share_copies": 874,
+      "other_commands": 320578,
+      "prg_blocks": 312275712
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "medium": {
+    "stock_p50": 908.2423135,
+    "events_p50": 909.5582615000001,
+    "stock_mean": 908.29017065,
+    "events_mean": 909.5389895,
+    "plain_p50": 20.275722000000002,
+    "mpc_per_stage_mean_ms": {
+      "prg": 18.94871,
+      "resident_copies": 16.94422950000001,
+      "setup": 0.0494592,
+      "embedding": 39.6364809,
+      "norm": 247.2992689000002,
+      "qkv": 28.59135960000001,
+      "qk": 100.410676,
+      "softmax": 117.743514,
+      "pv": 83.541043,
+      "att_out": 24.168140800000007,
+      "residual": 0.35486720000000005,
+      "mlp_up": 34.491802699999994,
+      "gelu": 67.926419,
+      "mlp_down": 79.21367529999999,
+      "lm": 37.692315,
+      "reveal": 1.795124,
+      "outside_p2_events": 10.73190439999981
+    },
+    "plain_event_means": {
+      "setup": 0.12993599995970725,
+      "embedding": 0.12769280038774014,
+      "norm": 3.1901183925569057,
+      "qkv": 2.3615504376590253,
+      "qk": 3.625315198302269,
+      "softmax": 5.310926409810781,
+      "pv": 2.8726288352161644,
+      "att_out": 2.078207967057824,
+      "residual": 1.6042463910765945,
+      "mlp_up": 2.3628816422075034,
+      "gelu": 0.4629504019394517,
+      "mlp_down": 2.1777408067137003,
+      "lm": 0.399769601225853
+    },
+    "plain_independent_session_p50_ms": [
+      20.275722000000002,
+      20.362320500000003,
+      20.419289
+    ],
+    "ratio_to_median_plain_session": 44.60406727710625
+  },
+  "large": {
+    "stock_p50": 1513.046008,
+    "events_p50": 1515.4288575,
+    "stock_mean": 1513.10257015,
+    "events_mean": 1515.4260804,
+    "plain_p50": 30.114683499999998,
+    "mpc_per_stage_mean_ms": {
+      "prg": 39.319705,
+      "resident_copies": 35.097702400000216,
+      "setup": 0.0495104,
+      "embedding": 41.734971,
+      "norm": 370.90677450000004,
+      "qkv": 58.30737439999995,
+      "qk": 185.4078005,
+      "softmax": 177.910376,
+      "pv": 158.259205,
+      "att_out": 42.92818159999996,
+      "residual": 0.5377023999999998,
+      "mlp_up": 65.09234390000002,
+      "gelu": 121.5638455,
+      "mlp_down": 153.71264050000013,
+      "lm": 50.167865,
+      "reveal": 1.8058175,
+      "outside_p2_events": 12.624264799999674
+    },
+    "plain_event_means": {
+      "setup": 0.13837760165333748,
+      "embedding": 0.13086720071733,
+      "norm": 4.691201585903764,
+      "qkv": 3.7348847717046736,
+      "qk": 5.651044806838035,
+      "softmax": 7.9814144290983675,
+      "pv": 4.337768041342497,
+      "att_out": 3.3477632086724043,
+      "residual": 1.7282079838681965,
+      "mlp_up": 4.000771191343665,
+      "gelu": 0.34825760445091875,
+      "mlp_down": 3.8883311610668896,
+      "lm": 0.4828672021627426
+    },
+    "plain_independent_session_p50_ms": [
+      30.114683499999998,
+      30.092247,
+      30.311322
+    ],
+    "ratio_to_median_plain_session": 50.24279959641615
+  },
+  "increase_mean_ms": 605.8870909,
+  "method": "Three V100-SXM2-32GB containers, one GPU per party; same first-use plans as the prior headline; batch 2, sequence 8; two warmups followed by 20 formal requests in each session. All stage totals are arithmetic means of per-request P2 CUDA-event intervals including peer waits. Outside-P2 is the residual to the instrumented host wall time."
+}

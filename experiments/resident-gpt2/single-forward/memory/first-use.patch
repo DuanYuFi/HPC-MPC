@@ -1,0 +1,17 @@
+--- CompilePlan.cc
++++ FirstUsePlan.cc
+@@ -1,5 +1,6 @@
+ #include "src/protocols/aby3/CompilePlan.h"
+ 
++#include "experiments/resident-gpt2/single-forward/memory/FirstUse.h"
+ #include "src/protocols/aby3/PlanArena.h"
+ 
+ #include <algorithm>
+@@ -213,6 +214,7 @@
+         kernel(Op::Publish, 1, {inSignal[peer], deviceBatch}, 1);
+     if (rank == 1)
+       copy(host, src, size);
++    deferWeightCopies(program, inputs);
+     arena.relocate(program, storage.buffer);
+     return std::move(program);
+   }

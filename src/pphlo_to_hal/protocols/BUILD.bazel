@@ -1,0 +1,14 @@
+genrule(
+    name = "default_profile",
+    srcs = ["aby3.json"],
+    outs = ["DefaultProfile.inc"],
+    cmd = """(echo 'R"PROFILE('; cat $<; echo ')PROFILE"') > $@""",
+)
+
+cc_library(
+    name = "profiles",
+    textual_hdrs = [":default_profile"],
+    visibility = ["//src/pphlo_to_hal/native:__pkg__"],
+)
+
+exports_files(["minimal.json", "aby3.json"])

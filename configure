@@ -1,0 +1,62 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 0 ]; then
+    echo 'Usage: ./configure' >&2
+    exit 2
+fi
+if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
+    echo 'The PyTorch compiler setup requires Linux x86_64.' >&2
+    exit 1
+fi
+for tool in uv git; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "configure: install $tool and add it to PATH." >&2
+        exit 1
+    fi
+done
+
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+venv="$root/build/mc-venv"
+mkdir -p "$root/build"
+
+export USE_BAZEL_VERSION=6.5.0
+if [ "$(bazel --version 2>/dev/null)" != 'bazel 6.5.0' ]; then
+    bazel_dir="$root/build/bazel-6.5.0/bin"
+    bazel="$bazel_dir/bazel"
+    bazel_sha256=a40ac69263440761199fcb8da47ad4e3f328cbe79ffbf4ecc14e5ba252857307
+    if [ ! -x "$bazel" ] || ! printf '%s  %s\n' "$bazel_sha256" "$bazel" | sha256sum --check --status; then
+        mkdir -p "$bazel_dir"
+        (
+            download=$(mktemp "$bazel_dir/.bazel-XXXXXXXX")
+            trap 'rm -f "$download"' EXIT
+            curl --fail --silent --show-error --location --retry 2 \
+                https://releases.bazel.build/6.5.0/release/bazel-6.5.0-linux-x86_64 \
+                --output "$download"
+            printf '%s  %s\n' "$bazel_sha256" "$download" | sha256sum --check
+            chmod +x "$download"
+            mv -f "$download" "$bazel"
+        )
+    fi
+    export PATH="$bazel_dir:$PATH"
+fi
+
+if [ ! -x "$venv/bin/python" ]; then
+    uv venv --managed-python --python 3.11 "$venv"
+fi
+uv pip install --python "$venv/bin/python" \
+    --index https://download.pytorch.org/whl/cpu \
+    -r "$root/src/requirements.txt" 'torch==2.3.0+cpu' 'numpy<2'
+
+PYTHON_BIN_PATH="$venv/bin/python" PATH="$venv/bin:$PATH" \
+    BAZEL_OUTPUT_USER_ROOT="$root/build/bazel-cache" \
+    "$root/src/pphlo_to_hal/build_hal_tools.sh"
+
+output=$(mktemp -d "$root/build/mc-configure-XXXXXXXX")
+trap 'rm -rf "$output"' EXIT
+(
+    unset VIRTUAL_ENV GPU_MPC_OPT
+    cd "$root/src"
+    ./mc first_example.py -o "$output"
+)
+echo 'Compiler ready. From src, run ./mc first_example.py --protocol aby3.'

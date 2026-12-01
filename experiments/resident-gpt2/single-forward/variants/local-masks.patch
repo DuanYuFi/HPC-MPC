@@ -1,0 +1,41 @@
+--- original
++++ variant
+@@ -16,7 +16,8 @@
+   return base + range.firstBlock + (pos - range.wordOffset / 2);
+ }
+ 
+-__global__ void generateAndSendMasks(ulonglong2 *local, ulonglong2 *remote,
++template<bool Send>
++__device__ inline void generateBitslicedMasks(ulonglong2 *local, ulonglong2 *remote,
+                                      const MaskTile *ranges, size_t count,
+                                      size_t first, size_t length, const uint64_t *base,
+                                      const aes::RoundKeys *key) {
+@@ -54,11 +55,26 @@
+     br_aes_ct_ortho(q);
+     const auto pack = [](uint32_t low, uint32_t high) { return uint64_t(high) << 32 | low; };
+     auto x = make_ulonglong2(pack(q[0], q[2]), pack(q[4], q[6]));
+-    local[first + i] = remote[i] = x;
++    local[first + i] = x;
++    if constexpr (Send) remote[i] = x;
+     if (i + 32 < length) {
+       auto y = make_ulonglong2(pack(q[1], q[3]), pack(q[5], q[7]));
+-      local[first + i + 32] = remote[i + 32] = y;
++      local[first + i + 32] = y;
++      if constexpr (Send) remote[i + 32] = y;
+     }
+   }
+ }
++
++__global__ void generateAndSendMasks(ulonglong2 *local, ulonglong2 *remote,
++                                     const MaskTile *ranges, size_t count,
++                                     size_t first, size_t length, const uint64_t *base,
++                                     const aes::RoundKeys *key) {
++  generateBitslicedMasks<true>(local, remote, ranges, count, first, length, base, key);
++}
++
++__global__ void generateLocalMasks(ulonglong2 *out, const MaskTile *ranges,
++                                   size_t count, size_t blocks, const uint64_t *base,
++                                   const aes::RoundKeys *key) {
++  generateBitslicedMasks<false>(out, nullptr, ranges, count, 0, blocks, base, key);
++}
+ }  // namespace gpu_mpc::aby3

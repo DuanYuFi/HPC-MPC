@@ -1,0 +1,25 @@
+# Restore only the legacy signed local truncation routine.
+genrule(
+    name = "trunc1_lower_source",
+    srcs = ["//src/protocols/aby3:Lower.cc", "trunc1.patch"],
+    outs = ["Trunc1Lower.cc"],
+    visibility = ["//experiments/resident-gpt2/single-forward/memory:__pkg__"],
+    cmd = "cat $(location //src/protocols/aby3:Lower.cc) > $@.base && " +
+          "patch -s -o $@ $@.base < $(location trunc1.patch) && rm $@.base",
+)
+
+cc_binary(
+    name = "trunc1-compiler",
+    srcs = [
+        ":trunc1_lower_source",
+        "//experiments/resident-gpt2:compiler.cc",
+        "//src/pphlo_to_hal/native:PlanInputs.h",
+    ],
+    local_defines = ["lowerAby3=lowerAby3Trunc1"],
+    deps = [
+        "//src/pphlo_to_hal/native:hal",
+        "//src/protocols/aby3:lower",
+        "@llvm-project//mlir:Parser",
+        "@spulib//libspu/dialect/pphlo/IR:dialect",
+    ],
+)

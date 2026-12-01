@@ -1,0 +1,85 @@
+--- original
++++ variant
+@@ -224,7 +224,6 @@
+ 
+  private:
+   ProtocolGraph graph_;
+-  unsigned nextTruncParty_ = 0;
+ 
+   NodeId node(unsigned party, Shape shape, Operation op, std::vector<NodeId> deps = {}) {
+     graph_.nodes.push_back({party, std::move(shape), std::move(op), std::move(deps)});
+@@ -491,63 +490,17 @@
+     });
+   }
+ 
+-  // TruncPrSp (Dalskov, Escudero & Keller), with SPU's signed bias.
+-  // For -2^62 <= x < 2^62, x + 2^62 has a zero high bit. All arithmetic
+-  // below is FM64; only the two computing parties open the masked word.
+-  Replicated truncate(const Replicated &x, Shape out, unsigned bits) {
+-    if (bits == 63) {
+-      // The bias must be divisible by the divisor. Two independent
+-      // stochastic shifts preserve the expectation and the adjacent outputs.
+-      auto first = truncate(x, out, 62);
+-      return truncate(first, out, 1);
+-    }
+-    const unsigned a = nextTruncParty_, b = (a + 1) % 3, h = (a + 2) % 3;
+-    nextTruncParty_ = b;
+-    auto literal = [&](unsigned p, uint64_t value) {
+-      return node(p, out, Literal{{value}});
+-    };
+-    auto shiftLocal = [&](NodeId v, ShiftKind kind, unsigned amount) {
+-      return node(graph_.nodes.at(v).party, out, Shift{amount, kind}, {v});
+-    };
+-    auto middleBits = [&](NodeId v) {
+-      return shiftLocal(shiftLocal(v, ShiftKind::Left, 1), ShiftKind::Right, bits + 1);
+-    };
+-
+-    auto ra = pairRandom(a, h, out), rb = pairRandom(b, h, out);
+-    auto r = bin(Binary::Add, ra[1], rb[1]);
+-    // B derives one additive share of each correction from its edge to H.
+-    // H supplies the complementary shares to A. The two pads are independent.
+-    auto topB = pairRandom(b, h, out), midB = pairRandom(b, h, out);
+-    auto topA = send(bin(Binary::Sub, shiftLocal(r, ShiftKind::Right, 63), topB[1]), a);
+-    auto midA = send(bin(Binary::Sub, middleBits(r), midB[1]), a);
+-
+-    auto biased = bin(Binary::Add, bin(Binary::Add, x[a][0], x[a][1]),
+-                      literal(a, uint64_t{1} << 62));
+-    auto ca = bin(Binary::Add, biased, ra[0]);
+-    auto cb = bin(Binary::Add, x[b][1], rb[0]);
+-    auto openA = bin(Binary::Add, ca, send(cb, a));
+-    auto openB = bin(Binary::Add, cb, send(ca, b));
+-
+-    // b' = msb(r) XOR msb(c). If msb(c)=1, negate both shares of
+-    // msb(r) and add one on A only. The same holds after scaling by 2^(63-m).
+-    auto corrected = [&](unsigned p, NodeId c, NodeId top, NodeId mid) {
+-      auto msb = shiftLocal(c, ShiftKind::Right, 63);
+-      auto neg = bin(Binary::Sub, literal(p, p == a ? 1 : 0), top);
+-      auto bit = node(p, out, Select{}, {msb, top, neg});
+-      return bin(Binary::Sub, shiftLocal(bit, ShiftKind::Left, 63 - bits), mid);
+-    };
+-    auto ya = bin(Binary::Add, middleBits(openA), corrected(a, openA, topA, midA));
+-    ya = bin(Binary::Sub, ya, literal(a, uint64_t{1} << (62 - bits)));
+-    auto yb = corrected(b, openB, topB[0], midB[0]);
+-
+-    auto left = pairRandom(a, h, out), right = pairRandom(b, h, out);
+-    ya = bin(Binary::Sub, ya, left[0]);
+-    yb = bin(Binary::Sub, yb, right[0]);
+-    Replicated result;
+-    result[a] = {left[0], bin(Binary::Add, ya, send(yb, a))};
+-    result[b] = {bin(Binary::Add, yb, send(ya, b)), right[0]};
+-    result[h] = {right[1], left[1]};
+-    return result;
++  // ABY3 Fig. 2. P1/P3 already share the first component, and P2/P3 the
++  // fresh mask. Only the middle component has to cross parties.
++  Replicated truncate(const Replicated &t, Shape out, unsigned bits) {
++    auto r = pairRandom(1, 2, out);
++    auto u1 = node(0, out, Shift{bits}, {t[0][0]});
++    auto u1Replica = node(2, out, Shift{bits}, {t[2][1]});
++    auto sum = node(1, out, Binary::Add, {t[1][0], t[1][1]});
++    auto shifted = node(1, out, Shift{bits}, {sum});
++    auto u2 = node(1, out, Binary::Sub, {shifted, r[0]});
++    auto received = node(0, out, Transfer{1}, {u2});
++    return {{{u1, received}, {u2, r[0]}, {r[1], u1Replica}}};
+   }
+ };
+ }  // namespace

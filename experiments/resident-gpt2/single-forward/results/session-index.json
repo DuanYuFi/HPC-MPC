@@ -1,0 +1,1410 @@
+{
+  "large-first-use-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentee911ad4c7a8f313-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentee911ad4c7a8f313-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentee911ad4c7a8f313-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "c8699a1f00cbcc3513a4632b72e541545da144fec7e418645bf124e3b48c11fc",
+    "plan_sha256": {
+      "P1": "940263208a3e3354b6f821bf493d440a88e5d93aeeba2d613da9d587ee9456d6",
+      "P2": "3045fe3c111bf41f0124c876619cd1b2de28fdcde4c3a28fbacd5a60d5778e6f",
+      "P3": "413063bd9c22af457874f9565044742ca40edcda4fb3343996b1df014ab8f322"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1136,
+    "full_requests_verified": 22
+  },
+  "large-first-use-scalar.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident1e27ed58ccdd2353-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident1e27ed58ccdd2353-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident1e27ed58ccdd2353-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "3a39e76f5c700d876b603d33c024cb6017faa2e86603c0e1f020d06abb4c2d16",
+    "plan_sha256": {
+      "P1": "940263208a3e3354b6f821bf493d440a88e5d93aeeba2d613da9d587ee9456d6",
+      "P2": "3045fe3c111bf41f0124c876619cd1b2de28fdcde4c3a28fbacd5a60d5778e6f",
+      "P3": "413063bd9c22af457874f9565044742ca40edcda4fb3343996b1df014ab8f322"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1464,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/baseline-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident9d9560f410524727-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident9d9560f410524727-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident9d9560f410524727-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "940263208a3e3354b6f821bf493d440a88e5d93aeeba2d613da9d587ee9456d6",
+      "P2": "3045fe3c111bf41f0124c876619cd1b2de28fdcde4c3a28fbacd5a60d5778e6f",
+      "P3": "413063bd9c22af457874f9565044742ca40edcda4fb3343996b1df014ab8f322"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1136,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/embedding-compare-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentdd1577065de1188d-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentdd1577065de1188d-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentdd1577065de1188d-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "af11acfc46d96e71873376ade1a7a350feda1b5ad54d56208d37252191cf498b",
+      "P2": "294630ffaf3af53308e4f3b855189cccfb5baa004a53bf495d6fe6345a0994a0",
+      "P3": "fa978d505adbab4371d03d1a1ebc32e76ac4341ac07da546c37d80a62abbdcdb"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1156,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/local-copy-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residenta8be2ab258b2a7c9-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residenta8be2ab258b2a7c9-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residenta8be2ab258b2a7c9-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "940263208a3e3354b6f821bf493d440a88e5d93aeeba2d613da9d587ee9456d6",
+      "P2": "3045fe3c111bf41f0124c876619cd1b2de28fdcde4c3a28fbacd5a60d5778e6f",
+      "P3": "413063bd9c22af457874f9565044742ca40edcda4fb3343996b1df014ab8f322"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1152,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/local-hybrid-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentd4974715f95f5610-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentd4974715f95f5610-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentd4974715f95f5610-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "940263208a3e3354b6f821bf493d440a88e5d93aeeba2d613da9d587ee9456d6",
+      "P2": "3045fe3c111bf41f0124c876619cd1b2de28fdcde4c3a28fbacd5a60d5778e6f",
+      "P3": "413063bd9c22af457874f9565044742ca40edcda4fb3343996b1df014ab8f322"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1124,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/trunc1-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentfbea2d4b29646c4d-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentfbea2d4b29646c4d-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentfbea2d4b29646c4d-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "ab2378034fe4ec061ccbde722bdadfc506a023939bf27b4a1c4115e3c8c57d35",
+      "P2": "f82416ed4a4d74d313abc29f2c314958e83951385cabd9627e0d5ce6e6459d5b",
+      "P3": "0cd2ef8938c13cd92d4a337872bfef14d5c8ff9f37961866ea19bd46a10ee55f"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1028,
+    "full_requests_verified": 22
+  },
+  "large-first-use-variants/truncprsp-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentfc61a5c65adff52b-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentfc61a5c65adff52b-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentfc61a5c65adff52b-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0badefc50ff89542646209636fecc5f9429725c9eb9d6597c6c3f03a5d0bed0a",
+      "P2": "3ccf0bfa54c4ba3d1732bdfca683c8b294234404402532e801fbe7d4c9389e59",
+      "P3": "25a852e492b13bcf043d8ff2d403b9d534de22ecee62c12d62aeeb133484c566"
+    },
+    "fixture_sha256": "19dba4e23d0fa755ff90b5abacf88425a24e7c9288223673a880a37bf76b95df",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 1216,
+    "full_requests_verified": 22
+  },
+  "medium-bitsliced-events.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentfdc720e710a923fb-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentfdc720e710a923fb-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentfdc720e710a923fb-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "ea0031c650b2edebaf801e66d579a310dc42460f19a17f733e099e10a4eb552a",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 632,
+    "full_requests_verified": 22
+  },
+  "medium-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident4cead0e3efca840a-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident4cead0e3efca840a-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident4cead0e3efca840a-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 632,
+    "full_requests_verified": 22
+  },
+  "medium-first-use-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident61935d8e77bb7f67-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident61935d8e77bb7f67-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident61935d8e77bb7f67-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "c8699a1f00cbcc3513a4632b72e541545da144fec7e418645bf124e3b48c11fc",
+    "plan_sha256": {
+      "P1": "f290add3769e2f9dc278ed1b7ef4ac90f43860d9353f1a420ed237beee282e16",
+      "P2": "79f60abd7be81fedd2ae75c587683be60d99cdc480fdafed63ef9c80983de73e",
+      "P3": "a6b3145702519e67f2c448153ec08c7578f2a723bc0202a14ed6450d5555549f"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 636,
+    "full_requests_verified": 22
+  },
+  "medium-first-use-variants/truncprsp-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident578d3eceb2b839cb-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident578d3eceb2b839cb-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident578d3eceb2b839cb-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "432036649349cbcb4e41298a94095c904ef06b02754f29fe5a8f690e8b65f771",
+      "P2": "5b93ffcdf7039f54f2c30bdeb583e2fd720bd3478b477bd0d1efcba2c5a00640",
+      "P3": "c46e85c07ab0ce4ac6db25af9f24d9faca72e778497b5f813c0597721812c262"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 692,
+    "full_requests_verified": 22
+  },
+  "medium-scalar.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residente4d948ce6388640b-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residente4d948ce6388640b-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residente4d948ce6388640b-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "3a39e76f5c700d876b603d33c024cb6017faa2e86603c0e1f020d06abb4c2d16",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 808,
+    "full_requests_verified": 22
+  },
+  "medium-variants/baseline-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentf1b878e6e833c9a3-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentf1b878e6e833c9a3-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentf1b878e6e833c9a3-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 632,
+    "full_requests_verified": 22
+  },
+  "medium-variants/embedding-compare-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident0dedbf8cfde3edf1-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident0dedbf8cfde3edf1-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident0dedbf8cfde3edf1-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "61ac28e42e4804b8ea1145d09b51de1598ccd81ac11dffb15d7b0143388e6bf3",
+      "P2": "d1c364dc69fbb9f0a9bf343a285e1a6b183e48fdf574b7df743427cf82eaca52",
+      "P3": "5e511d3a6cb4fc705d5af1f4812d1095b3b94dabb8c9393b9dbaa228396b3d29"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 648,
+    "full_requests_verified": 22
+  },
+  "medium-variants/gelu-bolt-shared-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident844aa9330bbc287e-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident844aa9330bbc287e-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident844aa9330bbc287e-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "4fecb0cfd087b31aa25be473e36746ab09239f2cea9f16aa61958b9fe4fa52ad",
+      "P2": "ced10182b92def5089839ec86a7297a09b762f1d2226699ea40524f7848f5d3c",
+      "P3": "7c4d2db8e178c00515e4b035c295651c521ac7315bf2aca4204938b936e70f23"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 636,
+    "full_requests_verified": 22
+  },
+  "medium-variants/gelu-puma-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentf29378c226c394ef-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentf29378c226c394ef-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentf29378c226c394ef-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "e7d4494af8460258e7241eaf7de191dd3d599080ca585bd69f9b8d293ae451bb",
+      "P2": "2f228fe42e462bd4bf299433cc279458129c12c1202b6c29276fa649d38ade51",
+      "P3": "9d7be0819b688cf305233079acd6b3932923d841c9117a7feaeaf8f187e2dfcb"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 652,
+    "full_requests_verified": 22
+  },
+  "medium-variants/gelu-puma-shared-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residented1918b5f91718d2-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residented1918b5f91718d2-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residented1918b5f91718d2-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "09865e2ef6c02323736082e4b28fa7dbb39929e9e21fbf49d8db0be360992f82",
+      "P2": "5be98533c8fcf612b94e2b6e4d6353751734690c29b20ffd465619844aab9a49",
+      "P3": "f02cce7d2585badd34e28bfac8549f61cb95e9c06cc04e1ef3149f604a361cba"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 656,
+    "full_requests_verified": 22
+  },
+  "medium-variants/gelu-tanh-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident76968903e93f13b7-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident76968903e93f13b7-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident76968903e93f13b7-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "370095f7dafd51c014cb60cc596b5ba6e4d9a0824922e709343a3c6dc030cf72",
+      "P2": "cb83f1500227d9452186f689c66e7417112713452dcc45edf9a7a36171ccf884",
+      "P3": "343396010030be89f6e6c8d117fd1f273fe5375f00d6416bdffbe5c8c46f3ba8"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 668,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-copy-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentad3107f88a9d23b7-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentad3107f88a9d23b7-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentad3107f88a9d23b7-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 644,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-copy-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident41cf2ca98819c50f-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident41cf2ca98819c50f-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident41cf2ca98819c50f-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 644,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-fused-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident87f95e797f347c0c-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident87f95e797f347c0c-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident87f95e797f347c0c-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 640,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-fused-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident0e34595edbca1948-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident0e34595edbca1948-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident0e34595edbca1948-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 644,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-hybrid-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident5ae82a6c802754ea-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident5ae82a6c802754ea-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident5ae82a6c802754ea-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 628,
+    "full_requests_verified": 22
+  },
+  "medium-variants/local-hybrid-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident865bcac677e757d7-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident865bcac677e757d7-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident865bcac677e757d7-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "86b8e61568f1ecfe70150e66f5bce92375b6e183ff8c1ba7ea7f30fd226640e8",
+      "P2": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+      "P3": "395130c9bd6d6dc76c9b1a3a439b8c6024b2e71659ff3afc7532597377d70b09"
+    },
+    "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 628,
+    "full_requests_verified": 22
+  },
+  "small-bitsliced-events.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident26f04f575df38abd-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident26f04f575df38abd-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident26f04f575df38abd-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "ea0031c650b2edebaf801e66d579a310dc42460f19a17f733e099e10a4eb552a",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 284,
+    "full_requests_verified": 22
+  },
+  "small-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentea37878f9a47a41a-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentea37878f9a47a41a-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentea37878f9a47a41a-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 288,
+    "full_requests_verified": 22
+  },
+  "small-first-use-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentd6c492cbe0c867ac-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentd6c492cbe0c867ac-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentd6c492cbe0c867ac-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+    "plan_sha256": {
+      "P1": "d80bab7ef41f54d235986482530658f60f1b89dc32242faf01737ba7cd3ad1cd",
+      "P2": "5d2eb2075e8134603dde00af939ac03ede98320671ae3313431f57394cc0e95d",
+      "P3": "6b046a66ce90206d0291939b8843951028c917d4340aababf34ebd1edd757500"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 284,
+    "full_requests_verified": 22
+  },
+  "small-first-use-variants/truncprsp-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residente142d8af2276d451-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residente142d8af2276d451-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residente142d8af2276d451-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "ba68e1965ddf546f940a5a79c9e318b478c87c2baae9a4c4fc11295c6a592920",
+      "P2": "4ca3c5bb938f70ce239887ef12ded919da6d2474dd54719026a95b223a242167",
+      "P3": "f83c2fb86545b59da6723ea668cd229ca7fb71367e67c575098c306f79a59c62"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 320,
+    "full_requests_verified": 22
+  },
+  "small-one-block-bitsliced-events.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentbef078034fd197ec-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentbef078034fd197ec-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentbef078034fd197ec-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "ea0031c650b2edebaf801e66d579a310dc42460f19a17f733e099e10a4eb552a",
+    "plan_sha256": {
+      "P1": "c4ef7ae85d2858401d2815c71c24d6f466d2736c9fbbb44126dee5354e7570d8",
+      "P2": "a5151594782fefc52b6e9b1fe8eeac42e64c8d80b6d626600936fd83254378af",
+      "P3": "cfb2e58dcae7585b85661da4ebce4cf2c252cfee0a230b5ac30c941c905899bc"
+    },
+    "fixture_sha256": "10faec5766be2d4f86a60c4f8632123cc4eab1f1c320a352ed3c0bc201855e4f",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 112,
+    "full_requests_verified": 22
+  },
+  "small-one-block-bitsliced.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentd735d4771084a3b0-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentd735d4771084a3b0-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentd735d4771084a3b0-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "21649f3c28e72f80c5268b3d8fde037596fb9eab33d4bfd0429a6de0a507558f",
+    "plan_sha256": {
+      "P1": "c4ef7ae85d2858401d2815c71c24d6f466d2736c9fbbb44126dee5354e7570d8",
+      "P2": "a5151594782fefc52b6e9b1fe8eeac42e64c8d80b6d626600936fd83254378af",
+      "P3": "cfb2e58dcae7585b85661da4ebce4cf2c252cfee0a230b5ac30c941c905899bc"
+    },
+    "fixture_sha256": "10faec5766be2d4f86a60c4f8632123cc4eab1f1c320a352ed3c0bc201855e4f",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 112,
+    "full_requests_verified": 22
+  },
+  "small-scalar.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident1ec2f36f9d6d0da0-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident1ec2f36f9d6d0da0-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident1ec2f36f9d6d0da0-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "3a39e76f5c700d876b603d33c024cb6017faa2e86603c0e1f020d06abb4c2d16",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 360,
+    "full_requests_verified": 22
+  },
+  "small-variants/baseline-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident09e5483753a1e9bb-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident09e5483753a1e9bb-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident09e5483753a1e9bb-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 284,
+    "full_requests_verified": 22
+  },
+  "small-variants/embedding-compare-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident39b9a9fe88b092d9-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident39b9a9fe88b092d9-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident39b9a9fe88b092d9-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "6ee5b8c7a35177d08a6e2e18eeaa5aebc9308e4ef8d39c9d257d17191d6ff7df",
+      "P2": "58eeb2a0ee1bfd50fa53f29c7cf05d86dcec01b8c4d858d48534a20ee25696e2",
+      "P3": "3958d5dd38b2ae2aece611c65a2380d99bdc0eb711586015a0abee540ef9f178"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 300,
+    "full_requests_verified": 22
+  },
+  "small-variants/gelu-bolt-shared-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident9745fdf6641ad0a2-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident9745fdf6641ad0a2-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident9745fdf6641ad0a2-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "93e523c87e8818ec46f21784a29e56cfdb895ceb84d1e30f54ec7cb7d026c4d4",
+      "P2": "54d394681172fdcdd441a798995ecda53015ddf93e9e13f9bdb6b31ecca94483",
+      "P3": "c57cbdb4301e6d467ae43ab7fa3e68d1937ae1a1f46a93f12d0709a710422d1c"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 288,
+    "full_requests_verified": 22
+  },
+  "small-variants/gelu-puma-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentef54b76c7a8e50e3-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 18,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentef54b76c7a8e50e3-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentef54b76c7a8e50e3-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "67c2f2049569f07da472cfa85ce87d37cd9cdd0a07a9f6818a8548539de472b1",
+      "P2": "bcdb0df7ea6167e686ef30f72cd105635a3b6c12675f74023b6e4ca7118b5667",
+      "P3": "a0de0e348ea9499c4f8e9fef36fbd7318eb7a6a5633480a00ed03fae56114173"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 296,
+    "full_requests_verified": 22
+  },
+  "small-variants/gelu-puma-shared-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residenta5862a660acc3780-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residenta5862a660acc3780-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residenta5862a660acc3780-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "f868a34c82bdd146b490652ea262f1e4f16a48095656112e92099eb84c4e60aa",
+      "P2": "f99f123fdd8f197738fed516a11697b236f1775100be98779723854bdd7684f9",
+      "P3": "ea197747e5b02d45858dbdc0641064e5b7b8285c9c38193b5fce4ebc018ec1f9"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 292,
+    "full_requests_verified": 22
+  },
+  "small-variants/gelu-tanh-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentbeeaf0b7209427bd-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentbeeaf0b7209427bd-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentbeeaf0b7209427bd-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "42e431bccf65129da7b3b10756aca43d233a1fbcf301c87e17a0fa2cef914dd7",
+      "P2": "913adaad0a24d27885a17ec5bfefcfc57f550d8306da995913c15f9ea823167f",
+      "P3": "e92a185f52c447546b0875d504fc825c83c5353b2a190e5e304b9df932456edb"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 300,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-copy-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident70bf54bc2c01ab40-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident70bf54bc2c01ab40-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident70bf54bc2c01ab40-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 292,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-copy-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentfc4ac0eb0358f426-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentfc4ac0eb0358f426-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentfc4ac0eb0358f426-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 292,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-fused-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident217572039e11c54b-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident217572039e11c54b-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident217572039e11c54b-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 288,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-fused-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentb94300c554a3b653-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentb94300c554a3b653-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentb94300c554a3b653-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 288,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-hybrid-1.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "residentf7c2e3fc1ce5f741-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "residentf7c2e3fc1ce5f741-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "residentf7c2e3fc1ce5f741-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 284,
+    "full_requests_verified": 22
+  },
+  "small-variants/local-hybrid-2.json": {
+    "three_started_container_workers": {
+      "p1": {
+        "container_name": "resident8623cdd04b40b04c-p1-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-704498c2-6260-4df7-86c6-841c87666a2a"
+      },
+      "p2": {
+        "container_name": "resident8623cdd04b40b04c-p2-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-096891ec-4f5c-4127-b1eb-2c2188cf48d0"
+      },
+      "p3": {
+        "container_name": "resident8623cdd04b40b04c-p3-1",
+        "compose_image": "gpu-mpc-me:local",
+        "worker_pid_in_container": 17,
+        "assigned_gpu_uuid": "GPU-7b9e2790-e2f9-4e92-bfa4-9b75e66e915f"
+      }
+    },
+    "worker_sha256": "b2fbbcab28a06afa256e61d807e7902e60313207233c858631ed5708542ebd52",
+    "plan_sha256": {
+      "P1": "0d4c51c9a9a2a12535a3cf9d6a96deecf0ee4aab1d37e1747a202cc475a027cf",
+      "P2": "61a4e00f547ee5ecbeac40624284729730abe97eff2c5ca7217a69f026562690",
+      "P3": "4f7cbcca76b902a4fd506933bef89c5b23ec5ead24f08abb1e1b61c83b5d7cda"
+    },
+    "fixture_sha256": "c5854f012b86dee35a7419fe2ca3df0c706c2cc5572cfa10287395e4d49cc059",
+    "nvlink_routing_edges": 6,
+    "gpu_memory_sample_count": 284,
+    "full_requests_verified": 22
+  }
+}

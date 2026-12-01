@@ -1,0 +1,193 @@
+{
+  "signals": [
+    {
+      "src": 1,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "storage": "device"
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "storage": "device"
+    }
+  ],
+  "arenas": [
+    {
+      "src": 1,
+      "dst": 0,
+      "bytes": 201326592
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "bytes": 69206016
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "bytes": 1084227584
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "bytes": 245366784
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "bytes": 228589568
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "bytes": 100663296
+    }
+  ],
+  "batches": [
+    {
+      "prg_base": 0,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01392519474029541
+    },
+    {
+      "prg_base": 120211168,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013378381729125977
+    },
+    {
+      "prg_base": 240422336,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01514938473701477
+    },
+    {
+      "prg_base": 360633504,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013156980276107788
+    },
+    {
+      "prg_base": 480844672,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.014069825410842896
+    },
+    {
+      "prg_base": 601055840,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013544753193855286
+    },
+    {
+      "prg_base": 721267008,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.014021158218383789
+    },
+    {
+      "prg_base": 841478176,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012920618057250977
+    },
+    {
+      "prg_base": 961689344,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013555169105529785
+    },
+    {
+      "prg_base": 1081900512,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.015602201223373413
+    },
+    {
+      "prg_base": 1202111680,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013536691665649414
+    },
+    {
+      "prg_base": 1322322848,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012967467308044434
+    },
+    {
+      "prg_base": 1442534016,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.01365053653717041
+    },
+    {
+      "prg_base": 1562745184,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012684106826782227
+    },
+    {
+      "prg_base": 1682956352,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013917237520217896
+    },
+    {
+      "prg_base": 1803167520,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012661069631576538
+    },
+    {
+      "prg_base": 1923378688,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.015374451875686646
+    },
+    {
+      "prg_base": 2043589856,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012453287839889526
+    },
+    {
+      "prg_base": 2163801024,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.014024049043655396
+    },
+    {
+      "prg_base": 2284012192,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013431638479232788
+    },
+    {
+      "prg_base": 2404223360,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.013838529586791992
+    },
+    {
+      "prg_base": 2524434528,
+      "prg_blocks": 120211168,
+      "max_abs_error": 0.012624144554138184
+    }
+  ],
+  "deployment": "bare-metal control, three independent me processes",
+  "model": "GPT-2 Small",
+  "layers": 12,
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "nvlink_probe_tx_bytes": {
+    "P1->P2": 16777216,
+    "P1->P3": 16777216,
+    "P2->P1": 16777216,
+    "P2->P3": 16777216,
+    "P3->P1": 16777216,
+    "P3->P2": 16777216
+  }
+}

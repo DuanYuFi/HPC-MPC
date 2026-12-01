@@ -1,0 +1,13 @@
+{
+  "size": "medium",
+  "layers": 24,
+  "original_commands": 246136,
+  "first_event_at_command": 1,
+  "intervals": 296,
+  "sha256": {
+    "P2.mplan": "76ccaf90902a2ff449288275a718aaaecf158bf401293b5612e40e3fb7ff5dd1",
+    "model.hal.mlir": "27e57173369f03a9b7a1736b624f5c560085aaffd2d0c55aae975f19db48c292",
+    "model.pphlo.mlir": "55a92c48e55eb5ca09fc387b7b1e61e31de43d961929991218e96ca64344e364",
+    "bounds.txt": "777fdda5b5165ed9e6aa3aa51b326e05a6feb9b57bf1cf0d34df78cb2e85bc50"
+  }
+}

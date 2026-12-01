@@ -1,0 +1,24 @@
+{
+  "server_running": true,
+  "removed_task_tmpfs_tree": "/dev/shm/gpu-mpc-forward-1201",
+  "tree_absent": true,
+  "verified_local_and_remote_archive_sha256_count": 44,
+  "gpus": [
+    "0, 0 MiB, 0 %",
+    "1, 0 MiB, 0 %",
+    "2, 0 MiB, 0 %",
+    "3, 0 MiB, 0 %"
+  ],
+  "remaining_task_containers": [],
+  "remaining_task_networks": [],
+  "remaining_task_volumes": [],
+  "existing_non_task_container_count": 15,
+  "tmpfs_usage": [
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "tmpfs           181G     0  181G   0% /dev/shm"
+  ],
+  "root_usage": [
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "/dev/vda3        99G   79G   16G  84% /"
+  ]
+}

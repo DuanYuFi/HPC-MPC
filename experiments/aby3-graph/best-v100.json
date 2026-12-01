@@ -1,0 +1,218 @@
+{
+  "model_sha256": "abcaff148c0eb513ded34b4d2eed1ba17dd84ce654d528c0f17b3be6d4a04136",
+  "devices": "0,3,2",
+  "batch_size": 128,
+  "threads_per_block": 128,
+  "prg": "single key per party pair, in-batch",
+  "warmup": 2,
+  "measured_per_session": 20,
+  "drain": 1,
+  "summary": {
+    "n": 80,
+    "p50_ms": 5.265964500000001,
+    "p95_ms": 5.3440054
+  },
+  "plain_reference": {
+    "n": 200,
+    "p50_ms": 0.4008575,
+    "p95_ms": 0.4340046
+  },
+  "sessions": [
+    {
+      "pair": 1,
+      "variant": "optimized",
+      "samples_ms": [
+        5.268078,
+        5.195274,
+        5.288193,
+        5.323614,
+        5.221492,
+        5.301133,
+        5.239986,
+        5.258267,
+        5.300616,
+        5.275792,
+        5.320816,
+        5.231623,
+        5.316968,
+        5.229396,
+        5.197838,
+        5.238161,
+        5.242925,
+        5.267782,
+        5.309665,
+        5.251433
+      ],
+      "max_logit_abs_error": 2.682209014892578e-05,
+      "n": 20,
+      "p50_ms": 5.2630245,
+      "p95_ms": 5.3209558999999995
+    },
+    {
+      "pair": 2,
+      "variant": "optimized",
+      "samples_ms": [
+        5.293259,
+        5.275238,
+        5.240347,
+        5.263952,
+        5.335773,
+        5.339094,
+        5.31076,
+        5.215954,
+        5.191943,
+        5.262353,
+        5.237723,
+        5.326731,
+        5.302591,
+        5.255596,
+        5.341593,
+        5.324627,
+        5.378488,
+        5.316225,
+        5.307902,
+        5.261049
+      ],
+      "max_logit_abs_error": 2.3543834686279297e-05,
+      "n": 20,
+      "p50_ms": 5.297924999999999,
+      "p95_ms": 5.34343775
+    },
+    {
+      "pair": 3,
+      "variant": "optimized",
+      "samples_ms": [
+        5.312,
+        5.226887,
+        5.24186,
+        5.202936,
+        5.343764,
+        5.23884,
+        5.348592,
+        5.303812,
+        5.187981,
+        5.281264,
+        5.18488,
+        5.336413,
+        5.331689,
+        5.375093,
+        5.228097,
+        5.268377,
+        5.403058,
+        5.332813,
+        5.260038,
+        5.163348
+      ],
+      "max_logit_abs_error": 2.7120113372802734e-05,
+      "n": 20,
+      "p50_ms": 5.274820500000001,
+      "p95_ms": 5.37649125
+    },
+    {
+      "pair": 4,
+      "variant": "optimized",
+      "samples_ms": [
+        5.264147,
+        5.272317,
+        5.218982,
+        5.31821,
+        5.246947,
+        5.228163,
+        5.261153,
+        5.194281,
+        5.257253,
+        5.338921,
+        5.183177,
+        5.171153,
+        5.24414,
+        5.316943,
+        5.326408,
+        5.235002,
+        5.184201,
+        5.245558,
+        5.303979,
+        5.283463
+      ],
+      "max_logit_abs_error": 2.6702880859375e-05,
+      "n": 20,
+      "p50_ms": 5.2521,
+      "p95_ms": 5.32703365
+    }
+  ],
+  "acceptance": {
+    "three_gpu_openssl_words": 58428,
+    "codec_cases": 13,
+    "delayed_batches": 12,
+    "worker_exit": 42,
+    "signals": [
+      {
+        "src": 1,
+        "dst": 0,
+        "storage": "device"
+      },
+      {
+        "src": 2,
+        "dst": 0,
+        "storage": "device"
+      },
+      {
+        "src": 0,
+        "dst": 1,
+        "storage": "device"
+      },
+      {
+        "src": 2,
+        "dst": 1,
+        "storage": "device"
+      },
+      {
+        "src": 0,
+        "dst": 2,
+        "storage": "device"
+      },
+      {
+        "src": 1,
+        "dst": 2,
+        "storage": "device"
+      }
+    ],
+    "calls_per_worker": [
+      12,
+      12,
+      12
+    ],
+    "mlp_batches": 8,
+    "mlp_max_abs_error": 2.9981136322021484e-05,
+    "mlp_graph_launches": 24,
+    "cpu_socket_calls_in_replay": 0,
+    "intermediate_cuda_calls": 0
+  },
+  "environment": [
+    "index, name, pci.bus_id, driver_version",
+    "0, Tesla V100-SXM2-16GB, 00000000:00:07.0, 580.126.09",
+    "1, Tesla V100-SXM2-16GB, 00000000:00:08.0, 580.126.09",
+    "2, Tesla V100-SXM2-16GB, 00000000:00:09.0, 580.126.09",
+    "3, Tesla V100-SXM2-16GB, 00000000:00:0A.0, 580.126.09",
+    "nvcc: NVIDIA (R) Cuda compiler driver",
+    "Copyright (c) 2005-2025 NVIDIA Corporation",
+    "Built on Tue_May_27_02:21:03_PDT_2025",
+    "Cuda compilation tools, release 12.9, V12.9.86",
+    "Build cuda_12.9.r12.9/compiler.36037853_0",
+    "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m",
+    "GPU0\t X \tNV2\tNV1\tNV2\t0-31\t0\t\tN/A",
+    "GPU1\tNV2\t X \tNV2\tNV1\t0-31\t0\t\tN/A",
+    "GPU2\tNV1\tNV2\t X \tNV1\t0-31\t0\t\tN/A",
+    "GPU3\tNV2\tNV1\tNV1\t X \t0-31\t0\t\tN/A",
+    "",
+    "Legend:",
+    "",
+    "  X    = Self",
+    "  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)",
+    "  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node",
+    "  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)",
+    "  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)",
+    "  PIX  = Connection traversing at most a single PCIe bridge",
+    "  NV#  = Connection traversing a bonded set of # NVLinks",
+    "2.7.1+cu126"
+  ]
+}

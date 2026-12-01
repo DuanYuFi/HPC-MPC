@@ -1,0 +1,11 @@
+alias(
+    name = "gpu-mpc-opt",
+    actual = "//src/pphlo_to_hal/native:gpu-mpc-opt",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "aby3-check",
+    actual = "//src/pphlo_to_hal/hal_reference:check",
+    visibility = ["//visibility:public"],
+)

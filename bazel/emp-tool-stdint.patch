@@ -1,0 +1,9 @@
+--- a/emp-tool/utils/block.h
++++ b/emp-tool/utils/block.h
+@@ -1,5 +1,6 @@
+ #ifndef EMP_UTIL_BLOCK_H__
+ #define EMP_UTIL_BLOCK_H__
+ 
++#include <stdint.h>
+ #ifdef __x86_64__
+ #include <immintrin.h>

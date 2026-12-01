@@ -1,0 +1,299 @@
+{
+  "signals": [
+    {
+      "src": 1,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "storage": "device"
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "storage": "device"
+    }
+  ],
+  "routing": [
+    {
+      "src": 0,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 4058,
+      "p2p_memcpy": 411
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "cutoff_bytes": 458752,
+      "put_signal": 8758,
+      "p2p_memcpy": 843
+    },
+    {
+      "src": 1,
+      "dst": 0,
+      "cutoff_bytes": 196608,
+      "put_signal": 8346,
+      "p2p_memcpy": 841
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "cutoff_bytes": 196608,
+      "put_signal": 3864,
+      "p2p_memcpy": 268
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "cutoff_bytes": 458752,
+      "put_signal": 3741,
+      "p2p_memcpy": 146
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 8636,
+      "p2p_memcpy": 987
+    }
+  ],
+  "mask_exchange": [
+    {
+      "src": 0,
+      "peer": 1,
+      "total_blocks": 48872584,
+      "first_block": 0,
+      "generated_blocks": 24436292
+    },
+    {
+      "src": 0,
+      "peer": 2,
+      "total_blocks": 229033560,
+      "first_block": 0,
+      "generated_blocks": 114516780
+    },
+    {
+      "src": 1,
+      "peer": 0,
+      "total_blocks": 48872584,
+      "first_block": 24436292,
+      "generated_blocks": 24436292
+    },
+    {
+      "src": 1,
+      "peer": 2,
+      "total_blocks": 43469888,
+      "first_block": 0,
+      "generated_blocks": 21734944
+    },
+    {
+      "src": 2,
+      "peer": 0,
+      "total_blocks": 229033560,
+      "first_block": 114516780,
+      "generated_blocks": 114516780
+    },
+    {
+      "src": 2,
+      "peer": 1,
+      "total_blocks": 43469888,
+      "first_block": 21734944,
+      "generated_blocks": 21734944
+    }
+  ],
+  "arenas": [
+    {
+      "src": 1,
+      "dst": 0,
+      "bytes": 528482304
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "bytes": 161480704
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "bytes": 3059744768
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "bytes": 614465536
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "bytes": 574619648
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "bytes": 209715200
+    }
+  ],
+  "batches": [
+    {
+      "prg_base": 0,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015386343002319336,
+      "top1": 15
+    },
+    {
+      "prg_base": 321376032,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015450000762939453,
+      "top1": 16
+    },
+    {
+      "prg_base": 642752064,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015317678451538086,
+      "top1": 15
+    },
+    {
+      "prg_base": 964128096,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014995187520980835,
+      "top1": 16
+    },
+    {
+      "prg_base": 1285504128,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014725923538208008,
+      "top1": 15
+    },
+    {
+      "prg_base": 1606880160,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.016516029834747314,
+      "top1": 16
+    },
+    {
+      "prg_base": 1928256192,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014493227005004883,
+      "top1": 15
+    },
+    {
+      "prg_base": 2249632224,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.01622021198272705,
+      "top1": 16
+    },
+    {
+      "prg_base": 2571008256,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014638185501098633,
+      "top1": 15
+    },
+    {
+      "prg_base": 2892384288,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015201687812805176,
+      "top1": 16
+    },
+    {
+      "prg_base": 3213760320,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.0143471360206604,
+      "top1": 15
+    },
+    {
+      "prg_base": 3535136352,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015155911445617676,
+      "top1": 16
+    },
+    {
+      "prg_base": 3856512384,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014300733804702759,
+      "top1": 15
+    },
+    {
+      "prg_base": 4177888416,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014988422393798828,
+      "top1": 16
+    },
+    {
+      "prg_base": 4499264448,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015332937240600586,
+      "top1": 15
+    },
+    {
+      "prg_base": 4820640480,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.014973163604736328,
+      "top1": 16
+    },
+    {
+      "prg_base": 5142016512,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015428304672241211,
+      "top1": 15
+    },
+    {
+      "prg_base": 5463392544,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.016042351722717285,
+      "top1": 16
+    },
+    {
+      "prg_base": 5784768576,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015458822250366211,
+      "top1": 15
+    },
+    {
+      "prg_base": 6106144608,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.0155564546585083,
+      "top1": 16
+    },
+    {
+      "prg_base": 6427520640,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.015325307846069336,
+      "top1": 15
+    },
+    {
+      "prg_base": 6748896672,
+      "prg_blocks": 321376032,
+      "max_abs_error": 0.01593911647796631,
+      "top1": 16
+    }
+  ],
+  "model": "medium",
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "peak_mib": 12104,
+  "plan_sha256": {
+    "P1": "0fe887961deeab5d0ed5b88581b494432dad6474b59c1ffb7b1381af83ddc570",
+    "P2": "aaed6b024de3f45fec6385144b62161f27ca890bba5367db9021d1f591dc927f",
+    "P3": "065bdf9fd42fc330ad18624f629ad711dfa8ac36f9e5c29e8cc75a6f65c07c11"
+  }
+}

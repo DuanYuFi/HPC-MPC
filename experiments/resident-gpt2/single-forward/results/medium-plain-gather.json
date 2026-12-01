@@ -1,0 +1,241 @@
+{
+  "model": "medium",
+  "embedding": "gather",
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "shape": [
+    2,
+    8,
+    50257
+  ],
+  "fixture_sha256": "b6dcd8ea777f207a7402f15de06886a5d1507f7ec1d33ea591905818ed151178",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "batches": [
+    {
+      "request": 0,
+      "token_set": 0,
+      "start_ns": 923362191912,
+      "logits_ready_ns": 923675321979,
+      "ms": 313.130067,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 1,
+      "token_set": 1,
+      "start_ns": 923682266321,
+      "logits_ready_ns": 923703074513,
+      "ms": 20.808192,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 2,
+      "token_set": 0,
+      "start_ns": 923705502027,
+      "logits_ready_ns": 923726171205,
+      "ms": 20.669178,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 3,
+      "token_set": 1,
+      "start_ns": 923730525679,
+      "logits_ready_ns": 923750938862,
+      "ms": 20.413183,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 4,
+      "token_set": 0,
+      "start_ns": 923753117519,
+      "logits_ready_ns": 923773617037,
+      "ms": 20.499518,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 5,
+      "token_set": 1,
+      "start_ns": 923775791755,
+      "logits_ready_ns": 923796238517,
+      "ms": 20.446762,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 6,
+      "token_set": 0,
+      "start_ns": 923798482609,
+      "logits_ready_ns": 923818861225,
+      "ms": 20.378616,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 7,
+      "token_set": 1,
+      "start_ns": 923820986126,
+      "logits_ready_ns": 923841410411,
+      "ms": 20.424285,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 8,
+      "token_set": 0,
+      "start_ns": 923843727540,
+      "logits_ready_ns": 923864121234,
+      "ms": 20.393694,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 9,
+      "token_set": 1,
+      "start_ns": 923866189840,
+      "logits_ready_ns": 923886561832,
+      "ms": 20.371992,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 10,
+      "token_set": 0,
+      "start_ns": 923888725066,
+      "logits_ready_ns": 923909119349,
+      "ms": 20.394283,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 11,
+      "token_set": 1,
+      "start_ns": 923911371182,
+      "logits_ready_ns": 923931730285,
+      "ms": 20.359103,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 12,
+      "token_set": 0,
+      "start_ns": 923933817709,
+      "logits_ready_ns": 923954162623,
+      "ms": 20.344914,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 13,
+      "token_set": 1,
+      "start_ns": 923956238252,
+      "logits_ready_ns": 923976585486,
+      "ms": 20.347234,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 14,
+      "token_set": 0,
+      "start_ns": 923978884326,
+      "logits_ready_ns": 923999232483,
+      "ms": 20.348157,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 15,
+      "token_set": 1,
+      "start_ns": 924001285418,
+      "logits_ready_ns": 924021596122,
+      "ms": 20.310704,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 16,
+      "token_set": 0,
+      "start_ns": 924023847687,
+      "logits_ready_ns": 924044200610,
+      "ms": 20.352923,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 17,
+      "token_set": 1,
+      "start_ns": 924046311826,
+      "logits_ready_ns": 924066677364,
+      "ms": 20.365538,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 18,
+      "token_set": 0,
+      "start_ns": 924068761583,
+      "logits_ready_ns": 924089061804,
+      "ms": 20.300221,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 19,
+      "token_set": 1,
+      "start_ns": 924091256545,
+      "logits_ready_ns": 924111604697,
+      "ms": 20.348152,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 20,
+      "token_set": 0,
+      "start_ns": 924113878377,
+      "logits_ready_ns": 924134179447,
+      "ms": 20.30107,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    },
+    {
+      "request": 21,
+      "token_set": 1,
+      "start_ns": 924136245217,
+      "logits_ready_ns": 924156537196,
+      "ms": 20.291979,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "top1": 16
+    }
+  ],
+  "p50_ms": 20.362320500000003,
+  "p95_ms": 20.508001
+}

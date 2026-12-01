@@ -1,0 +1,285 @@
+% !TeX program = xelatex
+% Build in report/Simple/ with: latexmk -xelatex gpu-mpc.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{xeCJK}
+\setCJKmainfont{Hiragino Sans GB}
+\setCJKsansfont{Hiragino Sans GB}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{array,booktabs}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+
+\title{基于高性能计算的安全多方计算应用实践}
+\author{}
+\date{2026 年 12 月 1 日更新}
+
+\newcommand{\slidetopic}[1]{\par\noindent\structure{\textbf{#1}}\par\smallskip}
+\newcommand{\source}[1]{\par\medskip{\footnotesize\color{black!65}数据来源\enspace #1\par}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{研究背景}
+  大模型时代，训练和推理都面临数据安全需求。
+  \medskip
+  \begin{enumerate}
+    \setlength{\itemsep}{10pt}
+    \item \textbf{联合训练基础模型}\par
+      模型厂商 A 和 B 各自拥有一部分通用知识数据，数据重叠较少。
+      双方希望联合训练一个基础能力更强的模型，同时不直接向对方披露各自的数据。
+    \item \textbf{增强模型的医疗专业能力}\par
+      模型厂商 A 希望利用医院 B 的医学知识和患者数据，增强模型的医疗专业能力。
+      医院 B 希望在合作中避免将原始数据直接交给 A。
+    \item \textbf{使用闭源模型进行私密推理}\par
+      用户 B 希望使用厂商 A 的闭源模型，同时不向 A 泄露自己的提示词（Prompt）。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{研究背景：隐私增强技术}
+  隐私增强技术（PETs）可以在训练和推理中保护数据。
+  各种技术的计算方式、信任假设和开销不同。
+  \medskip
+
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}
+      >{\raggedright\arraybackslash}p{2.35cm}
+      >{\raggedright\arraybackslash}p{2.65cm}
+      >{\raggedright\arraybackslash}p{3.40cm}
+      >{\raggedright\arraybackslash}p{4.15cm}@{}}
+      \toprule
+      \textbf{技术} & \textbf{计算方式} & \textbf{优点} & \textbf{局限} \\
+      \midrule
+      可信执行环境（TEE） & 在硬件隔离区内处理数据 & 效率最高，设计简单 & 依赖硬件信任根，易受侧信道攻击 \\
+      \addlinespace
+      联邦学习（FL） & 各方本地训练，聚合模型更新 & 效率较高，设计简单 & 参与方较少时有数据泄露风险，通信开销较高 \\
+      \addlinespace
+      安全多方计算（MPC） & 各方在秘密份额上协同计算 & 安全性可证明，效率相对较高 & 协议交互带来的通信开销较大 \\
+      \addlinespace
+      全同态加密（FHE） & 直接对密文执行计算 & 安全性可证明，通信复杂度为常数 & 密文计算开销很大 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{为什么我研究基于 MPC 的方案}
+  \slidetopic{为什么先否定 FL}
+  首先，我们的总体目标是尽量减少对可信组件的依赖，并提供尽可能强的安全保证。
+  因此，本研究暂不考虑联邦学习（FL）。
+  \par\smallskip
+  在参与方较少的 FL 中，客户端可以结合自己的梯度和可见的聚合梯度，
+  推断其他客户端的训练数据。只有两方参与时，若聚合权重已知，
+  一方即可从聚合结果中扣除自己的贡献，求出对方的梯度。
+  \par
+\end{frame}
+
+\begin{frame}{为什么我研究基于 MPC 的方案}
+  \slidetopic{为什么不考虑 FHE}
+  我认为，现阶段全同态加密（FHE）用于隐私保护机器学习（PPML）仍面临较高的计算成本。
+  据我了解，FHE 的计算开销约为明文计算的 $10^5$ 至 $10^6$ 倍。
+  在同等算力下，两者的性能仍相差数个数量级。
+  \par\medskip
+  即使未来算力提升六个数量级，模型规模也可能随之增长。
+  届时，FHE 能够实用运行的模型可能已经过时。
+  \par\medskip
+  除非模型规模增长趋缓，或 FHE 算法效率显著提高，我预计近期难以用 FHE 端到端运行大语言模型。
+  大语言模型的个别计算阶段仍可考虑使用 FHE。
+  \par
+\end{frame}
+
+\begin{frame}{为什么我研究基于 MPC 的方案}
+  \slidetopic{关于 TEE}
+  可信执行环境（TEE）可以与 MPC 结合。例如，先由 TEE 生成 Beaver 三元组，
+  再由各方使用这些三元组执行 MPC 中的 Beaver 协议。
+  \par\medskip
+  这种混合方案似乎同时承受两种技术的代价。参与方仍需为协议交互付出通信开销，
+  系统也引入了新的硬件信任根。
+  \par\medskip
+  由此产生一个权衡：为了获得可证明的安全性，我们愿意牺牲多少性能？
+  \par
+\end{frame}
+
+\begin{frame}{MPC 的极限与瓶颈}
+  \slidetopic{MPC 的理论开销下限}
+  三个计算节点都按协议执行。其中任意一个节点可能试图从所见信息推断其他方的私有数据，
+  同时假设任意两方均不串通。
+  \par
+  \medskip
+  ABY3 是这一设定下较高效的协议之一。按这里的估算，一次乘法中，每方的局部计算只需
+  2 次乘法、3 次加法和 1 次随机值生成。
+  \par\medskip
+  若完全忽略通信，本研究预计，大多数协议的纯计算开销可控制在明文的
+  1 至 2 个数量级以内。
+  \par
+\end{frame}
+
+\begin{frame}{MPC 的极限与瓶颈}
+  \slidetopic{通信延迟}
+  两台服务器相隔 10 km，以 800 Gbps 光纤传输 1 MB 数据，
+  理想情况下单程约需 \textbf{60\,$\mu$s}，其中约 50\,$\mu$s 来自光纤传播。
+  在这 50\,$\mu$s 内，高性能 GPU 可执行上亿次 FP64 乘法。
+  \par\medskip
+
+  \slidetopic{数据搬运与协议计算}
+  通信若经过操作系统内核，数据可能经历多次复制。
+  此外，一些协议本身的计算成本也较高。
+  \par\medskip
+
+  \slidetopic{FlashProve 提供的开销参照}
+  \href{https://www.anthropic.com/research/provable-inference}{Anthropic 的报告}指出，
+  FlashProve 生成推理证明所需的 GPU 时间约为 vLLM 明文推理的 \textbf{70--95 倍}。
+  \par\medskip
+
+  这给我们提出了一个问题：\textbf{当每个 MPC 节点的算力与明文基线相同时，MPC 推理能有多快？
+  端到端延迟能否控制在明文的 100 倍以内，甚至更低？}
+\end{frame}
+
+
+\begin{frame}{核心问题}
+  \slidetopic{提高 MPC 效率需要解决四个问题}
+  \begin{enumerate}
+    \setlength{\itemsep}{3pt}
+    \item 网络通信延迟
+    \item 内存、显存通信延迟
+    \item 面向具体算子的 MPC 协议
+    \item 安全性
+  \end{enumerate}
+  \medskip
+
+  \slidetopic{首先降低通信延迟}
+  \[
+    t = \frac{d}{v} + t_0
+  \]
+  其中，$d$ 是传输距离，$v$ 是信号传播速度，$t_0$ 包括由带宽决定的数据传输时间。
+  \par\smallskip
+  在上一页的光纤示例中，传播延迟 $d/v$ 占主要部分。
+  由于传播速度受光速限制，本项目优先缩短参与方之间的距离。
+\end{frame}
+
+\begin{frame}{解决通信距离问题}
+  \slidetopic{同一机架部署三方}
+  一个数据中心可以服务多家云厂商和客户。设想三个参与方分别租用同一机架上相邻的三台服务器，
+  并在这些服务器上运行 MPC 协议，以缩短彼此之间的通信距离。
+  \par\medskip
+
+  \slidetopic{对数据中心的信任假设}
+  数据中心可以通过软硬件安全措施和合同约束限制管理人员访问服务器内的数据。
+  这里沿用行业中已有的信任假设，即数据中心管理员不会访问服务器内部的数据。
+  \par\medskip
+
+  \slidetopic{方案一}
+  \textbf{将参与方的物理机器相邻部署，并采用内存到内存的直接通信。}
+  互联拓扑支持时，可利用 NVLink 等高速链路直接传输 GPU 显存中的数据。原则上，数据中心可以交付这样的服务，并通过法律协议等方式保证自己不看数据。
+\end{frame}
+
+\begin{frame}{编译与执行框架}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=6mm,
+    stage/.style={draw=structure.fg, rounded corners=2pt, minimum width=22mm,
+      minimum height=9mm, align=center},
+    flow/.style={->, thick, draw=structure.fg}
+  ]
+    \node[stage] (model) {PyTorch};
+    \node[stage, right=of model] (pphlo) {PPHLO};
+    \node[stage, right=of pphlo] (hal) {HAL};
+    \node[stage, right=of hal] (plan) {\texttt{.mplan}};
+    \node[stage, right=of plan] (gpu) {三方 GPU};
+    \draw[flow] (model) -- (pphlo);
+    \draw[flow] (pphlo) -- (hal);
+    \draw[flow] (hal) -- (plan);
+    \draw[flow] (plan) -- (gpu);
+  \end{tikzpicture}
+  \end{center}
+  \slidetopic{离线编译 \texttt{mc}}
+  保留张量形状、类型和输入可见性，将模型算子降为协议指令，再编排各方的计算、掩码生成和份额传输。
+  \par
+  \medskip
+  \slidetopic{在线执行 \texttt{me}}
+  三个进程各绑定一张 GPU。P1 提供权重与偏置，P2 提供输入，P3 参与协议计算。执行结束后由 P2 重构 logits。
+  \par
+\end{frame}
+
+\begin{frame}{GPU 运行时优化}
+  \begin{itemize}
+    \setlength{\itemsep}{10pt}
+    \item \textbf{CUDA Graph}\enspace 将固定形状的计算和通信依赖录入图，每批由各方各启动一次。
+    \item \textbf{GPU P2P 直写}\enspace 编译时安排接收槽，发送卡写入对端显存，接收方就地读取。
+    \item \textbf{批内生成掩码}\enspace 预先统计各算子的随机数需求，并行生成并复用缓冲区。
+  \end{itemize}
+  \bigskip
+  \slidetopic{AES S 盒单项对照}
+  三张 NVLink V100 上，原 HAL worker 执行 batch size 128 的两层 MLP。替换 S 盒实现后，每批 P50 从 8.199 ms 降到 5.266 ms，降幅 35.8\%。
+  \par
+  \source{\texttt{report/technical/gpu-mpc.tex}、\texttt{experiments/aby3-graph/best-v100.json}}
+\end{frame}
+
+\begin{frame}{端到端计时口径}
+  \slidetopic{GPT-2 显存驻留推理}
+  从单卡已就绪的权重和输入开始。三容器各自预置本方份额，从三方最早进入本批起计入设备内复制、新掩码生成与交换、前向、重构解码和回传。十步解码到主机可读全部 17 个 token ID 和末步完整 logits 为止。
+  \medskip
+  \slidetopic{两层 MLP}
+  从读取本批主机输入和权重（含偏置）到主机可读完整 logits。明文计入上传、前向和回传；MPC 另计定点编码、秘密分享与分发、协议计算和重构解码。
+  \medskip
+  \par 文件读取、编译和会话初始化在计时前完成，落盘和正确性比对在计时后进行。
+\end{frame}
+
+\begin{frame}{V100 端到端推理延迟}
+  各组在同机比较单张 V100 明文与三张 NVLink V100 的 ABY3 CUDA Graph。
+  \medskip
+
+  \begin{center}
+  {
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    每批工作负载 & 明文 P50 & MPC P50 & MPC P95 & P50 延迟比 \\
+    \midrule
+    两层 MLP，128 张图像 & 0.335 & 5.390 & 6.103 & \textbf{16.11 倍} \\
+    GPT-2 Small，十步解码 & 91.61 & 4175.50 & 4176.54 & \textbf{45.58 倍} \\
+    \bottomrule
+  \end{tabular}
+  }
+  \end{center}
+  {\small 延迟单位为 ms/批。MPC 均在批内生成掩码，无跨批预取。}
+  \medskip
+  \begin{itemize}
+    \item MLP 的 MPC 共 4 个会话，每会话预热 2 批、测 20 批。明文预热 50 批、测 200 批。
+    \item GPT-2 Small 使用 32 GiB V100，batch 1，从固定的 7 个 token 开始，无 KV cache。PyTorch 和三容器 bitsliced AES 各预热 2 次，分别测 20、7 次。
+  \end{itemize}
+  \source{\texttt{experiments/aby3-graph/mplan-results.json}、\texttt{README.md}}
+\end{frame}
+
+\begin{frame}{GPT-2 输出正确性}
+  早期 16 GB V100 实验使用完整 12 层 GPT-2 Small 和固定种子随机权重。每批做一次前向，返回
+  $2\times 8\times 50{,}257$ 个 logits。
+  \medskip
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    与 FP32 明文逐项对照 & 结果 \\
+    \midrule
+    Top-1 一致的 token 位置 & \textbf{320 / 320} \\
+    Logits 平均绝对误差 & 0.00173 \\
+    Logits 最大绝对误差 & 0.01308 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  20 个正式批交替使用两组输入，每个位置取词表中 logit 最大的 token。
+  \source{\texttt{README.md}}
+\end{frame}
+
+\end{document}

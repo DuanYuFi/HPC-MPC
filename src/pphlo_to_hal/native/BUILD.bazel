@@ -1,0 +1,69 @@
+load("@llvm-project//mlir:tblgen.bzl", "gentbl_cc_library")
+
+gentbl_cc_library(
+    name = "hal_inc",
+    td_file = "Hal.td",
+    tblgen = "@llvm-project//mlir:mlir-tblgen",
+    tbl_outs = [
+        (["-gen-dialect-decls", "-dialect=hal"], "HalDialect.h.inc"),
+        (["-gen-dialect-defs", "-dialect=hal"], "HalDialect.cpp.inc"),
+        (["-gen-attrdef-decls", "-attrdefs-dialect=hal"], "HalAttrs.h.inc"),
+        (["-gen-attrdef-defs", "-attrdefs-dialect=hal"], "HalAttrs.cpp.inc"),
+        (["-gen-op-decls"], "HalOps.h.inc"),
+        (["-gen-op-defs"], "HalOps.cpp.inc"),
+    ],
+    deps = ["@llvm-project//mlir:OpBaseTdFiles"],
+)
+
+cc_library(
+    name = "hal",
+    srcs = ["Dialect.cc", "Protocol.cc", "Verify.cc"],
+    hdrs = ["Dialect.h", "Protocol.h", "Kernels.def"],
+    deps = [
+        ":hal_inc",
+        "//src/pphlo_to_hal/protocols:profiles",
+        "@llvm-project//llvm:Support",
+        "@llvm-project//mlir:IR",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "lowering_headers",
+    hdrs = ["Lower.h", "Lowering.h"],
+    deps = [":hal", "@spulib//libspu/dialect/pphlo/IR:dialect", "@llvm-project//mlir:FuncDialect", "@llvm-project//mlir:SCFDialect", "@llvm-project//mlir:Transforms"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "gpu-mpc-opt",
+    visibility = ["//visibility:public"],
+    srcs = ["Composite.cc", "Lower.cc", "Lowering.h", "Regions.cc", "Sort.cc", "Windows.cc", "Tensor.cc", "Math.cc", "Lower.h", "Main.cc", "PlanInputs.h"],
+    deps = [
+        ":hal",
+        "//src/protocols/aby3:lower",
+        "@spulib//libspu/dialect/pphlo/IR:dialect",
+        "@llvm-project//mlir:FuncDialect",
+        "@llvm-project//mlir:SCFDialect",
+        "@llvm-project//mlir:Parser",
+        "@llvm-project//mlir:Pass",
+        "@llvm-project//mlir:Transforms",
+    ],
+)
+
+sh_test(
+    name = "shares_test",
+    srcs = ["tests/check_shares.sh"],
+    args = [
+        "$(location :gpu-mpc-opt)",
+        "$(location @llvm-project//llvm:FileCheck)",
+        "$(location tests/shares.mlir)",
+        "$(location //src/pphlo_to_hal/protocols:minimal.json)",
+    ],
+    data = [
+        ":gpu-mpc-opt",
+        "tests/shares.mlir",
+        "//src/pphlo_to_hal/protocols:minimal.json",
+        "@llvm-project//llvm:FileCheck",
+    ],
+)

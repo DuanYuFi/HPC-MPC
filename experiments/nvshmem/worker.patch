@@ -1,0 +1,143 @@
+--- a/src/protocols/aby3/PlanWorker.cu
++++ b/src/protocols/aby3/PlanWorker.cu
+@@ -2,6 +2,8 @@
+ #include "src/protocols/aby3/CudaPrimitives.cuh"
+ #include "src/protocols/aby3/Plan.h"
+ #include "src/protocols/aby3/VmmMailbox.cuh"
++#include <nvshmem.h>
++#include <nvshmemx.h>
+ #include <sys/prctl.h>
+ #include <csignal>
+ #include <iomanip>
+@@ -94,11 +96,90 @@
+   }
+ };
+ 
++__global__ void sendAndSignal(void *destination, const void *source, size_t bytes,
++                              uint64_t *ready, const ReplayBatch *batch, int peer) {
++  nvshmemx_putmem_signal_block(destination, source, bytes, ready, batch->epoch,
++                               NVSHMEM_SIGNAL_SET, peer);
++}
++
+ class Session {
+   Party &party;
+   const Program &program;
+   Stream stream;
+   std::array<ReplayEdge<PlanMailbox>, 3> edges;
++  std::array<char *, 3> destinations{};
++  char *symmetric = nullptr;
++  void openSymmetric() {
++    nvshmemx_uniqueid_t uid{};
++    if (!party.rank) {
++      if (nvshmemx_get_uniqueid(&uid)) throw std::runtime_error("create UID");
++      for (int peer : {1, 2}) party.write(peer, &uid, sizeof(uid));
++    } else {
++      party.read(0, &uid, sizeof(uid));
++    }
++    nvshmemx_init_attr_t attr{};
++    if (nvshmemx_set_attr_uniqueid_args(party.rank, 3, &uid, &attr) ||
++        nvshmemx_init_attr(NVSHMEMX_INIT_WITH_UNIQUEID, &attr))
++      throw std::runtime_error("initialize NVSHMEM");
++    struct Layout { size_t offset[3]{}, bytes{}; };
++    std::array<Layout, 3> layouts{};
++    auto &local = layouts[party.rank];
++    for (unsigned peer = 0; peer < 3; ++peer) {
++      local.offset[peer] = local.bytes;
++      local.bytes += (program.edges[peer].withSignalsBytes + 255) / 256 * 256;
++    }
++    for (unsigned peer = 0; peer < 3; ++peer)
++      if (peer != party.rank) party.write(peer, &local, sizeof(local));
++    size_t maximum = local.bytes;
++    for (unsigned peer = 0; peer < 3; ++peer) {
++      if (peer == party.rank) continue;
++      party.read(peer, &layouts[peer], sizeof(Layout));
++      maximum = std::max(maximum, layouts[peer].bytes);
++    }
++    symmetric = static_cast<char *>(nvshmem_malloc(maximum));
++    if (!symmetric) throw std::runtime_error("allocate symmetric mailboxes");
++    for (unsigned peer = 0; peer < 3; ++peer) {
++      if (peer == party.rank) continue;
++      auto &edge = edges[peer];
++      auto &layout = program.edges[peer];
++      char *incoming = symmetric + local.offset[peer];
++      destinations[peer] = symmetric + layouts[peer].offset[party.rank];
++      auto *remote = static_cast<char *>(nvshmem_ptr(destinations[peer], peer));
++      if (!remote) throw std::runtime_error("peer mailbox lacks direct P2P mapping");
++      edge.box.local = incoming;
++      edge.box.remote = remote;
++      edge.incoming = reinterpret_cast<uint64_t *>(incoming + layout.dataBytes);
++      edge.outgoing = reinterpret_cast<uint64_t *>(remote + layout.peerDataBytes);
++      checkCuda(cudaMemset(edge.incoming, 0, layout.signalWords * 8), "initialize epochs");
++    }
++    checkCuda(cudaDeviceSynchronize(), "finish symmetric initialization");
++    party.barrier();
++  }
++
++  void bindSend(const Command &copy, const Command &publish) {
++    const auto peer = program.buffers.at(copy.args.at(0).buffer).index;
++    if (publish.op != Op::Publish || publish.predecessor != nodes.size() + 1 ||
++        program.buffers.at(publish.args.at(0).buffer).kind != Region::OutSignal ||
++        program.buffers.at(publish.args[0].buffer).index != peer)
++      throw std::runtime_error("invalid put/signal pair");
++    auto dest = destinations[peer] + copy.args[0].offset;
++    auto src = resolve(copy.args.at(1), copy.bytes);
++    auto ready = destinations[peer] + program.edges[peer].peerDataBytes + publish.args[0].offset;
++    auto epoch = resolve(publish.args.at(1), sizeof(ReplayBatch));
++    int pe = peer;
++    size_t bytes = copy.bytes;
++    void *args[] = {&dest, &src, &bytes, &ready, &epoch, &pe};
++    cudaKernelNodeParams params{};
++    params.func = reinterpret_cast<void *>(sendAndSignal);
++    params.gridDim = dim3(1);
++    params.blockDim = dim3(256);
++    params.kernelParams = args;
++    cudaGraphNode_t node;
++    const auto dep = copy.predecessor ? &nodes.at(copy.predecessor-1) : nullptr;
++    checkCuda(cudaGraphAddKernelNode(&node, handles.graph, dep, dep != nullptr, &params), "bind put/signal");
++    nodes.push_back(node);
++    nodes.push_back(node);
++  }
+   std::vector<void *> addresses;
+   std::vector<cudaGraphNode_t> nodes;
+   GraphHandles handles;
+@@ -171,9 +252,7 @@
+     stream.device = 0;
+     checkCuda(cudaStreamCreateWithFlags(&stream.handle, cudaStreamNonBlocking),
+               "create plan stream");
+-    for (unsigned peer = 0; peer < 3; ++peer)
+-      if (peer != party.rank)
+-        edges[peer].open(party, peer, program.edges[peer], fds[peer], descriptors[peer], metrics);
++    openSymmetric();
+     for (const auto &b : program.buffers) {
+       void *addr = nullptr;
+       switch (b.kind) {
+@@ -241,8 +320,13 @@
+     if (!batch || (party.rank == 1 && !out))
+       throw std::runtime_error("incomplete plan bindings");
+     checkCuda(cudaGraphCreate(&handles.graph, 0), "create plan graph");
+-    for (const auto &c : program.commands)
+-      bindNode(c);
++    for (size_t i = 0; i < program.commands.size(); ++i) {
++      const auto &c = program.commands[i];
++      if (c.op == Op::Copy && program.buffers.at(c.args.at(0).buffer).kind == Region::Outgoing)
++        bindSend(c, program.commands.at(++i));
++      else
++        bindNode(c);
++    }
+     checkCuda(cudaGraphInstantiate(&handles.exec, handles.graph, 0),
+               "instantiate plan");
+     checkCuda(cudaGraphUpload(handles.exec, stream.handle), "upload plan");
+@@ -278,11 +362,8 @@
+   }
+   void close() {
+     party.barrier();
+-    for (unsigned peer = 0; peer < 3; ++peer)
+-      if (peer != party.rank) {
+-        edges[peer].box.closeRemote();
+-      }
+-    party.barrier();
++    nvshmem_free(symmetric);
++    nvshmem_finalize();
+   }
+   ~Session() {
+     for (size_t i = 0; i < addresses.size(); ++i) {

@@ -1,0 +1,1248 @@
+{
+  "plain": {
+    "torch": "2.7.1+cu126",
+    "cuda": "12.6",
+    "gpu": "Tesla V100-SXM2-32GB"
+  },
+  "plain_peak_mib": {
+    "0": 3504,
+    "1": 4,
+    "2": 4
+  },
+  "large": {
+    "old": {
+      "summary": {
+        "sha256": "d9f14984ed40f0d2b51fdf988dd1483928f6cbab8d59c626ad628ecf14dd5a8a",
+        "prg_blocks_per_batch": 699290760,
+        "sampled_peak_mib": {
+          "0": 19630,
+          "1": 19660,
+          "2": 19566
+        },
+        "passed": 14,
+        "formal": 20,
+        "max_abs": 3.62900972366333,
+        "mean_mae": 0.006334921045789655,
+        "top1": 317,
+        "positions": 320
+      },
+      "traffic": {
+        "messages": 43665,
+        "payload_bytes": 11195085056,
+        "prg_blocks": 699290760
+      },
+      "batches": [
+        {
+          "batch": 0,
+          "warmup": true,
+          "max_abs": 0.01919013261795044,
+          "coordinate": [
+            1,
+            6,
+            5777
+          ],
+          "reference": -0.06870108842849731,
+          "actual": -0.049510955810546875,
+          "mae": 0.0028172738375155095,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7978744506835938
+          },
+          "prg_base": 0
+        },
+        {
+          "batch": 1,
+          "warmup": true,
+          "max_abs": 0.016117215156555176,
+          "coordinate": [
+            0,
+            0,
+            40714
+          ],
+          "reference": -0.5320740938186646,
+          "actual": -0.5159568786621094,
+          "mae": 0.0026597980509323357,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.371002197265625
+          },
+          "prg_base": 699290760
+        },
+        {
+          "batch": 2,
+          "warmup": false,
+          "max_abs": 0.01945728063583374,
+          "coordinate": [
+            1,
+            7,
+            26844
+          ],
+          "reference": 0.5823540091514587,
+          "actual": 0.562896728515625,
+          "mae": 0.003030854600013934,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7971343994140625
+          },
+          "prg_base": 1398581520
+        },
+        {
+          "batch": 3,
+          "warmup": false,
+          "max_abs": 3.62900972366333,
+          "coordinate": [
+            1,
+            3,
+            50236
+          ],
+          "reference": 2.9838223457336426,
+          "actual": -0.6451873779296875,
+          "mae": 0.06271056826329041,
+          "top1": 13,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 222036,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.37055206298828125
+          },
+          "prg_base": 2097872280
+        },
+        {
+          "batch": 4,
+          "warmup": false,
+          "max_abs": 0.076607346534729,
+          "coordinate": [
+            0,
+            7,
+            121
+          ],
+          "reference": 0.6917604207992554,
+          "actual": 0.7683677673339844,
+          "mae": 0.0036010778584921665,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 11343,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7983818054199219
+          },
+          "prg_base": 2797163040
+        },
+        {
+          "batch": 5,
+          "warmup": false,
+          "max_abs": 0.18729370832443237,
+          "coordinate": [
+            0,
+            1,
+            19207
+          ],
+          "reference": 0.39427536725997925,
+          "actual": 0.20698165893554688,
+          "mae": 0.009100537974183764,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 112857,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.4154243469238281
+          },
+          "prg_base": 3496453800
+        },
+        {
+          "batch": 6,
+          "warmup": false,
+          "max_abs": 0.017258107662200928,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.35108184814453125,
+          "mae": 0.0027178141218279325,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7982749938964844
+          },
+          "prg_base": 4195744560
+        },
+        {
+          "batch": 7,
+          "warmup": false,
+          "max_abs": 0.017978757619857788,
+          "coordinate": [
+            1,
+            6,
+            7120
+          ],
+          "reference": -0.4249800741672516,
+          "actual": -0.4429588317871094,
+          "mae": 0.002748512165310882,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3707160949707031
+          },
+          "prg_base": 4895035320
+        },
+        {
+          "batch": 8,
+          "warmup": false,
+          "max_abs": 0.020657002925872803,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.3476829528808594,
+          "mae": 0.00287390010316761,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 1,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7980232238769531
+          },
+          "prg_base": 5594326080
+        },
+        {
+          "batch": 9,
+          "warmup": false,
+          "max_abs": 0.01741170883178711,
+          "coordinate": [
+            0,
+            2,
+            4716
+          ],
+          "reference": -1.135694980621338,
+          "actual": -1.153106689453125,
+          "mae": 0.0028149653029364763,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3719749450683594
+          },
+          "prg_base": 6293616840
+        },
+        {
+          "batch": 10,
+          "warmup": false,
+          "max_abs": 0.017596662044525146,
+          "coordinate": [
+            1,
+            3,
+            3959
+          ],
+          "reference": 0.02983146905899048,
+          "actual": 0.047428131103515625,
+          "mae": 0.002856282743268367,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7975654602050781
+          },
+          "prg_base": 6992907600
+        },
+        {
+          "batch": 11,
+          "warmup": false,
+          "max_abs": 0.01718282699584961,
+          "coordinate": [
+            0,
+            2,
+            4716
+          ],
+          "reference": -1.135694980621338,
+          "actual": -1.1528778076171875,
+          "mae": 0.0027581092386729958,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.37168121337890625
+          },
+          "prg_base": 7692198360
+        },
+        {
+          "batch": 12,
+          "warmup": false,
+          "max_abs": 0.08421123027801514,
+          "coordinate": [
+            1,
+            3,
+            4411
+          ],
+          "reference": 0.5480097532272339,
+          "actual": 0.46379852294921875,
+          "mae": 0.005543389267444348,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 46133,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.798065185546875
+          },
+          "prg_base": 8391489120
+        },
+        {
+          "batch": 13,
+          "warmup": false,
+          "max_abs": 0.020516395568847656,
+          "coordinate": [
+            1,
+            6,
+            33881
+          ],
+          "reference": 1.0346288681030273,
+          "actual": 1.055145263671875,
+          "mae": 0.0029669281118093306,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": false,
+          "above_002": 1,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3717002868652344
+          },
+          "prg_base": 9090779880
+        },
+        {
+          "batch": 14,
+          "warmup": false,
+          "max_abs": 0.019447147846221924,
+          "coordinate": [
+            1,
+            4,
+            38650
+          ],
+          "reference": 0.9219816327095032,
+          "actual": 0.9025344848632812,
+          "mae": 0.003007962261921787,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.797882080078125
+          },
+          "prg_base": 9790070640
+        },
+        {
+          "batch": 15,
+          "warmup": false,
+          "max_abs": 0.018735408782958984,
+          "coordinate": [
+            0,
+            2,
+            4716
+          ],
+          "reference": -1.135694980621338,
+          "actual": -1.1544303894042969,
+          "mae": 0.0029136991126290507,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.372772216796875
+          },
+          "prg_base": 10489361400
+        },
+        {
+          "batch": 16,
+          "warmup": false,
+          "max_abs": 0.018646061420440674,
+          "coordinate": [
+            1,
+            4,
+            38650
+          ],
+          "reference": 0.9219816327095032,
+          "actual": 0.9033355712890625,
+          "mae": 0.002796833578059307,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.798675537109375
+          },
+          "prg_base": 11188652160
+        },
+        {
+          "batch": 17,
+          "warmup": false,
+          "max_abs": 0.016736328601837158,
+          "coordinate": [
+            1,
+            5,
+            23068
+          ],
+          "reference": -0.2147877812385559,
+          "actual": -0.19805145263671875,
+          "mae": 0.0028991551469257633,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3708953857421875
+          },
+          "prg_base": 11887942920
+        },
+        {
+          "batch": 18,
+          "warmup": false,
+          "max_abs": 0.01987820863723755,
+          "coordinate": [
+            1,
+            4,
+            38650
+          ],
+          "reference": 0.9219816327095032,
+          "actual": 0.9021034240722656,
+          "mae": 0.002929975375622693,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7973518371582031
+          },
+          "prg_base": 12587233680
+        },
+        {
+          "batch": 19,
+          "warmup": false,
+          "max_abs": 0.019106313586235046,
+          "coordinate": [
+            0,
+            4,
+            33640
+          ],
+          "reference": 0.21527330577373505,
+          "actual": 0.1961669921875,
+          "mae": 0.0030156491984216663,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3727073669433594
+          },
+          "prg_base": 13286524440
+        },
+        {
+          "batch": 20,
+          "warmup": false,
+          "max_abs": 0.01720374822616577,
+          "coordinate": [
+            0,
+            1,
+            22060
+          ],
+          "reference": 0.964507520198822,
+          "actual": 0.9473037719726562,
+          "mae": 0.0027008035473765893,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7978782653808594
+          },
+          "prg_base": 13985815200
+        },
+        {
+          "batch": 21,
+          "warmup": false,
+          "max_abs": 0.017301052808761597,
+          "coordinate": [
+            0,
+            7,
+            40660
+          ],
+          "reference": 0.21004727482795715,
+          "actual": 0.22734832763671875,
+          "mae": 0.002711402944418037,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3708953857421875
+          },
+          "prg_base": 14685105960
+        }
+      ]
+    },
+    "new": {
+      "summary": {
+        "sha256": "ab7d950647dbbd4ede29995f94009290797734ebbdf0e174aea270481d7e61cb",
+        "prg_blocks_per_batch": 860462760,
+        "sampled_peak_mib": {
+          "0": 22570,
+          "1": 22528,
+          "2": 22542
+        },
+        "passed": 20,
+        "formal": 20,
+        "max_abs": 0.018307149410247803,
+        "mean_mae": 0.0024063667878162637,
+        "top1": 320,
+        "positions": 320
+      },
+      "traffic": {
+        "messages": 70020,
+        "payload_bytes": 13773837056,
+        "prg_blocks": 860462760
+      },
+      "batches": [
+        {
+          "batch": 0,
+          "warmup": true,
+          "max_abs": 0.015798181295394897,
+          "coordinate": [
+            1,
+            7,
+            3034
+          ],
+          "reference": -0.4256187379360199,
+          "actual": -0.409820556640625,
+          "mae": 0.0023979345483159083,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.8002548217773438
+          },
+          "prg_base": 0
+        },
+        {
+          "batch": 1,
+          "warmup": true,
+          "max_abs": 0.016062185168266296,
+          "coordinate": [
+            0,
+            4,
+            33640
+          ],
+          "reference": 0.21527330577373505,
+          "actual": 0.19921112060546875,
+          "mae": 0.002515922433495721,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3690032958984375
+          },
+          "prg_base": 860462760
+        },
+        {
+          "batch": 2,
+          "warmup": false,
+          "max_abs": 0.015335500240325928,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.35300445556640625,
+          "mae": 0.0023947436987194065,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7996139526367188
+          },
+          "prg_base": 1720925520
+        },
+        {
+          "batch": 3,
+          "warmup": false,
+          "max_abs": 0.013962984085083008,
+          "coordinate": [
+            0,
+            1,
+            2637
+          ],
+          "reference": 1.6288349628448486,
+          "actual": 1.6148719787597656,
+          "mae": 0.002309282276666526,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3682975769042969
+          },
+          "prg_base": 2581388280
+        },
+        {
+          "batch": 4,
+          "warmup": false,
+          "max_abs": 0.015325158834457397,
+          "coordinate": [
+            1,
+            7,
+            3034
+          ],
+          "reference": -0.4256187379360199,
+          "actual": -0.4102935791015625,
+          "mae": 0.002383002561467368,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7995796203613281
+          },
+          "prg_base": 3441851040
+        },
+        {
+          "batch": 5,
+          "warmup": false,
+          "max_abs": 0.016041263937950134,
+          "coordinate": [
+            0,
+            6,
+            14901
+          ],
+          "reference": 0.22515060007572174,
+          "actual": 0.24119186401367188,
+          "mae": 0.002445944512403356,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3689537048339844
+          },
+          "prg_base": 4302313800
+        },
+        {
+          "batch": 6,
+          "warmup": false,
+          "max_abs": 0.018307149410247803,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.3500328063964844,
+          "mae": 0.002504082175450796,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.8000869750976562
+          },
+          "prg_base": 5162776560
+        },
+        {
+          "batch": 7,
+          "warmup": false,
+          "max_abs": 0.015651971101760864,
+          "coordinate": [
+            0,
+            5,
+            983
+          ],
+          "reference": -0.03227207064628601,
+          "actual": -0.047924041748046875,
+          "mae": 0.0024826707885117418,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.369842529296875
+          },
+          "prg_base": 6023239320
+        },
+        {
+          "batch": 8,
+          "warmup": false,
+          "max_abs": 0.017239034175872803,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.3511009216308594,
+          "mae": 0.002448418633488974,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7993049621582031
+          },
+          "prg_base": 6883702080
+        },
+        {
+          "batch": 9,
+          "warmup": false,
+          "max_abs": 0.014199495315551758,
+          "coordinate": [
+            0,
+            1,
+            2637
+          ],
+          "reference": 1.6288349628448486,
+          "actual": 1.6146354675292969,
+          "mae": 0.0023434631151650004,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3691596984863281
+          },
+          "prg_base": 7744164840
+        },
+        {
+          "batch": 10,
+          "warmup": false,
+          "max_abs": 0.015613973140716553,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.3527259826660156,
+          "mae": 0.002396293605177784,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7994194030761719
+          },
+          "prg_base": 8604627600
+        },
+        {
+          "batch": 11,
+          "warmup": false,
+          "max_abs": 0.014787673950195312,
+          "coordinate": [
+            1,
+            6,
+            32338
+          ],
+          "reference": 1.222146987915039,
+          "actual": 1.2073593139648438,
+          "mae": 0.0023948750040738618,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.368011474609375
+          },
+          "prg_base": 9465090360
+        },
+        {
+          "batch": 12,
+          "warmup": false,
+          "max_abs": 0.014653772115707397,
+          "coordinate": [
+            1,
+            7,
+            3034
+          ],
+          "reference": -0.4256187379360199,
+          "actual": -0.4109649658203125,
+          "mae": 0.002392997630013847,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.79888916015625
+          },
+          "prg_base": 10325553120
+        },
+        {
+          "batch": 13,
+          "warmup": false,
+          "max_abs": 0.01575496792793274,
+          "coordinate": [
+            0,
+            5,
+            983
+          ],
+          "reference": -0.03227207064628601,
+          "actual": -0.04802703857421875,
+          "mae": 0.0025915826703638446,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3695869445800781
+          },
+          "prg_base": 11186015880
+        },
+        {
+          "batch": 14,
+          "warmup": false,
+          "max_abs": 0.014527320861816406,
+          "coordinate": [
+            1,
+            5,
+            33640
+          ],
+          "reference": 0.9314851760864258,
+          "actual": 0.9169578552246094,
+          "mae": 0.002334701586477788,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.8002166748046875
+          },
+          "prg_base": 12046478640
+        },
+        {
+          "batch": 15,
+          "warmup": false,
+          "max_abs": 0.015673518180847168,
+          "coordinate": [
+            0,
+            7,
+            12333
+          ],
+          "reference": 0.4263409376144409,
+          "actual": 0.41066741943359375,
+          "mae": 0.002423018615467658,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.37036895751953125
+          },
+          "prg_base": 12906941400
+        },
+        {
+          "batch": 16,
+          "warmup": false,
+          "max_abs": 0.016477197408676147,
+          "coordinate": [
+            1,
+            7,
+            3034
+          ],
+          "reference": -0.4256187379360199,
+          "actual": -0.40914154052734375,
+          "mae": 0.002365516503054772,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7992095947265625
+          },
+          "prg_base": 13767404160
+        },
+        {
+          "batch": 17,
+          "warmup": false,
+          "max_abs": 0.014327369630336761,
+          "coordinate": [
+            1,
+            1,
+            26076
+          ],
+          "reference": -0.10163561254739761,
+          "actual": -0.11596298217773438,
+          "mae": 0.0024177364530720657,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3695335388183594
+          },
+          "prg_base": 14627866920
+        },
+        {
+          "batch": 18,
+          "warmup": false,
+          "max_abs": 0.014073938131332397,
+          "coordinate": [
+            1,
+            7,
+            3034
+          ],
+          "reference": -0.4256187379360199,
+          "actual": -0.4115447998046875,
+          "mae": 0.002342678720343856,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7991905212402344
+          },
+          "prg_base": 15488329680
+        },
+        {
+          "batch": 19,
+          "warmup": false,
+          "max_abs": 0.014222383499145508,
+          "coordinate": [
+            0,
+            1,
+            2637
+          ],
+          "reference": 1.6288349628448486,
+          "actual": 1.6146125793457031,
+          "mae": 0.0023561311316242614,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3694801330566406
+          },
+          "prg_base": 16348792440
+        },
+        {
+          "batch": 20,
+          "warmup": false,
+          "max_abs": 0.015423238277435303,
+          "coordinate": [
+            1,
+            4,
+            20670
+          ],
+          "reference": 0.3683399558067322,
+          "actual": 0.3529167175292969,
+          "mae": 0.0024539191797138572,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": -0.7987978458404541,
+            "actual": -0.7995223999023438
+          },
+          "prg_base": 17209255200
+        },
+        {
+          "batch": 21,
+          "warmup": false,
+          "max_abs": 0.01480911672115326,
+          "coordinate": [
+            0,
+            6,
+            14901
+          ],
+          "reference": 0.22515060007572174,
+          "actual": 0.239959716796875,
+          "mae": 0.002346276895068508,
+          "top1": 16,
+          "positions": 16,
+          "nonfinite": 0,
+          "passed": true,
+          "above_002": 0,
+          "historical_coordinate": {
+            "reference": 0.36354589462280273,
+            "actual": 0.3684272766113281
+          },
+          "prg_base": 18069717960
+        }
+      ]
+    }
+  },
+  "diagnostic_ranges": [
+    {
+      "batch": 0,
+      "seed": 63,
+      "ops": 5271,
+      "min_before": -49049903365917,
+      "max_before": 3327951593248594,
+      "outside": 0,
+      "max_logit_error": 0.015900075435638428
+    },
+    {
+      "batch": 1,
+      "seed": 64,
+      "ops": 5271,
+      "min_before": -40707944576983,
+      "max_before": 3328111084481276,
+      "outside": 0,
+      "max_logit_error": 0.014608174562454224
+    }
+  ],
+  "micro": {
+    "micro-new-1280": {
+      "p50_ms": 0.738939,
+      "p95_ms": 0.7650415,
+      "sha256": "931b9afcf3db18ddbf6063e4678076da45639fc5d7a9eeb951249558822cbcab",
+      "prg_blocks_per_batch": 71680,
+      "trunc_messages": 6,
+      "trunc_bytes_per_element": 48.0,
+      "trunc_prg_blocks": 61440,
+      "shape": [
+        2,
+        8,
+        1280
+      ],
+      "outside_adjacent_per_batch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "micro-new-50257": {
+      "p50_ms": 25.837572,
+      "p95_ms": 25.9414717,
+      "sha256": "114252e8e39275bfa08f9b1b11793a206fe745ae994dcb78b72afb3332a6850c",
+      "prg_blocks_per_batch": 2814392,
+      "trunc_messages": 6,
+      "trunc_bytes_per_element": 48.0,
+      "trunc_prg_blocks": 2412336,
+      "shape": [
+        2,
+        8,
+        50257
+      ],
+      "outside_adjacent_per_batch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "micro-old-1280": {
+      "p50_ms": 0.4318715,
+      "p95_ms": 0.44173465,
+      "sha256": "0db9aa9c4510783380a59534d47c08e5f4be2eb55740f6b1dd600b0d6a3bd05d",
+      "prg_blocks_per_batch": 20480,
+      "trunc_messages": 1,
+      "trunc_bytes_per_element": 8.0,
+      "trunc_prg_blocks": 10240,
+      "shape": [
+        2,
+        8,
+        1280
+      ],
+      "outside_adjacent_per_batch": [
+        10255,
+        10275,
+        10346,
+        10244,
+        10244,
+        10384,
+        10326,
+        10421,
+        10235,
+        10189,
+        10427,
+        10347,
+        10376,
+        10253,
+        10302,
+        10303,
+        10274,
+        10341,
+        10389,
+        10211,
+        10240,
+        10333
+      ]
+    },
+    "micro-old-50257": {
+      "p50_ms": 11.191862,
+      "p95_ms": 11.27334065,
+      "sha256": "f50a27505c77604bf5954af9e670a8eb683bb0e4e454865029abeb05a2bfe10c",
+      "prg_blocks_per_batch": 804112,
+      "trunc_messages": 1,
+      "trunc_bytes_per_element": 8.0,
+      "trunc_prg_blocks": 402056,
+      "shape": [
+        2,
+        8,
+        50257
+      ],
+      "outside_adjacent_per_batch": [
+        402258,
+        402049,
+        401866,
+        401724,
+        402716,
+        403158,
+        402748,
+        402173,
+        402648,
+        402415,
+        402523,
+        401899,
+        401844,
+        403128,
+        402114,
+        402227,
+        401715,
+        402996,
+        402224,
+        402370,
+        401976,
+        402284
+      ]
+    }
+  }
+}

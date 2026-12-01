@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "minimal",
+  "kernels": [
+    {"kernel": "p2a", "semantic": "share.seal", "inputs": "P", "outputs": "A"},
+    {"kernel": "a2p", "semantic": "share.reveal", "inputs": "A", "outputs": "P"},
+    {"kernel": "a2b", "semantic": "share.binary", "inputs": "A", "outputs": "B"},
+    {"kernel": "b2a", "semantic": "share.arithmetic", "inputs": "B", "outputs": "A"},
+    {"kernel": "add_aa", "semantic": "ring.add", "inputs": "AA", "outputs": "A"},
+    {"kernel": "mul_aa", "semantic": "ring.mul", "inputs": "AA", "outputs": "A"},
+    {"kernel": "and_bb", "semantic": "ring.and", "inputs": "BB", "outputs": "B"},
+    {"kernel": "xor_bb", "semantic": "ring.xor", "inputs": "BB", "outputs": "B"},
+    {"kernel": "lshift_b", "semantic": "ring.lshift", "inputs": "BP", "outputs": "B"},
+    {"kernel": "rshift_b", "semantic": "ring.rshift", "inputs": "BP", "outputs": "B"},
+    {"kernel": "arshift_b", "semantic": "ring.arshift", "inputs": "BP", "outputs": "B"},
+    {"kernel": "trunc_a", "semantic": "ring.trunc", "inputs": "A", "outputs": "A"}
+  ]
+}

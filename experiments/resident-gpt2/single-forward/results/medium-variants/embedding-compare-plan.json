@@ -1,0 +1,45 @@
+{
+  "hal_sha256": "b72da7d27173966b698e0fb2387ec3e5521e15ec1cb1c58ac1bd0a9b20fb72f0",
+  "hal_op_counts": {
+    "hal.constant": 25767,
+    "hal.broadcast_to": 468,
+    "hal.reshape": 5389,
+    "hal.iota": 2,
+    "hal.a2b": 76,
+    "hal.p2a": 53,
+    "hal.xor_bb": 5124,
+    "hal.b2a": 173,
+    "hal.mul_aa": 900,
+    "hal.and_bb": 439,
+    "hal.rshift_b": 4561,
+    "hal.xor_bp": 1,
+    "hal.matmul_aa": 1634,
+    "hal.slice": 5417,
+    "hal.add_aa": 2193,
+    "hal.public": 18966,
+    "hal.transpose": 315,
+    "hal.mul_ap": 1240,
+    "hal.trunc_a": 2727,
+    "hal.add_ap": 340,
+    "hal.lshift_b": 3804,
+    "hal.and_bp": 4392,
+    "hal.concatenate": 48,
+    "hal.msb_a2b": 96,
+    "hal.mul_a1b": 120,
+    "hal.gelu_a": 24
+  },
+  "variant": {
+    "gelu": "bolt",
+    "embedding": "comparison",
+    "truncation": "TruncPrSp",
+    "route": "hybrid",
+    "masks": "split"
+  },
+  "compiler_sha256": "7ccbf5f5ef3fd2d5f89439e78a81a5b41de898265b7d2f4b9969f36526836eaa",
+  "profile_sha256": "09c553177a2e534efca261a6b39ae0b6b2e747bb042dda1d1c8ad6af4b197ec8",
+  "plan_sha256": {
+    "P1": "61ac28e42e4804b8ea1145d09b51de1598ccd81ac11dffb15d7b0143388e6bf3",
+    "P2": "d1c364dc69fbb9f0a9bf343a285e1a6b183e48fdf574b7df743427cf82eaca52",
+    "P3": "5e511d3a6cb4fc705d5af1f4812d1095b3b94dabb8c9393b9dbaa228396b3d29"
+  }
+}

@@ -1,0 +1,4 @@
+spu==0.9.3b0
+jax[cpu]==0.4.34
+torch==2.3.0; sys_platform == "linux" and platform_machine == "x86_64"
+torch-xla==2.3.0; sys_platform == "linux" and platform_machine == "x86_64"

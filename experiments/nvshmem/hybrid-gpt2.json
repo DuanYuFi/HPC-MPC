@@ -1,0 +1,646 @@
+{
+  "threshold_bytes": {
+    "NV1": 458752,
+    "NV2": 196608
+  },
+  "models": {
+    "small": {
+      "plan_sha256": {
+        "P1.mplan": "446bdba46d0dc523b33774e7c97e8ae215396a3aa3e0e99b571cc56a5f3dd895",
+        "P2.mplan": "fc1fc5892d8dd7dd406526c294783425170fe3290411564c610f99f001d0cd19",
+        "P3.mplan": "e4391deb3e9538ac920e70a1d10495de3e70e64faa553d124e752d0aad793b39"
+      },
+      "routes": {
+        "NV2": {
+          "nv": {
+            "messages": 11416,
+            "bytes": 101055744
+          },
+          "ipc": {
+            "messages": 1259,
+            "bytes": 1525047936
+          }
+        },
+        "NV1": {
+          "nv": {
+            "messages": 6223,
+            "bytes": 263154816
+          },
+          "ipc": {
+            "messages": 5,
+            "bytes": 32164480
+          }
+        }
+      },
+      "ipc": {
+        "sessions": [
+          {
+            "rep": "h1",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013503342866897583,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 120211168,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013515561819076538,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 240422336,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014295220375061035,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 360633504,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01211373507976532,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 480844672,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012946531176567078,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 601055840,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013420343399047852,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 721267008,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01552322506904602,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 841478176,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012771844863891602,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 961689344,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014166116714477539,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1081900512,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012851953506469727,
+                "top1_fp32_matches": 16
+              }
+            ]
+          },
+          {
+            "rep": "h2",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01464565098285675,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 120211168,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012501925230026245,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 240422336,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014024049043655396,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 360633504,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01374933123588562,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 480844672,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014188408851623535,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 601055840,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013538599014282227,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 721267008,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01417696475982666,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 841478176,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014202207326889038,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 961689344,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01439407467842102,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1081900512,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013565152883529663,
+                "top1_fp32_matches": 16
+              }
+            ]
+          }
+        ],
+        "max_abs_error": 0.01552322506904602
+      },
+      "hybrid": {
+        "sessions": [
+          {
+            "rep": "h1",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01501205563545227,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 120211168,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013005465269088745,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 240422336,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013295769691467285,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 360633504,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012913912534713745,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 480844672,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01373445987701416,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 601055840,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013080835342407227,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 721267008,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.014497071504592896,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 841478176,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013607114553451538,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 961689344,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013366013765335083,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1081900512,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013832181692123413,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              }
+            ]
+          },
+          {
+            "rep": "h2",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013758420944213867,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 120211168,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012878656387329102,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 240422336,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013963937759399414,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 360633504,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013412714004516602,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 480844672,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013623833656311035,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 601055840,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013713926076889038,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 721267008,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01349031925201416,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 841478176,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.013454526662826538,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 961689344,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.01460421085357666,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1081900512,
+                "prg_blocks": 120211168,
+                "max_abs_error": 0.012718290090560913,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              }
+            ]
+          }
+        ],
+        "max_abs_error": 0.01501205563545227
+      }
+    },
+    "medium": {
+      "plan_sha256": {
+        "P1.mplan": "0fe887961deeab5d0ed5b88581b494432dad6474b59c1ffb7b1381af83ddc570",
+        "P2.mplan": "aaed6b024de3f45fec6385144b62161f27ca890bba5367db9021d1f591dc927f",
+        "P3.mplan": "065bdf9fd42fc330ad18624f629ad711dfa8ac36f9e5c29e8cc75a6f65c07c11"
+      },
+      "routes": {
+        "NV2": {
+          "nv": {
+            "messages": 24904,
+            "bytes": 259447040
+          },
+          "ipc": {
+            "messages": 2507,
+            "bytes": 4147440256
+          }
+        },
+        "NV1": {
+          "nv": {
+            "messages": 12499,
+            "bytes": 185109632
+          },
+          "ipc": {
+            "messages": 989,
+            "bytes": 548063872
+          }
+        }
+      },
+      "ipc": {
+        "sessions": [
+          {
+            "rep": "h1",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.016066938638687134,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 321376032,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015537381172180176,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 642752064,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014270216226577759,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 964128096,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014740467071533203,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1285504128,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014280915260314941,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 1606880160,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.0160142183303833,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1928256192,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014355897903442383,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 2249632224,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015409111976623535,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 2571008256,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014592409133911133,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 2892384288,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015823572874069214,
+                "top1_fp32_matches": 16
+              }
+            ]
+          },
+          {
+            "rep": "h2",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014743238687515259,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 321376032,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01684582233428955,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 642752064,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015345960855484009,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 964128096,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01597607135772705,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1285504128,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015332937240600586,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 1606880160,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015091419219970703,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 1928256192,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015851259231567383,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 2249632224,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015167713165283203,
+                "top1_fp32_matches": 16
+              },
+              {
+                "prg_base": 2571008256,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015094190835952759,
+                "top1_fp32_matches": 15
+              },
+              {
+                "prg_base": 2892384288,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01603710651397705,
+                "top1_fp32_matches": 16
+              }
+            ]
+          }
+        ],
+        "max_abs_error": 0.01684582233428955
+      },
+      "hybrid": {
+        "sessions": [
+          {
+            "rep": "h1",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01576557755470276,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 321376032,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01564037799835205,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 642752064,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015275716781616211,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 964128096,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01596081256866455,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1285504128,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.014706850051879883,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1606880160,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.016117215156555176,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1928256192,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015359640121459961,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2249632224,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.0159226655960083,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2571008256,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015071302652359009,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2892384288,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01536571979522705,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              }
+            ]
+          },
+          {
+            "rep": "h2",
+            "batches": [
+              {
+                "prg_base": 0,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015340566635131836,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 321376032,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015911221504211426,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 642752064,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015703797340393066,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 964128096,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.016002774238586426,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1285504128,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015325307846069336,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1606880160,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.016132473945617676,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 1928256192,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015708357095718384,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2249632224,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.0161210298538208,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2571008256,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.01710072159767151,
+                "top1_fp32_matches": 15,
+                "top1_ipc_matches": 16
+              },
+              {
+                "prg_base": 2892384288,
+                "prg_blocks": 321376032,
+                "max_abs_error": 0.015255093574523926,
+                "top1_fp32_matches": 16,
+                "top1_ipc_matches": 16
+              }
+            ]
+          }
+        ],
+        "max_abs_error": 0.01710072159767151
+      }
+    }
+  }
+}

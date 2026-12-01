@@ -1,0 +1,67 @@
+--- a/libspu/cuda_support/BUILD.bazel
++++ b/libspu/cuda_support/BUILD.bazel
+@@ -25,7 +25,7 @@
+         "manual",  # Exclude this target from :all expansion
+     ],
+     deps = [
+-        "@com_github_nvidia_cutlass//:cutlass",
++        "@cutlass_archive//:cutlass",
+     ],
+ )
+ 
+--- a/libspu/cuda_support/kernels.cu
++++ b/libspu/cuda_support/kernels.cu
+@@ -12,6 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include <stdexcept>
++
+ #include "cutlass/cutlass.h"
+ #include "cutlass/gemm/device/gemm.h"
+ 
+@@ -32,7 +34,7 @@
+   using CutlassGemm = cutlass::gemm::device::Gemm<
+       uint64_t, cutlass::layout::RowMajor, uint64_t, cutlass::layout::RowMajor,
+       uint64_t, cutlass::layout::RowMajor, uint64_t, cutlass::arch::OpClassSimt,
+-      cutlass::arch::Sm80>;
++      cutlass::arch::Sm70>;
+   CutlassGemm gemm_operator;
+   CutlassGemm::Arguments args({(int)M, (int)N, (int)K}, {A, lda}, {B, ldb},
+                               {C, ldc}, {C, ldc}, {alpha, beta});
+@@ -57,7 +59,10 @@
+ // They are copied to the GPU memory to perform device matrix multiplication.
+ void matmul(int64_t M, int64_t N, int64_t K, const uint64_t* A, uint64_t* B,
+             uint64_t* C) {
+-  cutlassMatmul_u64(M, N, K, 1, A, K, B, N, 0, C, N);
++  auto status = cutlassMatmul_u64(M, N, K, 1, A, K, B, N, 0, C, N);
++  if (status != cudaSuccess) {
++    throw std::runtime_error("SPU CUTLASS uint64 GEMM failed");
++  }
+ }
+ 
+ void add(uint64_t* A, const uint64_t* B, int64_t numel) {
+--- a/libspu/mpc/aby3/arithmetic_gpu_ext.cc
++++ b/libspu/mpc/aby3/arithmetic_gpu_ext.cc
+@@ -14,6 +14,9 @@
+ 
+ #include "libspu/mpc/aby3/arithmetic_gpu_ext.h"
+ 
++#include <cstdio>
++#include <cstdlib>
++
+ #include "spdlog/spdlog.h"
+ 
+ #include "libspu/cuda_support/kernels.h"
+@@ -25,6 +28,11 @@
+   auto M = x.shape()[0];
+   auto K = x.shape()[1];
+   auto N = y.shape()[1];
++  static const bool trace = std::getenv("SPU_TRACE_ABY3_CUDA_MATMUL") != nullptr;
++  if (trace) {
++    std::fprintf(stderr, "SPU_ABY3_CUDA_MATMUL %ld %ld %ld\n",
++                 static_cast<long>(M), static_cast<long>(N), static_cast<long>(K));
++  }
+ 
+   auto x_share_bytes = x.numel() * x.elsize();
+   auto y_share_bytes = y.numel() * y.elsize();

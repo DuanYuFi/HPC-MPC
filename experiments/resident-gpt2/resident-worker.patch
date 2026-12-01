@@ -1,0 +1,38 @@
+--- src/protocols/aby3/PlanWorker.cu
++++ src/protocols/aby3/PlanWorker.cu
+@@ -402,6 +402,17 @@
+     for (const auto &b : program.buffers) {
+       void *addr = nullptr;
+       switch (b.kind) {
++      case Region::HostShare: {
++        std::string path = "/resident/" + std::to_string(b.index) + ".bin";
++        if (fs::file_size(path) != b.bytes) throw std::runtime_error("incorrect resident share size");
++        Bytes data(b.bytes);
++        std::ifstream input(path, std::ios::binary);
++        if (!input.read(reinterpret_cast<char *>(data.data()), b.bytes))
++          throw std::runtime_error("could not read resident share");
++        checkCuda(cudaMalloc(&addr, b.bytes), "allocate resident share");
++        checkCuda(cudaMemcpy(addr, data.data(), b.bytes, cudaMemcpyHostToDevice), "install resident share");
++        break;
++      }
+       case Region::Device:
+       case Region::PairKey:
+         checkCuda(cudaMalloc(&addr, std::max<U>(b.bytes, 1)),
+@@ -423,7 +434,7 @@
+         }
+         break;
+-      case Region::HostBatch:
+-      case Region::HostInput:
++      case Region::HostInput: throw std::runtime_error("unexpected raw model input");
++      case Region::HostBatch:
+       case Region::HostOutput:
+         checkCuda(cudaMallocHost(&addr, std::max<U>(b.bytes, 1)),
+                   "allocate pinned binding");
+@@ -513,6 +524,7 @@
+   ~Session() {
+     for (size_t i = 0; i < addresses.size(); ++i) {
+       switch (program.buffers[i].kind) {
++      case Region::HostShare:
+       case Region::Device:
+       case Region::PairKey:
+         cudaFree(addresses[i]);

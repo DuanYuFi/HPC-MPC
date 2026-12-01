@@ -1,0 +1,56 @@
+{
+  "workload": "Resident GPT-2 Small 10-step plan, three V100 GPUs and three containers; mask prefix only",
+  "metric": "P2 CUDA graph event time in milliseconds, including pair mask exchange and waits; barrier before each replay",
+  "control": "Identical workers except removal of ten AES rounds after initial counter/key XOR; identical range lookup and 16-byte mask stores",
+  "runs": {
+    "A1": {
+      "mode": "full",
+      "warmup_ms": [
+        2589.52,
+        2548.17
+      ],
+      "samples_ms": [
+        2547.23,
+        2547.73,
+        2546.18,
+        2546.6,
+        2546.58
+      ],
+      "p50_ms": 2546.6
+    },
+    "B": {
+      "mode": "skip",
+      "warmup_ms": [
+        162.883,
+        162.863
+      ],
+      "samples_ms": [
+        162.858,
+        162.852,
+        162.861,
+        162.859,
+        162.851
+      ],
+      "p50_ms": 162.858
+    },
+    "A2": {
+      "mode": "full",
+      "warmup_ms": [
+        2546.64,
+        2547.29
+      ],
+      "samples_ms": [
+        2548.66,
+        2546.2,
+        2546.84,
+        2547.5,
+        2547.76
+      ],
+      "p50_ms": 2547.5
+    }
+  },
+  "full_p50_ms": 2547.035,
+  "skip_p50_ms": 162.858,
+  "difference_ms": 2384.1769999999997,
+  "fraction": 0.936059771459756
+}

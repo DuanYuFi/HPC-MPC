@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Run one ABY3 party. Only its output owner writes result bytes."""
+import argparse
+from contextlib import ExitStack
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import select
+import subprocess
+import sys
+import tempfile
+import time
+import zlib
+
+from party_network import configuration, receive, remaining, rendezvous, v100_link_cutoffs
+from plan_set import unpack
+
+
+def jobs(args, rank):
+    if args.batch_manifest:
+        if args.inputs or args.output:
+            raise ValueError("--batch-manifest supplies local input and output paths")
+        rows = json.loads(args.batch_manifest.read_text())
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("expected nonempty batch array")
+        base = args.batch_manifest.parent
+    else:
+        rows = [dict(inputs=args.inputs, output=args.output)]
+        base = Path.cwd()
+    result = []
+    for row in rows:
+        if not isinstance(row, dict) or row.keys() - {"inputs", "output"}:
+            raise ValueError("batch records accept only local inputs and output")
+        src, dst = row.get("inputs"), row.get("output")
+        if (rank == 2 and src) or (rank != 1 and dst) or (rank == 1 and args.batch_manifest and not dst):
+            raise ValueError("invalid paths for this party")
+        result.append((base / src if src else None, base / dst if dst else None))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("--probe-links", action="store_true", help="verify all six directed GPU links")
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--inputs", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--batch-manifest", type=Path)
+    parser.add_argument("--timings", type=Path, help="write this party's timing records")
+    parser.add_argument("--timeout", default=300., type=float)
+    args = parser.parse_args()
+    launched = time.monotonic_ns()
+    deadline = time.monotonic() + args.timeout
+    worker = Path(__file__).resolve().parents[1] / "build/me/plan-worker"
+    with ExitStack() as stack:
+        directory = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        payload = directory / "program"
+        rank, identity = unpack(args.plan, payload)
+        if args.config is None:
+            parser.error("provide --config parties.toml")
+        parties, mapped, ipc = configuration(args.config)
+        if args.probe_links and any((args.inputs, args.output, args.batch_manifest, args.timings)):
+            parser.error("--probe-links takes only a plan, configuration and timeout")
+        batches = [] if args.probe_links else jobs(args, rank)
+        pending = []
+        schedule = directory / "jobs"
+        with schedule.open("wb") as f:
+            for src, dst in batches:
+                staged = None
+                if rank == 1:
+                    # Stage on the destination filesystem for atomic final publication.
+                    tmp = stack.enter_context(tempfile.TemporaryDirectory(dir=dst.parent if dst else directory))
+                    staged = Path(tmp) / "result"
+                    pending.append((staged, dst))
+                for path in (src, staged):
+                    f.write((os.fsencode(path) if path else b"") + b"\0")
+        cutoffs = v100_link_cutoffs(parties, mapped)
+        job = [identity, len(batches), parties, sorted(mapped), sorted(ipc), cutoffs]
+        sockets, signals, handles = rendezvous(stack, parties, mapped, ipc, rank, job, deadline)
+        gpu = parties[rank]["gpu"]
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu,
+                   GPU_MPC_LINK_CUTOFFS=",".join(map(str, cutoffs[rank])))
+        fds = [s.fileno() if s != -1 else -1 for s in sockets] + signals
+        report = directory / "metrics"
+        cmd = [worker, str(rank), payload, schedule, report if args.timings else "-",
+               *map(str, fds), gpu, str(os.getpid()), "probe" if args.probe_links else "run", *map(str, handles)]
+        proc = subprocess.Popen(cmd, pass_fds=[fd for fd in fds + handles if fd >= 0], env=env,
+                                stdout=sys.stderr)
+        try:
+            poll = select.poll()
+            for sock in sockets:
+                if sock != -1:
+                    poll.register(sock, select.POLLRDHUP | select.POLLERR | select.POLLHUP)
+            while proc.poll() is None:
+                if poll.poll(min(100, int(remaining(deadline) * 1000))) and proc.poll() is None:
+                    raise ConnectionError("peer exited before the local worker completed")
+            status = proc.returncode
+            if status:
+                raise RuntimeError(f"P{rank+1} exited with status {status}")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+        for sock in sockets:
+            if sock != -1:
+                sock.settimeout(remaining(deadline))
+                sock.sendall(b"D")
+        for sock in sockets:
+            if sock != -1:
+                sock.settimeout(remaining(deadline))
+                if receive(sock, 1) != b"D":
+                    raise ValueError("peer failed to complete")
+        if args.timings:
+            with args.timings.open("w") as f:
+                f.write(f"session {launched} {time.monotonic_ns()}\n")
+                f.write(report.read_text())
+        for staged, destination in pending:
+            if destination:
+                os.replace(staged, destination)
+            else:
+                with staged.open("rb") as f:
+                    shutil.copyfileobj(f, sys.stdout.buffer)
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
+    try:
+        main()
+    except (OSError, ValueError, KeyError, RuntimeError, EOFError, subprocess.TimeoutExpired, zlib.error) as e:
+        sys.exit(f"me: {e}")

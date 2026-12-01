@@ -1,0 +1,21 @@
+func.func @main(%ids: tensor<2x3x!pphlo.secret<i32>>, %x: tensor<2x3x!pphlo.secret<f32>>) -> (tensor<2x3x4x!pphlo.secret<i1>>, tensor<2x3x!pphlo.secret<f32>>) {
+  %tokens = pphlo.broadcast %ids, dims = [0, 1] : (tensor<2x3x!pphlo.secret<i32>>) -> tensor<2x3x4x!pphlo.secret<i32>>
+  %range = pphlo.iota dim = 0 : tensor<4xi32>
+  %classes = pphlo.broadcast %range, dims = [2] : (tensor<4xi32>) -> tensor<2x3x4xi32>
+  %bits = pphlo.equal %tokens, %classes : (tensor<2x3x4x!pphlo.secret<i32>>, tensor<2x3x4xi32>) -> tensor<2x3x4x!pphlo.secret<i1>>
+  %half = pphlo.constant dense<0.5> : tensor<2x3xf32>
+  %c = pphlo.constant dense<0.044715> : tensor<2x3xf32>
+  %scale = pphlo.constant dense<0.797884583> : tensor<2x3xf32>
+  %one = pphlo.constant dense<1.0> : tensor<2x3xf32>
+  %h = pphlo.multiply %x, %half : (tensor<2x3x!pphlo.secret<f32>>, tensor<2x3xf32>) -> tensor<2x3x!pphlo.secret<f32>>
+  %square = pphlo.multiply %x, %x : tensor<2x3x!pphlo.secret<f32>>
+  %cube = pphlo.multiply %x, %square : tensor<2x3x!pphlo.secret<f32>>
+  %scaled = pphlo.multiply %cube, %c : (tensor<2x3x!pphlo.secret<f32>>, tensor<2x3xf32>) -> tensor<2x3x!pphlo.secret<f32>>
+  %s = pphlo.add %x, %scaled : tensor<2x3x!pphlo.secret<f32>>
+  pphlo.free %x : tensor<2x3x!pphlo.secret<f32>>
+  %z = pphlo.multiply %s, %scale : (tensor<2x3x!pphlo.secret<f32>>, tensor<2x3xf32>) -> tensor<2x3x!pphlo.secret<f32>>
+  %t = pphlo.tanh %z : tensor<2x3x!pphlo.secret<f32>>
+  %p = pphlo.add %t, %one : (tensor<2x3x!pphlo.secret<f32>>, tensor<2x3xf32>) -> tensor<2x3x!pphlo.secret<f32>>
+  %y = pphlo.multiply %h, %p : tensor<2x3x!pphlo.secret<f32>>
+  return %bits, %y : tensor<2x3x4x!pphlo.secret<i1>>, tensor<2x3x!pphlo.secret<f32>>
+}

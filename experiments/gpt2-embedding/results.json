@@ -1,0 +1,319 @@
+{
+  "hardware": [
+    "index, pci.bus_id, name, memory.total [MiB], driver_version",
+    "0, 00000000:00:07.0, Tesla V100-SXM2-32GB, 32768 MiB, 580.126.09",
+    "1, 00000000:00:08.0, Tesla V100-SXM2-32GB, 32768 MiB, 580.126.09",
+    "2, 00000000:00:09.0, Tesla V100-SXM2-32GB, 32768 MiB, 580.126.09",
+    "3, 00000000:00:0A.0, Tesla V100-SXM2-32GB, 32768 MiB, 580.126.09"
+  ],
+  "gpu_mapping": [
+    0,
+    1,
+    2
+  ],
+  "input_mode": "external",
+  "measurement_date": "2026-11-26",
+  "protocol": "ABY3 FM64/fxp18, TruncPrSp, BOLT GeLU",
+  "batch": 2,
+  "sequence": 8,
+  "weight_seed": 63,
+  "warmup_batches": 2,
+  "measured_batches": 20,
+  "logit_max_abs_threshold": 0.02,
+  "models": {
+    "small": {
+      "plan_sha256": "7b5affc41b01aa4b9d5239c1b155a5cceb9b3cbe53858b0b7c7bd43d9c702d25",
+      "peak_mib_gpu_0_1_2": [
+        4178,
+        4190,
+        4184
+      ],
+      "batches": [
+        {
+          "max_abs": 0.014039307832717896,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012959688901901245,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01381838321685791,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012836694717407227,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01370394229888916,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012785673141479492,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015527039766311646,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013588041067123413,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013997673988342285,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013931512832641602,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01521804928779602,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014041990041732788,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014056473970413208,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012592554092407227,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01556900143623352,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013073205947875977,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014189004898071289,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012707918882369995,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013249993324279785,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013493746519088745,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01528671383857727,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.012901544570922852,
+          "top1_matches": 16
+        }
+      ]
+    },
+    "medium": {
+      "plan_sha256": "ccf056625a580072ce7f83fef69f0743ca5aeba15e87ee0132ca43f8ccc71d8f",
+      "peak_mib_gpu_0_1_2": [
+        9950,
+        9954,
+        9954
+      ],
+      "batches": [
+        {
+          "max_abs": 0.014373213052749634,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.016079068183898926,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015389680862426758,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.01496899127960205,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015282869338989258,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015148282051086426,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015367269515991211,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.01574075222015381,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014720350503921509,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.01588451862335205,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015531301498413086,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015590786933898926,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015325307846069336,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015019774436950684,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015542745590209961,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015781521797180176,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014281660318374634,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015873074531555176,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.013745546340942383,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.015302062034606934,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.014451265335083008,
+          "top1_matches": 15
+        },
+        {
+          "max_abs": 0.0167771577835083,
+          "top1_matches": 16
+        }
+      ]
+    },
+    "large": {
+      "plan_sha256": "4b046ce1c5026295a8f11997a8bb93303f8815a5b2f0eb80c6ecedc22859f6b2",
+      "peak_mib_gpu_0_1_2": [
+        19230,
+        19226,
+        19232
+      ],
+      "batches": [
+        {
+          "max_abs": 0.016574978828430176,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01768544316291809,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01545041799545288,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01640370488166809,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01545172929763794,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01616719365119934,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.017419934272766113,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.016087085008621216,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01861393451690674,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01675841212272644,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.016498684883117676,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01749470829963684,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.016198158264160156,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01715138554573059,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.015026688575744629,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.016254931688308716,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01564851403236389,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01619008183479309,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01703706383705139,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.017490893602371216,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.01616254448890686,
+          "top1_matches": 16
+        },
+        {
+          "max_abs": 0.016969293355941772,
+          "top1_matches": 16
+        }
+      ]
+    }
+  }
+}

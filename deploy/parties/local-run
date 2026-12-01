@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Test harness for existing host-side experiment manifests, launching three independent me CLIs."""
+import argparse
+from contextlib import ExitStack
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from party_jobs import collect_timings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plans", type=Path)
+    parser.add_argument("--batch-manifest", type=Path, required=True)
+    parser.add_argument("--timings", type=Path, required=True)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--trace-dir", type=Path)
+    parser.add_argument("--timeout", type=float, default=300)
+    args = parser.parse_args()
+    manifest = args.batch_manifest.resolve()
+    batches = json.loads(manifest.read_text())
+    if not batches:
+        parser.error("empty batch manifest")
+    with ExitStack() as stack:
+        work = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        config = args.config
+        if not config:
+            setup_env = os.environ.copy()
+            setup_env.pop("LD_PRELOAD", None)  # Instrument the worker only.
+            subprocess.run([sys.executable, Path(__file__).with_name("configure.py"),
+                            "--directory", work], check=True, env=setup_env)
+            config = work / "parties.toml"
+            import tomllib
+            for path in tomllib.loads(config.read_text())["mapped_signals"].values():
+                stack.callback(Path(path).rmdir)
+        metrics = []
+        processes = []
+        launched = time.monotonic_ns()
+        for rank in range(3):
+            name = f"P{rank+1}"
+            rows = []
+            for batch in batches:
+                row = {}
+                if rank < 2:
+                    row["inputs"] = str(manifest.parent / batch[f"p{rank+1}_inputs"])
+                if rank == 1:
+                    row["output"] = str(manifest.parent / batch["output"])
+                rows.append(row)
+            jobs = work / (name + ".json")
+            jobs.write_text(json.dumps(rows))
+            stats = work / name
+            metrics.append(stats)
+            log = None
+            if args.trace_dir:
+                args.trace_dir.mkdir(parents=True, exist_ok=True)
+                log = stack.enter_context((args.trace_dir / f"{name}.log").open("w"))
+            cmd = [sys.executable, ROOT/"src/me", args.plans / f"{name}.mplan", "--config", config,
+                   "--batch-manifest", jobs, "--timings", stats, "--timeout", str(args.timeout)]
+            proc = subprocess.Popen(cmd, stderr=log)
+            processes.append(proc)
+            stack.callback(proc.wait)
+            stack.callback(proc.terminate)
+        statuses = [p.wait() for p in processes]
+        if any(statuses):
+            if args.trace_dir:
+                for path in sorted(args.trace_dir.glob("P*.log")):
+                    print(path.read_text(), file=sys.stderr)
+            sys.exit(f"three-party execution failed {statuses}")
+        report = collect_timings(metrics, launched, time.monotonic_ns(), set())
+        args.timings.write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

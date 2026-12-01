@@ -1,0 +1,34 @@
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -233,7 +233,7 @@
+     ],
+ })
+ 
+-objc_library(
++cc_library(
+     name = "macos_lib",
+     hdrs = [
+         "src/butil/atomicops.h",
+@@ -283,14 +283,15 @@
+         "src/butil/type_traits.h",
+         ":config_h",
+     ],
+-    enable_modules = True,
++    copts = ["-x", "objective-c++", "-fno-objc-arc"],
++    linkopts = ["-framework", "Foundation", "-framework", "CoreFoundation"],
+     includes = ["src/"],
+-    non_arc_srcs = [
+-        "src/butil/mac/bundle_locations.mm",
+-        "src/butil/mac/foundation_util.mm",
+-        "src/butil/file_util_mac.mm",
+-        "src/butil/threading/platform_thread_mac.mm",
+-        "src/butil/strings/sys_string_conversions_mac.mm",
++    srcs = [
++        "src/butil/mac/bundle_locations.mm.cc",
++        "src/butil/mac/foundation_util.mm.cc",
++        "src/butil/file_util_mac.mm.cc",
++        "src/butil/threading/platform_thread_mac.mm.cc",
++        "src/butil/strings/sys_string_conversions_mac.mm.cc",
+     ],
+     tags = ["manual"],
+     deps = [

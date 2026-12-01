@@ -1,0 +1,545 @@
+% Build with latexmk -pdf gpu-mpc.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.93]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.35in,top=.87in,bottom=.88in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,graphicx}
+\usepackage{float,flafter}
+\usepackage{enumitem,titlesec,tocloft,fancyhdr,caption,placeins,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\definecolor{ink}{HTML}{202327}
+\definecolor{accent}{HTML}{214D63}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\setcounter{tocdepth}{2}
+\setlength{\cftbeforesecskip}{2pt}
+\renewcommand{\cftsecfont}{\sffamily}
+\renewcommand{\cftsecpagefont}{\sffamily}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\sffamily\small}
+\renewcommand{\cftsubsecpagefont}{\sffamily\small}
+\renewcommand{\cfttoctitlefont}{\Large\sffamily\bfseries}
+\setlength{\cftbeforetoctitleskip}{3pt}
+\setlength{\cftaftertoctitleskip}{4pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection.}{.42em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.52em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{2pt}
+\captionsetup{font=small,labelfont={sf,bf},labelsep=period,skip=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily GPU-MPC}
+\fancyhead[R]{\footnotesize\sffamily\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlist{nosep,topsep=3pt}
+\setlength{\floatsep}{10pt}
+\setlength{\textfloatsep}{13pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.08}
+\hypersetup{pdftitle={GPU-MPC for Private GPT-2 Inference with One NVLink GPU per Party},pdfsubject={GPU-MPC technical report}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\fontsize{24}{26}\selectfont\bfseries GPU-MPC for Private GPT-2 Inference with One NVLink GPU per Party\par}
+\vspace{3pt}
+{\sffamily GPU-MPC technical report\enspace\textbar\enspace December 2026\par}
+\vspace{5pt}\hrule\vspace{4pt}
+\begingroup\small\tableofcontents\endgroup
+\vspace{9pt}\hrule\vspace{6pt}
+{\itshape GPU-MPC runs private GPT-2 inference with three parties on three NVLink-connected V100 GPUs using replicated secret sharing under a trusted single-host, semi-honest single-corruption model. Benchmarks compare GPU-MPC against a single-GPU PyTorch FP32 baseline under one GPU-resident timing boundary. Both start with weights and inputs resident on device (tensors or replicated shares) and end with CPU-readable logits on host, including resident copies, host transfer, and GPU-MPC's fresh PRG masks. Measured median latency spans $44.60\times$--$50.24\times$ single-GPU PyTorch for synthetic single-forward GPT-2 Small, Medium, and Large, and $45.58\times$ for separately measured pretrained Small ten-step decoding.\par}
+
+\section{Introduction}
+
+Serving a proprietary model on sensitive queries creates a direct conflict between two distrusting stakeholders. The model owner wants to protect its parameters, while the data owner cannot expose private inputs in plaintext. GPU-MPC studies interactive three-party secure transformer inference across logical parties P1, P2, and P3 (internal ranks 0, 1, and 2), where P1 owns the weights, P2 supplies the inputs and receives the output, and P3 assists. Three-party secret sharing trades communication rounds for lightweight ring arithmetic. Systems such as FlashProve \cite{flashprove} answer a different question by verifying model execution rather than keeping inputs and weights private during inference.
+
+This report asks how closely co-located GPU execution brings three-party private transformer inference to a PyTorch plaintext baseline when each party uses one matching GPU. Under one GPU-resident latency boundary, the evaluation separates synthetic single-forward GPT-2 Small, Medium, and Large at batch~2, length~8 (Table~\ref{tab:resident-forward}) from pretrained GPT-2 Small ten-step decoding at batch~1 without KV-cache. These workloads differ in model state, batch shape, decode depth, and copy plan rather than timing definition.
+
+\section{Overview}
+
+GPU-MPC adopts the three-party honest-majority setup against one semi-honest corruption using ABY3 replicated secret sharing \cite{aby3}. Each ring value splits into three additive shares modulo $2^k$, and each of P1, P2, and P3 holds two shares while missing the third. To share an input $x$ on the mainline path, its owner samples one pseudorandom mask $r$ and forms $(r, x - r, 0)$, rotated by owner role. The owner keeps $(r, x - r)$, while each non-owner receives a public zero alongside one random-looking component, either the mask $r$ or the masked share $x - r$.
+
+Because neither non-owner holds the complementary component needed to cancel $r$, that initial sharing alone hides $x$ from each non-owner. This example illustrates only input sharing rather than full execution security. At the protocol level, ABY3 targets conditional privacy so that a prescribed semi-honest participant's view reveals nothing beyond its own inputs, allowable public information, and authorized outputs, whereas the concrete implementation lacks a full simulation proof.
+
+Because replicated share multiplication needs only a few local ring operations and shared randomness, communication governs interactive execution. Each dependent round incurs propagation delay $d / v$, bounded by signal speed $v$ over distance $d$, plus bandwidth-limited transmission time, and these costs compound over sequential protocol rounds. Placing P1, P2, and P3 on co-located GPUs over direct peer links shortens propagation distance and avoids host network copies, while leaving local transfers and synchronization on the critical path.
+
+Co-location also defines an explicit trust boundary. Running on one host places the NVIDIA and CUDA drivers, host operating system, administrators, and control fabric inside the trusted computing base. Although each worker executes on one GPU and exports handles only for dedicated peer mailboxes, the evaluated container deployment authorizes all three physical GPUs per container and relies on semi-honest worker cooperation rather than hardware per-device isolation.
+
+Machine learning requires fractional values, whereas three-party ring protocols operate modulo $2^k$. GPU-MPC adopts the FM64 fixed-point encoding, scaling each finite in-range real input by $2^f$ and truncating toward zero before sharing while saturating values outside its comparison-safe interval. Our experiments use \texttt{FM64/fxp18} ($f = 18$), while an illustrative scale of $f = 10$ ($2^{10} = 1024$) demonstrates rescaling cleanly.
+
+Because multiplying two $2^f$-scaled integers squares the scale from $2^f$ to $2^{2f}$ (doubling the number of fractional bits), encoding $x = 1.5$ and $y = 0.5$ yields $\hat{x} = 1536$ and $\hat{y} = 512$, whose exact integer product $786432 = 768 \cdot 2^{10}$ carries the squared scale $2^{20}$ and divides cleanly by $2^{10}$ to $768$, representing $0.75$. Writing $\langle \cdot \rangle$ for replicated shares across P1, P2, and P3, fixed-point multiplication forms the product of shares and applies bounded probabilistic truncation $\mathrm{TruncPrSp}_f$ to shift right by $f$ bits,
+\begin{equation}
+  \langle \hat{z} \rangle = \mathrm{TruncPrSp}_f\!\bigl(\langle \hat{x} \rangle \cdot \langle \hat{y} \rangle\bigr),
+\end{equation}
+where for reconstructed signed products in $[-2^{62}, 2^{62})$, $\mathrm{TruncPrSp}_f$ stochastically selects a neighboring integer of the shifted reconstructed ring value and yields the exact quotient when divisible by $2^f$.
+
+Scaling that fixed-point multiply to a full transformer drives the split between the \texttt{mc} compiler and the \texttt{me} runtime. Reducing matrix multiplications, truncations, and nonlinear transformer layers to generic binary gates would inflate round depth and memory traffic, so \texttt{mc} compiles model operations into dedicated fixed-point and nonlinear protocols with planned buffer reuse. The \texttt{me} runtime executes those compiled schedules across P1, P2, and P3 over peer mailboxes and uses graph replay to reduce per-round host launch overhead.
+
+Even with graph replay, dependent rounds on small tensors pay peer transfer latency, three-party synchronization, and device waits that compound across ten sequential steps. The following sections describe the \texttt{mc} and \texttt{me} design, protocol optimizations, and co-located trust model, then evaluate the GPU-resident workloads against PyTorch under one shared timing boundary. Because timed regions bundle concurrent host and device activity and the resident stage profile includes synchronization and transfer waits within operator timings, the evaluation does not claim a full disentanglement of protocol, communication, and scheduling costs. The report closes with concrete operational and security limitations.
+
+\FloatBarrier
+\section{Architecture}
+\label{sec:architecture}
+
+\subsection{Overall design}
+
+GPU-MPC splits secure inference into an offline compiler, \texttt{mc}, and a lean GPU runtime, \texttt{me}.
+Ahead-of-time compilation emits three rank-specific execution plans, leaving runtime workers with no MLIR or compiler dependency.
+A standard deployment places three containerized workers on one host with one GPU each.
+The public party labels P1, P2, and P3 map to internal ranks 0, 1, and 2.
+P1 supplies model weights, P2 supplies inference inputs and alone receives output logits, and P3 assists in protocol evaluation without holding private weights or inputs.
+
+The deployment assumes a trusted host operating system, CUDA driver, and private control network under the threat model detailed in the security analysis.
+Reusing the SPU compiler frontend~\cite{spu} for visibility-annotated intermediate representation is distinct from later execution comparisons against SPU's runtime backend.
+
+Figure~\ref{fig:architecture} outlines the path from model extraction to concurrent GPU execution.
+File I/O, session bootstrap, peer memory mapping, persistent buffer allocation, and CUDA graph upload all precede timed batches.
+Production \texttt{me} supports a raw-host request path in which reusing a session avoids repeating bootstrap, yet each batch still reads raw tensors from host memory and uploads fresh weights and inputs; however, that raw-host path is not the paper benchmark.
+All GPT-2 benchmarks in this report use the GPU-resident path, where each worker starts from pre-positioned replicated weight and input shares on its GPU so every evaluated workload shares the same start and end convention.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  box/.style={draw=ink!70, fill=white, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.65cm, text width=2.45cm, minimum height=1.04cm, inner sep=3pt},
+  plan/.style={draw=accent, fill=accent!10, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.25cm, minimum height=0.46cm, inner sep=2pt},
+  worker/.style={draw=ink!80, fill=white, rounded corners=2.5pt, align=center, font=\scriptsize, minimum width=4.45cm, text width=4.15cm, minimum height=1.08cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, thick, ink!75},
+  ring/.style={{Stealth[length=4.5pt,width=3.5pt]}-{Stealth[length=4.5pt,width=3.5pt]}, thick, accent}
+]
+  % Offline compiler frame
+  \draw[draw=ink!35, fill=ink!4, rounded corners=3pt] (-0.25, 3.95) rectangle (15.30, 5.75);
+  \node[anchor=west, font=\scriptsize, text=ink] at (-0.05, 5.47) {\textbf{Offline compiler (\texttt{mc})} --- ahead-of-time lowering with relocatable offsets};
+
+  % Compiler pipeline stages
+  \node[box] (c1) at (1.325, 4.65) {\textbf{PyTorch model}\\Export, StableHLO};
+  \node[box] (c2) at (4.425, 4.65) {\textbf{SPU frontend}\\PPHLO, visibility};
+  \node[box] (c3) at (7.525, 4.65) {\textbf{HAL lowering}\\Public, A, B};
+  \node[box] (c4) at (10.625, 4.65) {\textbf{ABY3 backend}\\Protocol DAG};
+  \node[box] (c5) at (13.725, 4.65) {\textbf{Plan emitter}\\3 rank programs};
+
+  \draw[arr] (c1.east) -- (c2.west);
+  \draw[arr] (c2.east) -- (c3.west);
+  \draw[arr] (c3.east) -- (c4.west);
+  \draw[arr] (c4.east) -- (c5.west);
+
+  % Fan-out bus to rank-specific plans
+  \draw[thick, ink!75] (c5.south) -- (13.725, 3.25) -- (2.225, 3.25);
+  \node[font=\scriptsize, text=ink!85] at (7.525, 3.58) {Relocatable rank plans (arena, PRG, and mailbox offsets)};
+
+  \node[plan] (p0) at (2.225, 2.68) {\texttt{P1.mplan}};
+  \node[plan] (p1) at (7.525, 2.68) {\texttt{P2.mplan}};
+  \node[plan] (p2) at (12.825, 2.68) {\texttt{P3.mplan}};
+
+  \draw[arr] (2.225, 3.25) -- (p0.north);
+  \draw[arr] (7.525, 3.25) -- (p1.north);
+  \draw[arr] (12.825, 3.25) -- (p2.north);
+
+  % Runtime host frame
+  \draw[draw=ink!35, fill=ink!4, rounded corners=3pt, dashed] (-0.25, -1.52) rectangle (15.30, 2.12);
+
+  % Three workers
+  \node[worker] (w0) at (2.225, 1.32) {\textbf{P1} (rank 0, GPU 0)\\Host weights $\rightarrow$ encode, share};
+  \node[worker] (w1) at (7.525, 1.32) {\textbf{P2} (rank 1, GPU 1)\\Host tokens $\rightarrow$ share, logits out};
+  \node[worker] (w2) at (12.825, 1.32) {\textbf{P3} (rank 2, GPU 2)\\Protocol helper, no private input};
+
+  \draw[arr] (p0.south) -- (w0.north);
+  \draw[arr] (p1.south) -- (w1.north);
+  \draw[arr] (p2.south) -- (w2.north);
+
+  % GPU peer-to-peer ring
+  \draw[ring] (w0.east) -- (w1.west);
+  \draw[ring] (w1.east) -- (w2.west);
+  \draw[ring] (w0.south) -- (2.225, 0.20) -- (12.825, 0.20) -- (w2.south);
+  \node[fill=ink!4, inner sep=2.5pt, font=\scriptsize, text=ink] at (7.525, 0.20) {GPU P2P mailboxes and epoch flags (variable 256-B-aligned slots)};
+
+  % Bootstrap control plane
+  \node[draw=ink!45, dashed, fill=white, rounded corners=2pt, minimum width=15.05cm, minimum height=0.56cm, align=center, font=\scriptsize, text=ink!85] at (7.525, -0.62) {Pre-batch bootstrap --- TCP metadata and AES-128 keys, Unix \texttt{SCM\_RIGHTS} VMM handoff};
+
+  % Shared runtime caption bar
+  \node[font=\scriptsize, text=ink] at (7.525, -1.24) {\textbf{Runtime (\texttt{me}), single trusted host} --- persistent arena, pinned staging, one serial CUDA graph per worker};
+\end{tikzpicture}
+\caption{Architecture of GPU-MPC from offline compilation in \texttt{mc} through three relocatable rank plans to concurrent GPU execution in \texttt{me} across P1, P2, and P3 on a single trusted host.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Compiler}
+
+Compilation starts in \texttt{mc}, capturing a PyTorch model via \texttt{torch.export} and \texttt{torch-XLA} StableHLO while preserving provenance for weights and runtime arguments, then invoking the SPU frontend~\cite{spu} to produce PPHLO with visibility annotations.
+For GPT-2 runs, the model graph and tensor shapes are public while weight values and token IDs remain private.
+A native PPHLO-to-HAL pass lowers tensor and math operators under a protocol capability profile, assigning public, arithmetic (A), or Boolean (B) domains and inserting conversions where needed.
+The ABY3 backend~\cite{aby3} expands HAL into a cross-party protocol DAG of local operations, pairwise pseudorandom draws, and directed transfers.
+Finally, the plan emitter linearizes that DAG into three ordered, party-specific GPU programs (\texttt{P1.mplan}, \texttt{P2.mplan}, and \texttt{P3.mplan}) whose buffer, mask, and transfer locations are relocatable offsets rather than deployment addresses.
+
+To connect these IR layers to runtime execution, consider one secret-by-secret ring multiplication (\texttt{hal.mul\_aa}) modulo $2^{64}$ under ABY3 replicated sharing~\cite{aby3}, which requires no Beaver triples.
+Each logical rank $i \in \{0,1,2\}$ (indices modulo $3$) holds replicated shares $(x_i, x_{i+1})$ and $(y_i, y_{i+1})$, and each adjacent pair $(i, i+1)$ derives a shared mask word $r_i$ from its pairwise PRG stream.
+Each rank combines its local cross terms with a zero-sum mask difference so that all nine cross terms appear once across the three parties while the masks cancel in the sum, computing
+\begin{equation}
+\label{eq:aby3-mul}
+z_i = x_i(y_i + y_{i+1}) + x_{i+1}y_i + r_i - r_{i-1} \pmod{2^{64}}.
+\end{equation}
+Rank $i$ writes $z_i$ to predecessor rank $i-1$ and receives $z_{i+1}$ from successor rank $i+1$, restoring replicated shares $(z_i, z_{i+1})$ in one logical exchange without opening the product, whereas ring addition is purely local.
+The count of two multiplications per party excludes PRG generation, transfers, and fixed-point truncation, and vectorized or matrix multiplications keep the same single exchange with output-shaped shares.
+With $x=(1,2,3)$, $y=(4,5,6)$, and masks $r=(10,20,30)$, the local unmasked terms are $(17,37,36)$ and the masked words are $z=(-3,47,46)$ modulo $2^{64}$ (with $-3$ read as a ring residue), summing to $90 = 6 \times 15$.
+In each compiled plan, \texttt{hal.mul\_aa} lowers to mask-arena offsets for $r_i$ and $r_{i-1}$, local elementwise kernel nodes that write $z_i$ into a relocatable temporary, a directed peer transfer into a statically planned remote mailbox slot on rank $i-1$, and an acquire wait before downstream kernels read $z_{i+1}$ directly from the local receive slot.
+
+\subsection{Runtime}
+
+At startup, the three \texttt{me} workers form a TCP control mesh, verify matching run metadata, and deliver a fresh random AES-128 key for each pair from the lower rank to its peer.
+Each pair passes CUDA virtual memory management (VMM) allocation descriptors over a pair-specific Unix domain socket via \texttt{SCM\_RIGHTS} to peer-map dedicated GPU edge allocations. For the usual payload mailbox, capacity is rounded at compile time to 2\,MiB multiples and slot starts are aligned to 256 bytes, while actual physical allocation uses the driver-reported minimum granularity.
+Main protocol payloads remain on the GPUs, with optional mapped host signaling only on links lacking GPU peer atomics, while legacy bare-host CUDA IPC remains separate.
+Before measured batches begin, each worker loads its plan, allocates its persistent device arena and pinned staging buffers once, pre-expands and uploads eleven AES-128 round keys per edge, resolves relocatable offsets to live device and peer-mailbox addresses, and instantiates and uploads one CUDA graph.
+
+Production \texttt{me} retains a raw-host request path that stages host tensors into pinned memory, uploads and converts inputs on the GPU (encoding FP32 into 64-bit fixed point with 18 fractional bits, widening \texttt{int32}, or copying \texttt{int64}), and generates and distributes shares per batch, but that path is outside the paper benchmarks.
+In the benchmarked GPU-resident path, each worker starts from its pre-positioned replicated weight and input shares on device, reserves a fresh global PRG counter base, and records its start timestamp before launching its CUDA graph and completing the batch with one terminal stream synchronization.
+The common wall-clock window therefore spans from the minimum start timestamp across all three ranks (P1, P2, and P3) until P2 holds all CPU-readable decoded logits in host RAM.
+Inside each timed graph execution, workers perform resident D2D share copies, generate and exchange fresh pairwise PRG masks, evaluate the protocol across the three GPUs, and have P2 reconstruct, decode, and copy the complete logits back to host memory via terminal D2H transfer.
+
+Workers progress concurrently across GPUs, whereas each plan executes as a serial predecessor chain with no general DAG-parallel multi-stream scheduler or general operator fusion.
+Each nonempty directed transfer targets a statically planned, variable-length, 256-byte-aligned mailbox slot paired with an individual epoch flag.
+Arena reuse, the mailbox handshake and transport route selection, protocol approximations, and PRG acceleration follow in Section~\ref{sec:opt}.
+
+\FloatBarrier
+\section{Optimizations}\label{sec:opt}
+
+GPU-MPC latency is shaped by launch overhead, nonlinear protocol communication, and mask generation rather than raw arithmetic alone. Each optimization below targets one of these costs in plans compiled by \texttt{mc} and executed by \texttt{me}.
+
+\subsection{GPU Scheduling and Communication}\label{sec:opt-sched}
+
+Launching kernels and negotiating peer transfers per operation would expose host dispatch and synchronization overhead across thousands of fine-grained protocol steps. Running each worker's compiled plan as a single pre-instantiated CUDA graph (Section~\ref{sec:architecture}) collapses CPU dispatch to one graph launch and one terminal stream synchronization per batch. Graph replay eliminates per-op host launches and per-message host round trips, while the compiled kernel nodes still execute on the GPU.
+
+Offline static liveness analysis bounds persistent device memory across those thousands of intermediates before execution. Tracking each temporary's last use, including reads by outgoing sends, enables deterministic best-fit reuse across 256-byte-aligned ranges with free-range splitting and coalescing, while non-chain fallback plans reserve separate ranges.
+
+For each peer-mapped usual payload mailbox over GPU VMM, compile-time capacity is rounded to 2\,MiB multiples while actual physical allocation uses the driver-reported minimum granularity. Inside that mailbox, each nonempty directed transfer owns a variable-length payload slot with a 256-byte-aligned start offset and an individual epoch flag. Offline compilation fixes every destination offset in advance, analogous to CORA's static destination planning for RDMA~\cite{cora} but over intra-host GPU peer memory. At runtime, the sender waits once per peer for the prior batch's consumed mark.
+
+It then writes directly into the peer's mapped receive slot and publishes the current epoch with system-scope release semantics. The receiver acquires that flag, consumes the tensor directly from its local slot without an extra receive copy, and writes a single consumed acknowledgment per incoming edge at batch end. Compared with host-staged or dynamically negotiated transfers, this protocol removes per-message host bounce, runtime rendezvous, and intermediate receive copies. It binds remote slot addresses and flag pointers once in the graph and advances only the epoch value across batches.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw=ink!75, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.2cm},
+  route/.style={rounded corners=2pt, align=center, inner sep=4pt, text width=5.2cm},
+  arr/.style={->, thick, draw=ink!80}
+]
+  \node[box, fill=ink!4, text width=2.8cm] (sender) at (0,0)
+    {\textbf{Sender GPU}\\Wait prev.\ ack\\Local arena $\rightarrow$ send};
+
+  \node[route, draw=accent, fill=accent!8] (fused) at (5.4,1.05)
+    {\textbf{Fused block-memcpy + release}\\V100, NV1 ($\le 448$\,KiB) or NV2 ($\le 192$\,KiB),\\no host signal, adjacent publish};
+
+  \node[route, draw=ink!70, fill=ink!4] (sep) at (5.4,-1.05)
+    {\textbf{Graph P2P copy + publish}\\Larger payloads, other GPUs or links,\\host signaling, or non-adjacent publish};
+
+  \node[box, fill=ink!4, text width=2.8cm] (recv) at (10.8,0)
+    {\textbf{Receiver GPU}\\Acquire epoch flag\\Mapped receive slot};
+
+  \draw[arr, draw=accent] (sender.east) -- ++(0.35,0) |- (fused.west);
+  \draw[arr] (sender.east) -- ++(0.35,0) |- (sep.west);
+  \draw[arr, draw=accent] (fused.east) -| ($(recv.west)+(-0.35,0)$) -- (recv.west);
+  \draw[arr] (sep.east) -| ($(recv.west)+(-0.35,0)$) -- (recv.west);
+
+  \draw[arr, dashed, draw=ink!65] (recv.south) -- (10.8,-2.45) --
+    node[midway, below, font=\scriptsize, text=ink!85]
+    {Batch-end consumed ack per incoming edge (system-scope epoch)}
+    (0,-2.45) -- (sender.south);
+\end{tikzpicture}
+\caption{Direct VMM mailbox flow and route selection during session graph construction between a sender and its peer. Variable-length, 256-byte-aligned remote slot addresses and wait/publish flags are bound once in the CUDA graph, while only the epoch advances each batch.}
+\label{fig:mailbox}
+\end{figure}
+
+While offline compilation fixes every destination slot, session graph binding selects the transport route from the runtime physical GPU topology (Figure~\ref{fig:mailbox}). On V100 GPUs over symmetric NV1 or NV2 links without mapped host signaling, if a copy immediately precedes its publish and carries at most $448$\,KiB (NV1) or $192$\,KiB (NV2), binding fuses both into one 256-thread block via NVSHMEM~3.3.9 internal block-memcpy. Other sends use graph P2P copy plus publish, with no full NVSHMEM runtime or adaptive tuning.
+
+\subsection{Protocol and Operator Choices}\label{sec:opt-proto}
+
+Algebraic encodings govern interaction cost alongside GPU transport. During native PPHLO-to-HAL lowering, \texttt{mc} chooses public, arithmetic, or Boolean representations under a protocol capability profile and memoizes valid-in-scope conversions to avoid redundant domain switches. Boolean carry circuits use staged 1, 2, 4, 8, 16, and 32-bit prefix steps, though circuit depth does not equal network rounds or GPU launches. Local FM64 matrix multiplication remains a straightforward ring GPU kernel without Tensor Core or cuBLAS acceleration.
+
+While ring multiplication itself requires only the single exchange of Equation~(\ref{eq:aby3-mul}), multiplying two FM64 fixed-point values (18 fractional bits) doubles the fractional scale to $2^{36}$. Products at that common scale may be accumulated before a shared truncation, which restores the fixed-point scale for later steps. Truncation cannot undo a product that has already wrapped in the ring. Rescaling adds mask draws, peer communication, and carry handling beyond the multiplication exchange.
+
+Default \texttt{TruncPrSp}, following Dalskov, Escudero, and Keller's ring truncation~\cite{truncation}, assumes signed pre-truncation inputs in $[-2^{62}, 2^{62})$. It adds a public bias, rotates a compile-time helper for pairwise mask corrections, opens the masked sum between two computing parties, and corrects carry and bias. Its adjacent stochastic rounding property applies at that truncation only within $[-2^{62}, 2^{62})$, without automatic range proofs or a general accuracy guarantee.
+
+For private token indexing in GPT-2 inference (public model graph and tensor shapes, private weights and token IDs), GPU-MPC adopts a MAESTRO-style masked one-hot lookup~\cite{maestro}. Out-of-range token IDs are first replaced on secret shares by a single out-of-table sentinel within a padded power-of-two domain, while valid IDs remain unchanged.
+
+The protocol then rotates a public unit vector by a fresh secret $r$, opens the masked index $(i - r)$ modulo the padded power of two, aligns locally, crops the indicator to the vocabulary size, and multiplies secretly against the embedding table. Because the sentinel falls in the cropped padding region, its cropped indicator is all zeros and reproduces ordinary zero-row behavior without revealing which invalid ID occurred or running vocabulary-wide equality checks, while still processing full rows.
+
+For nonlinear activations, default GeLU adopts BOLT's piecewise lowering~\cite{bolt}, using ReLU outside $|x| \le 2.7$ and a quartic correction inside after zeroing the inactive polynomial input. Only two secret-secret multiplications belong to the polynomial core, whereas total cost includes comparisons, gating, conversions, and truncations. PUMA and shared-threshold variants remain alternate profiles. LayerNorm computes reciprocal square roots via highest-bit extraction and normalization, quartic approximation, and exponent correction, and fixed-point Softmax pairs reduction with reciprocal evaluation.
+
+\subsection{ABY3 Mask Generation and AES}\label{sec:opt-prg}
+
+Because secret multiplications, truncations, and resharings draw correlated randomness, mask generation became a major bottleneck. Each draw of $n$ 64-bit words reserves $\lceil n/2 \rceil$ 128-bit counter blocks at disjoint compile-time draw offsets shifted by a fresh global counter base per batch. Rather than launching a GPU kernel per small draw, batched generation populates each peer's mask arena in one large pass from packed range tables using the pre-expanded AES-128 round keys established at bootstrap. The default scalar kernel computes the AES S-box algebraically via 7 squarings and 4 multiplications for inversion plus the affine map.
+
+On calibrated NVLink V100 edges, the graph worker automatically splits packed mask generation when four conditions hold: the plan is serial, it carries the expected initial mask prefix, it matches its peer's range table byte-for-byte, and it schedules $N \ge 65{,}536$ blocks per endpoint. The lower rank computes $\lfloor N/2 \rfloor$ blocks and the higher rank computes the rest. Each rank writes locally and into its peer's edge mailbox, then folds the remote half into its arena so only the two key-holders see that stream. This replaces $2N$ encryptions per edge with $N$ encryptions plus $16N$ payload bytes and control signals.
+
+Peer splitting applies only on supported local NVLink, where sending half the stream avoids redundant encryption at both endpoints; unmatched plans and other hardware simply fall back to local generation at both endpoints. Cross-batch prefetch belongs only to the separate ordinary worker, while compiled GPT-2 benchmarks keep fresh PRG mask generation and exchange inside each timed batch.
+
+Even with peer splitting, AES round computation dominates mask generation. In a separate resident mask-only control that skips the ten AES rounds while leaving writes and synchronization unchanged, the generation-and-exchange phase falls from $2{,}547.04$\,ms (pooled complete AES) to $162.86$\,ms, saving $2{,}384.18$\,ms. That stripped control is purely diagnostic and unusable for inference. It measures the contribution of full AES round computation as a whole---including S-box, linear, and round-key work---rather than S-box arithmetic alone, and it is not a hardware utilization or saturation measurement.
+
+The scalar S-box motivated an experimental bitsliced overlay that preserves keys, counters, output bytes, and exchanges. A matched full-AES test with bitslicing checks the distinct gain. Each CUDA thread packs the 32 bytes of two AES counter blocks into eight 32-bit bit planes and evaluates 32 S-boxes in parallel using BearSSL's Boyar--Peralta Boolean circuit~\cite{bearssl}, staging the 11 transposed round keys in shared memory per block. Byte equality against the scalar kernel was verified on $131{,}978$ counters on both A100 and V100 GPUs, giving evidence on tested cases rather than a formal proof of equivalence or security.
+
+In the archived ten-step GPT-2 Small (batch size 1) decode benchmark on V100 GPUs, an alternate compiler and worker patch pre-stages weights and prompt shares before timing across 2 warm-ups and 7 samples with PRG-boundary instrumentation. Against the scalar resident baseline, bitslicing reduced the diagnostic PRG generation-and-exchange phase from $2{,}547.13$\,ms to $159.73$\,ms ($15.95\times$) and complete resident ten-step request latency from $6{,}674.18$\,ms to $4{,}175.50$\,ms ($1.60\times$). The standalone single-forward suite in Table~\ref{tab:resident-forward} also evaluates the bitsliced AES kernel on V100 GPUs under a first-use resident plan, while the experimental bitsliced worker remains separate from the scalar production \texttt{me} build and the $1.60\times$ speedup above applies only to the archived ten-step pretrained Small decode workload rather than generalizing automatically to other workloads or model sizes.
+
+\FloatBarrier
+\section{Security analysis}\label{sec:security}
+
+We analyze protocol privacy against a single passive corruption among P1, P2, and P3 (internal ranks $0$, $1$, and $2$) executing the prescribed code under a trusted host, software stack, and private data and control paths. In the protocol role assignment, P1 supplies model weights, P2 supplies token IDs and receives authorized outputs, and P3 holds no original private input. This model trusts the host OS, container runtime, driver, GPUs, compiler \texttt{mc}, plan distribution, and worker \texttt{me}, and assumes pairwise NVLink and control paths deliver traffic privately to their intended endpoints without claiming link-level cryptographic confidentiality.
+
+Conditional privacy covers a corrupt party's view beyond its own input, public metadata (compiled plans, tensor shapes, batch counts, traffic sizes, and execution timing), and authorized outputs, while active tampering, collusion, infrastructure compromise, and application-level output inference lie outside the claim. Protocol privacy is also distinct from our benchmark setups, where a laboratory operator or untimed preparation script stages public fixtures.
+
+Arithmetic state uses replicated secret sharing modulo $2^{64}$~\cite{aby3}, where each secret splits into three additive components and each party holds two. In the multiplication step of Eq.~\eqref{eq:aby3-mul}, rank $i$ knows only the two pairwise masks on its incident edges, $r_i$ shared with rank $i+1$ and $r_{i-1}$ shared with rank $i-1$ (indices modulo three). When rank $i$ receives the masked message $z_{i+1}$ in the clear from rank $i+1$, the fresh mask $r_{i+1}$ generated on the opposite edge $(i+1, i-1)$ hides the unmasked local product contribution inside $z_{i+1}$ from rank $i$ even though rank $i$ knows $r_i$. On the normal owner-input path in \texttt{Lower.cc}, an owner splits $x$ into $(r, x - r, 0)$, retains $(r, x - r)$, sends $x - r$ to the next party, and lets the previous peer derive $r$ on their shared edge, while the third component is fixed locally to zero rather than transmitted as a message; each non-owner thus holds one pseudorandom component paired with a locally known zero instead of two independent random shares.
+
+By contrast, the experimental resident preparation (\texttt{experiments/resident-gpt2/prepare.py}) performs trusted central preparation outside timing, reading public weights and tokens, sampling $a$ and $b$ via OS randomness, and provisioning each party's two components of $(a, b, x - a - b)$ so that the P3 container holds resident shares despite having no original input. Only P2 opens authorized outputs (final logits in batched inference, and 17 token IDs plus final-step logits in the resident run), whereas B2A, one-hot, and \texttt{TruncPrSp} legitimately open masked internal values. Local mask hiding does not constitute a full-execution simulation proof, and prior ABY3 proofs~\cite{aby3} do not cover every extension emitted by \texttt{mc}.
+
+Storage protection is scoped at the allocation level rather than per message slot. On the owning host, raw weights and tokens reside in ordinary host memory and pinned host staging buffers before sharing or upload. On the device, private computation state, temporaries, PRG round keys, and third-party buffers remain in private \texttt{cudaMalloc} allocations, whereas exported handles identify only dedicated pairwise edge arenas. On the containerized Virtual Memory Management (VMM) path, \texttt{mc} lays out variable-size, direction-specific slots at 256-byte-aligned offsets alongside separate signal reservations inside an edge arena whose capacity is rounded up to 2\,MiB. Each edge in \texttt{VmmMailbox.cuh} creates a POSIX-exportable physical allocation~\cite{nvvmm}, rounds again to driver allocation granularity, transfers the file descriptor together with the rounded size over \texttt{SCM\_RIGHTS}, and maps the full arena with \texttt{PROT\_READWRITE} on both endpoint GPUs.
+
+Initialization zeroes signal words with no explicit application clearing of all rounded arena padding. Thus VMM separates each pairwise edge arena from private device allocations and non-incident edges, while intended range-safe routing within an edge arena holds under the positive condition that a conforming plan assigns disjoint, 256-byte-aligned $[\mathrm{offset}, \mathrm{offset} + \mathrm{length})$ ranges and signal words inside the mapped arena capacity and cooperating workers write only within their assigned direction's range and epoch. This yields a narrow containment claim for cooperating workers without hardware-enforced write direction or per-slot bounds checking. The separate bare-host control uses legacy CUDA IPC, where NVIDIA cautions about sharing larger \texttt{cudaMalloc} backing blocks and recommends 2\,MiB-aligned sizes~\cite{nvipc}.
+
+Effective container deployment differs from tenant-enforced GPU isolation. In repository acceptance checks on this driver, single-card container requests failed with invalid device context under legacy IPC and invalid device ordinal under VMM, whereas exposing all three GPU UUIDs passed. Compose therefore enumerates all three GPU UUIDs into each container using the NVIDIA Container Toolkit~\cite{nvaccess}, and each trusted \texttt{me} worker selects its assigned UUID via \texttt{CUDA\_VISIBLE\_DEVICES} and verifies one matching GPU alongside separate PID namespaces, dropped capabilities, \texttt{no-new-privileges}, an internal network, party-specific mounts, and two pair-only tmpfs socket directories. On the control plane, the lower-ranked peer draws each fresh 128-bit pair key from \texttt{/dev/urandom} and sends it over plain TCP after rendezvous checks on peer IP, rank, GPU, job metadata, and nonce format.
+
+Pair Unix sockets carry only VMM file descriptors and rounded sizes rather than seeds or payloads, and neither IP checks nor nonces provide authenticated encryption. Paired mask striping activates only after matching counts and serialized range tables, with each peer computing a disjoint half from the shared edge key using the packed AES counter formula, overflow-checked per-draw and per-batch reservations, and fresh session keys across restarts before sending that half to the other keyholder. Because those masks are deterministic from the preexisting edge key and public schedule, striping admits a local privacy argument under trusted private pair links rather than a compiler or transport proof. Device-side copy-with-signal and memcpy-with-publish preserve sender, receiver, byte range, and release-acquire flags on cooperating workers while leaving timing, lengths, topology, and resource metadata observable.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Security boundary of the evaluated three-container GPU-MPC deployment.}
+\label{tab:security-boundary}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Surface & Implemented control & Trust assumption or non-claim \\
+\midrule
+Protocol & Replicated $\mathbb{Z}_{2^{64}}$ shares, pairwise masks, striped PRG & Single passive corruption, no full-execution simulator proof \\
+VMM buffers & Dedicated edge handles (256-B-aligned variable-size slots, 2\,MiB-rounded arena capacity), private \texttt{cudaMalloc} & Both sides \texttt{PROT\_READWRITE}, no explicit application clearing of all padding, raw inputs in host/pinned memory, range safety assumes conforming plans \\
+Containers & \texttt{CUDA\_VISIBLE\_DEVICES} check, separate PIDs, dropped caps & All three GPUs visible per container, no tenant-enforced exclusivity \\
+Control & 128-bit \texttt{/dev/urandom} TCP keys, \texttt{SCM\_RIGHTS} handle and rounded size & Trusted private paths without authenticated encryption, trusted operator or preparation script stages fixtures \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:security-boundary} summarizes this boundary and separates protocol mechanisms from experimental staging. Neither resident GPT-2 benchmark measures privately provisioning shares across independent cloud tenants: rather than exercising the raw host-owner path, a trusted laboratory operator prepares public weight and input fixtures centrally outside timing using externally shared inputs to populate pre-positioned replicated shares across all three containers (including P3) and inspects outputs, as \texttt{experiments/resident-gpt2/prepare.py} does for the archived ten-step run.
+
+Repository acceptance checks verify six-direction 16\,MiB container transfers, single-card failure versus three-visible-card success, missing peers, mismatched plans, terminated workers, and consistent per-batch PRG counter progression (\texttt{base} equal to $i$ times \texttt{blocks}). Only the separate bare-host legacy-IPC probe logs 16,777,216 user NVLink TX bytes per direction, so that counter does not directly cover the container path or full inference. These finite checks validate routing, handle compatibility, and counter accounting rather than establishing a formal simulation proof, operator-blind secrecy, or side-channel and output-leakage bounds.
+
+\FloatBarrier
+\section{Experimental results}\label{sec:evaluation}
+
+Three-container GPU-MPC evaluations target one Alibaba Cloud NVLink V100-SXM2 32\,GiB server (one executing GPU per party), alongside single-GPU plaintext baselines on the same host~\cite{hostdata,resdata}, with archived ten-step operator profiles and V100/A100 AES validation~\cite{profiledata,aesdata}. All GPT-2 benchmarks share one GPU-resident end-to-end wall-clock definition on the common monotonic clock, without summing per-party times. Although production \texttt{me} supports a raw-host request path, benchmark workers begin from each party's pre-positioned replicated input and weight shares on device. Timing starts at the minimum rank start across all three workers (P1, P2, and P3) and ends when P2 holds complete CPU-readable decoded logits in host RAM, excluding raw host input and weight construction, staging, H2D upload, encoding, and initial sharing while keeping resident D2D share copies, fresh PRG mask generation and exchange (without cross-batch prefetch), protocol execution, reconstruction, decoding, and terminal D2H transfer inside the measured interval.
+
+The single-GPU PyTorch FP32 baseline mirrors this boundary by holding model weights and the selected input resident on device before timing while including the final complete host logits, omitting file I/O, setup, compilation, and checks. The two subsections below separate standalone synthetic single-forward GPT-2 Small/Medium/Large from pretrained ten-step GPT-2 Small decoding because they evaluate different workloads under this same start and end convention. A deployment with resident weights and fresh per-request host prompts was not directly measured, and no separate prompt-sharing stage was timed to add directly to resident latency.
+
+\subsection{Resident single-forward inference}
+
+Three Docker containers run \texttt{me} workers P1, P2, and P3 (internal ranks 0, 1, and 2), with one executing GPU per party (GPUs 0, 1, and 2)~\cite{hostdata}. Each container requires visibility of all three GPUs because single-GPU visibility breaks CUDA virtual memory mailbox import. This setup assumes a trusted single host, private pairwise channels, and a semi-honest adversary corrupting at most one party, with no hardware-isolation claim.
+
+The standalone synthetic single-forward suite covers GPT-2 Small (12 blocks), Medium (24), and Large (36) at batch size 2 and sequence length 8, using synthetic weights (\texttt{seed=63}) and two alternating preloaded token batches. Each party begins from pre-positioned replicated input and weight shares on device using ABY3 replicated \texttt{FM64/fxp18} sharing, \texttt{TruncPrSp} (valid within $[-2^{62}, 2^{62})$), BOLT GeLU, masked one-hot embedding, NVLink hybrid transport, pairwise PRG work splitting, bitsliced AES, and fresh per-batch PRG mask generation and exchange without cross-batch prefetch. Each headline group executes 2 prewarm batches followed by 20 formal batches timed from minimum rank start across P1, P2, and P3 through resident D2D share copies, PRG mask generation and exchange, protocol execution, reconstruction, decoding, and terminal D2H transfer until P2 holds all $804{,}112$ CPU-readable FP32 logits ($2 \times 8 \times 50{,}257$), matched against actual single-GPU PyTorch FP32 inference (using standard embedding gather on the same preloaded weights and alternating token batches) with complete host logits inside timing~\cite{hostdata}. Production's raw-host request path is excluded.
+
+Under the eager-copy resident plan, GPT-2 Large exhausted device memory on the 32\,GiB V100 GPUs during CUDA graph instantiation for both scalar and bitsliced kernels, before any timed batches executed. The revised first-use plan preserves one CUDA graph per party, all 874 original resident D2D copies per party ($12{,}384{,}481{,}536$\,bytes total across weight and input shares per party), and all $264{,}284{,}888$ per-batch PRG blocks on Large (with $57{,}991{,}256$ on Small and $143{,}964{,}440$ on Medium), with no recomputation or host offloading. Rather than delaying every copy, it moves consumed P1 weight-share D2D copies directly before their first consuming operation while leaving P2 token copies in place and still executing unused weight-share copies at the end of the graph, enabling transient arena reuse that removes $11{,}355{,}207{,}680$\,bytes from the temporary arena per GPU on Large (documented in \path{RESULTS.md} and the first-use audit under \path{experiments/resident-gpt2/single-forward/}~\cite{hostdata}). All three headline sizes in Table~\ref{tab:resident-forward} use this same first-use bitsliced plan policy; separately collected Small and Medium operator profiles use the eager-copy plan. These headline measurements demonstrate fitting on 32\,GiB V100 GPUs and do not imply a latency speedup from copy rescheduling.
+
+\begin{table}[H]
+\centering
+\caption{Matched three-container GPU-MPC (first-use bitsliced) versus single-GPU PyTorch FP32 single-forward inference on Alibaba Cloud NVLink V100-SXM2 (32\,GiB), batch size 2, sequence length 8, synthetic weights (\texttt{seed=63}), two alternating preloaded token batches (2 prewarm, 20 formal batches; all $804{,}112$ FP32 logits checked per batch)~\cite{hostdata}.}
+\label{tab:resident-forward}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{PyTorch FP32 (ms)} & \multicolumn{2}{c}{GPU-MPC (ms)} & \multicolumn{1}{c}{MPC / PyTorch} & \multicolumn{1}{c}{Max abs.} & \multicolumn{1}{c}{Top-1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & P50 & P95 & P50 & P95 & \multicolumn{1}{c}{P50 ratio} & \multicolumn{1}{c}{error} & \multicolumn{1}{c}{(/320)} \\
+\midrule
+Small (12L)  &  8.84 &  8.95 &   433.43 &   433.66 & $49.02\times$ & 0.0142 & 320/320 \\
+Medium (24L) & 20.36 & 20.51 &   908.24 &   908.65 & $44.60\times$ & 0.0182 & 309/320 \\
+Large (36L)  & 30.11 & 30.27 & 1{,}513.05 & 1{,}513.41 & $50.24\times$ & 0.0171 & 320/320 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the three matched sizes, first-use bitsliced GPU-MPC spans $44.60\times$--$50.24\times$ PyTorch FP32 P50 latency with tight P95 tail dispersion across all 20 formal batches (Table~\ref{tab:resident-forward}). Separately sampled at 200\,ms intervals, peak device memory (the maximum among the three GPU-MPC GPUs, not single-GPU plaintext) reaches $5{,}130$\,MiB on Small, $11{,}508$\,MiB on Medium, and $21{,}768$\,MiB on Large. All 20/20 formal batches per size passed full-logit verification over $804{,}112$ FP32 outputs per request, with bounded maximum absolute error of $0.0142$--$0.0182$ and argmax top-1 agreement on $320/320$ (Small), $309/320$ (Medium), and $320/320$ (Large) token positions ($20 \times 2 \times 8$); because these runs use synthetic weights and two alternating token batches, they establish numerical agreement only within this synthetic scope and do not establish real-prompt accuracy.
+
+\paragraph{Single-Forward Stage Breakdown.}
+Table~\ref{tab:single-forward-breakdown} profiles one synthetic batch-$2\times 8$ forward pass on Small and Medium in three NVLink V100 Docker containers using the original eager resident-copy plan~\cite{hostdata}, BOLT, TruncPrSp, hybrid VMM, and paired bitsliced AES (2 warmup, 20 formal runs). Stock and instrumented wall medians cross-check closely (433.22 vs.\ 433.23\,ms on Small; 905.76 vs.\ 905.61\,ms on Medium; all 20/20 runs pass with max absolute error $\le 0.0170$).
+
+Across 117,080 P2 commands (152 intervals) on Small and 246,136 (296 intervals) on Medium, P2 event intervals include inter-party communication and synchronization waits alongside local compute. Per-stage medians need not sum to median wall time; summing LayerNorm, Softmax, and GeLU medians (213.53 and 432.21\,ms) is a derived figure rather than a per-request median. Those nonlinearities, attention $QK^\top$/$PV$, and MLP down-projection dominate, whereas PRG generation and exchange (7.45/22.13\,ms) and D2D resident copies (5.60/15.32\,ms) remain modest.
+
+A single-GPU plaintext FP32 PyTorch profiling run with CUDA event instrumentation matching the same synthetic inputs and final output (2 warmup, 20 formal runs) records median wall times of 14.99\,ms on Small (p95 15.23\,ms) and 27.93\,ms on Medium (p95 28.34\,ms). Adjacent no-event control wall medians are 11.09\,ms on Small and 20.47\,ms on Medium, while the independently collected uninstrumented gather records 8.84\,ms and 20.36\,ms (the respective single-forward denominators in Table~\ref{tab:resident-forward}); no ratio is computed from profiling. Because P2 intervals include waits, P2 stage timings are not comparable to FP32 kernel totals as wall time.
+
+\begin{table}[H]
+\centering
+\caption{Selected single-forward P2 stage and wall medians (ms) for synthetic batch $2\times 8$ (2 warmup, 20 formal runs). P2 intervals include waits and need not sum to median wall time.}
+\label{tab:single-forward-breakdown}
+\begin{tabular}{lrr}
+\toprule
+Stage / Metric & Small (ms) & Medium (ms) \\
+\midrule
+LayerNorm & 124.23 & 246.21 \\
+Softmax & 57.72 & 117.82 \\
+Attention $QK^\top$ & 37.62 & 100.63 \\
+Attention $PV$ & 31.63 & 83.57 \\
+MLP down-projection & 30.03 & 79.01 \\
+GeLU & 31.58 & 68.18 \\
+Embedding & 38.16 & 39.64 \\
+LM head & 29.95 & 37.86 \\
+MLP up-projection & 11.68 & 34.67 \\
+QKV projection & 10.73 & 26.76 \\
+Attention output & 8.01 & 24.12 \\
+PRG generation \& exchange & 7.45 & 22.13 \\
+D2D resident copies & 5.60 & 15.32 \\
+Outside P2 events & 6.91 & 7.55 \\
+\midrule
+Stock wall median (uninstrumented) & 433.22 & 905.76 \\
+Instrumented wall median & 433.23 & 905.61 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Protocol and transport ablations.}
+Complete resident ablations---covering Small and Medium GeLU and communication, Small/Medium/Large embeddings, Large truncation, and an independent single-block diagnostic---are archived in~\cite{hostdata}. In a pairwise, same-HAL Large first-use-plan comparison with $\tanh$ GeLU and comparison-based embedding held fixed (independent of the BOLT plus random one-hot headline), changing only the truncation protocol gives $1313.345\,\mathrm{ms}$ for \texttt{trunc1} versus $1691.055\,\mathrm{ms}$ for \texttt{truncprsp}, but reduces the pass rate under the $0.02$ per-batch max-abs threshold from $20/20$ to $14/20$ (maxima $4.469$ vs.\ $0.017$; $315$ vs.\ $320$ top-1 matches), indicating that the faster truncation trades numerical and token-level accuracy for latency.
+
+On Small, PUMA ($453.115\,\mathrm{ms}$) and PUMA-shared ($453.661\,\mathrm{ms}$) GeLU ran to completion with matching argmax, yet neither passed the $0.02$ full-logit threshold ($0/20$ batches; max abs $0.080$). For scale and profiling context, reproducing the historic one-block diagnostic ($\tanh$/comparison) in the current window yields $152.131\,\mathrm{ms}$ MPC against its own $2.411\,\mathrm{ms}$ resident single-GPU one-hot denominator, separate from 12-layer Small and the headline PyTorch gather.
+
+Transport ablations compare the CUDA VMM mailbox with graph memcpy, device copy-plus-publish, and a topology-selected hybrid. Historical native NVSHMEM~3.3.9 full 3-PE symmetric heaps expose pairwise mailboxes to the third worker, and SPU~0.9.3b0 cannot begin from GPU-resident shares because its host-share runtime offloads selected matmuls, precluding measured same-contract backends. On GPT-2 Large across three containers with the same variant-worker binary, first-use plan policy, bitsliced AES, native-gather baseline, and two warmups plus 20 formal runs each, all pass at P50 1528.92~ms (local per-endpoint masks, plain CUDA VMM peer copy), 1494.08~ms (local masks, hybrid), and 1513.18~ms (paired-mask division, same hybrid). Cutting redundant AES block work establishes no latency gain, and exchanging the half-stream did not improve median wall time in this matched control.
+
+\subsection{Resident ten-step pretrained decoding}
+
+A December 2026 run evaluates pretrained GPT-2 Small (124M) from one Flax checkpoint at batch 1 without KV-cache, resetting the fixed seven-token prompt (``I enjoy walking with my cute dog'') per request for ten greedy forwards over prefix lengths 7 through 16~\cite{resdata}. Offline setup encodes and shares weights and prompt once into GPU memory (two replicated shares per party).
+
+Timed work runs from the earliest party's batch start across D2D share copies, fresh PRG mask generation and exchange without prefetch, ten-step protocol execution, reconstruction, decoding, and D2H transfer until P2 holds all 17 token IDs and final $[1,16,50257]$ FP32 logits ready in host RAM. This resident \texttt{mc}/\texttt{me} patch and bitsliced AES overlay are experimental, not mainline defaults, and no resident secure SPU figure exists because SPU 0.9.3b0 keeps shares on the host.
+
+Table~\ref{tab:resident-decode} compares single-GPU FP32 baselines (20 formal batches each on GPU 0) with scalar and bitsliced three-container GPU-MPC (7 formal records each, PRG-boundary events only), all after 2 warmups~\cite{resdata,aesdata}. Relative to the primary PyTorch FP32 baseline (native gather), GPU-MPC runs at 72.86$\times$ with scalar AES and 45.58$\times$ with bitsliced AES, compared with 2.04$\times$ and 1.27$\times$ against the slower SPU-example Flax/JAX FP32 path. Matching tokens (200/200 per FP32 backend, and 70/70 per MPC variant from seven repetitions of the same ten new tokens on that fixed prompt) reflect repeating one prompt rather than multi-prompt accuracy, perplexity, or KV-cached throughput. An independent 20-batch scalar run measured 6,674.75/6,679.32\,ms (P50/P95) and 0.34259 max error and stays separate~\cite{resdata}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Resident-weight ten-step greedy GPT-2 Small (124M) decoding on one fixed prompt (batch 1, no KV-cache, 2 warmups, 1 GPU for FP32, 3 GPUs for GPU-MPC, no cross-batch prefetch)~\cite{resdata,aesdata}.}
+\label{tab:resident-decode}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\shortstack[l]{Backend} &
+\shortstack[r]{Formal\\batches} &
+\shortstack[r]{P50 / P95\\(ms)} &
+\shortstack[r]{P50 vs.\\PyTorch} &
+\shortstack[r]{P50 vs.\\Flax} &
+\shortstack[r]{Max final\\logit err.} &
+\shortstack[r]{New token\\matches} \\
+\midrule
+PyTorch FP32         & 20 &   91.61 / 91.72   & --            & --           & $8.0109\times 10^{-5}$ & 200/200 \\
+SPU-ex.\ Flax FP32   & 20 & 3277.23 / 3403.99 & --            & --           & $6.1035\times 10^{-5}$ & 200/200 \\
+GPU-MPC scalar AES   &  7 & 6674.18 / 6674.96 & 72.86$\times$ & 2.04$\times$ & 0.32414                &  70/70  \\
+GPU-MPC bitsliced AES&  7 & 4175.50 / 4176.54 & 45.58$\times$ & 1.27$\times$ & 0.33014                &  70/70  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matched bitsliced AES ablation}
+
+In the 7-record resident A/B comparison, bitsliced AES preserves all 902,408,914 counter blocks per request along with the AES-128 key schedule, counter layout, mask order, and communication paths, producing identical output for any given key and counter~\cite{aesdata}. Because separate benchmark sessions generate fresh pairwise keys at startup (whereas the seven records per variant can come from one or more independent sessions rather than seven distinct sessions), identical key values across the timed variants are not evidenced. Differential tests matched scalar AES across 131,978 counter blocks on each architecture (V100 and A100), covering carries, tails, and unaligned starts across local and outgoing buffers.
+
+Request P50 drops from 6,674.18 to 4,175.50\,ms (37.4\% less latency, 1.60$\times$ speedup), while P2 CUDA-event PRG and exchange drops from 2,547.13 to 159.73\,ms (15.95$\times$, 38.16\% to 3.83\% of wall time). A mask-only A/B/A diagnostic (2 warmups, 5 timed per phase) measured 2,546.60\,ms full, 162.86\,ms skipping 10 rounds, and 2,547.50\,ms restored. Subtracting 162.86\,ms from the 2,547.04\,ms pooled full median leaves 2,384.18\,ms (93.61\% of former PRG time, 35.72\% of original request time), identifying AES rounds as the dominant cost on the scalar PRG critical path while bundling indexing, memory, exchange, and sync inside the remainder rather than pure network time. Neither that delta nor PRG speedup equals end-to-end gain, and neither resident speedup transfers directly to host-origin runs.
+
+\subsection{Operator breakdown and profiling boundaries}
+
+Table~\ref{tab:operator-breakdown} breaks down all ten-step resident categories across 2 warmups and 20 formal requests per MPC variant~\cite{profiledata,aesdata}. Category sums accumulate P2 CUDA-event intervals per request over 1,185,662 P2 commands and 1,492 model and output intervals before taking P50, so medians need not sum exactly to whole-request wall time. Four indented dense rows lie inside the block dense aggregate while LM head is separate, and P2 intervals include peer waits.
+
+After bitslicing, model forward takes 3,767.62\,ms (down from 3,874.23\,ms scalar), with LayerNorm, masked softmax, and token and position embedding forming 65.6\% of forward time and 59.18\% of total wall time. P2's token and position embedding interval falls by 106.99\,ms without an algorithmic change, and while P2 intervals include peer waits, the archived profile does not establish why that interval decreased.
+
+Profiling runs stay separate from Table~\ref{tab:resident-decode} baselines~\cite{profiledata}. Here bitsliced PRG P50 is 154.50\,ms across the 20 full-profile records, versus 159.73\,ms across the 7 PRG-boundary records in Table~\ref{tab:resident-decode}. Plaintext breakdowns synchronize the GPU at operator boundaries (2 warmups followed by four instrumented and four control runs interleaved per backend), shifting PyTorch from 94.66 to 168.79\,ms and Flax from 3,260.59 to 3,354.97\,ms. PyTorch Kineto CUDA activity (22.90\,ms total) excludes host scheduling and device idle time, so dividing P2 events by kernel activity does not measure end-to-end overhead.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Ten-step resident GPT-2 Small operator breakdown in milliseconds (2 warmups, 20 formal MPC requests on P2 CUDA events, four instrumented and four control plaintext runs interleaved per backend, and Kineto PyTorch CUDA activity)~\cite{profiledata,aesdata}.}
+\label{tab:operator-breakdown}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\shortstack[l]{Operator or stage} &
+\shortstack[r]{Scalar\\MPC} &
+\shortstack[r]{Bitsliced\\MPC} &
+\shortstack[r]{Bitsliced\\(\%)} &
+\shortstack[r]{PyTorch\\sync} &
+\shortstack[r]{Flax\\sync} &
+\shortstack[r]{PyTorch\\CUDA} \\
+\midrule
+PRG mask gen.\ and exchange & 2546.89 &  154.50 &   3.70 &     -- &      -- &    -- \\
+D2D resident shares         &    5.62 &    5.62 &   0.13 &     -- &      -- &    -- \\
+LayerNorm (250 calls)       & 1239.53 & 1239.68 &  29.69 &  15.31 &  872.28 &  1.24 \\
+Token and pos.\ embedding   &  689.28 &  582.29 &  13.94 &   1.05 &   32.25 &  0.11 \\
+Masked softmax (120)        &  648.87 &  649.17 &  15.55 &  30.23 &  303.75 &  3.02 \\
+Block dense aggregate (480) &  542.10 &  542.00 &  12.98 &  42.78 & 1280.44 & 11.71 \\
+\quad QKV projections       &   92.18 &   92.20 &   2.21 &   9.85 &  317.81 &  2.77 \\
+\quad Attention output      &   74.32 &   74.33 &   1.78 &   9.91 &  322.96 &  1.56 \\
+\quad MLP up                &   96.93 &   96.91 &   2.32 &  10.02 &  315.87 &  3.51 \\
+\quad MLP down              &  278.63 &  278.57 &   6.67 &  12.44 &  323.79 &  3.86 \\
+$QK^\top$ and scaling       &  198.18 &  198.12 &   4.74 &  16.15 &  218.43 &  0.75 \\
+$PV$ and head merge         &  162.99 &  162.97 &   3.90 &  12.42 &   64.68 &  0.82 \\
+GeLU                        &  277.59 &  277.52 &   6.65 &   6.22 &   89.57 &  0.38 \\
+LM head (10)                &  114.18 &  114.17 &   2.73 &   3.34 &   19.44 &  2.67 \\
+Token select, concat., pack &  235.52 &  235.60 &   5.64 &   1.23 &   22.21 &  0.32 \\
+Residual adds               &    1.72 &    1.73 &   0.04 &   8.35 &   22.50 &  0.52 \\
+Graph setup within batch    &    0.33 &    0.33 &   0.01 &     -- &      -- &    -- \\
+Reveal, decode, and return  &    0.59 &    0.60 &   0.01 &     -- &      -- &    -- \\
+Other wall time             &   11.67 &   11.67 &   0.28 &  31.18 &  426.09 &    -- \\
+Unattributed CUDA activity  &      -- &      -- &     -- &     -- &      -- &  1.41 \\
+\midrule
+Whole wall / sum CUDA       & 6675.03 & 4175.89 & 100.0  & 168.79 & 3354.97 & 22.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Limitations}\label{sec:limitations}
+
+Device memory on 32~GiB V100 GPUs remains a practical scaling constraint because each party holds two replicated shares of model parameters, masks, and intermediate activations on one GPU. On GPT-2 Large, the eager-copy resident plan ran out of device memory during CUDA graph instantiation before any timed batches; first-use scheduling of consumed P1 weight-share copies removed $11{,}355{,}207{,}680$\,bytes from the temporary arena per GPU and brought separately sampled peak usage to $21{,}768$\,MiB, yet scaling to larger models, longer contexts, or KV-cache state still motivates tighter tensor lifetime reuse and reduced intermediate materialization before turning to offloading or multi-GPU sharding per party.
+
+Measured bottlenecks represent optimization priorities rather than a fundamental latency floor, and measurements do not mandate a single engineering choice. Production deployments that invoke the unbenchmarked raw-host request path still incur per-request staging, upload, and sharing costs, whereas the GPU-resident benchmarks isolate device-side execution through host-readable outputs. Integrating bitsliced AES into the production build, adding KV-cache support, and reducing cross-party synchronization remain candidate improvements whose net end-to-end gain requires direct measurement because integration overheads and compute-communication overlap are not isolated.
+
+On the archived ten-step pretrained GPT-2 Small decode workload, after bitsliced AES trims PRG and mask exchange, LayerNorm, masked softmax, and combined token+position embedding together account for 59.18\% of request time. Because that combined interval reflects interactive comparisons, frequent round synchronization across LayerNorm and truncation, and combined token-plus-position embedding work rather than masked lookup alone, future protocol and memory research can target fewer softmax comparison rounds, lower memory footprints for private embeddings and activations, and reduced synchronization across LayerNorm and truncation stages while preserving $[-2^{62}, 2^{62})$ bounds for \texttt{TruncPrSp}.
+
+Numerical drift arises from \texttt{FM64/fxp18} fixed-point scaling, approximate nonlinear protocols, and stochastic rounding rather than from ABY3 replication altering arithmetic semantics. In the synthetic single-forward suite (Table~\ref{tab:resident-forward}), full-logit verification across 20 formal batches per size showed bounded maximum absolute errors up to $0.0182$ and at least $309/320$ top-1 token matches, validating numerical agreement only on those synthetic weights and alternating inputs. In the archived pretrained Small ten-step decode, matched A/B token agreement with the reference was checked over seven repeats of a fixed prompt per MPC variant without perplexity or multi-prompt evaluations, establishing numerical agreement only within that test scope rather than generation quality across arbitrary prompts.
+
+Trust and hardware scope remain narrow. Both three-party inference benchmark suites co-locate P1, P2, and P3 (internal ranks 0, 1, and 2) on one server, where CUDA VMM mailbox import required exposing all three GPUs to every container after single-GPU isolation failed. Security in this co-located deployment therefore assumes a trusted single host, private pairwise channels, and at most one semi-honest corrupt party, without hardware isolation, constant-time guarantees, or formal equivalence and implementation security proofs. The GPU-resident three-party inference setup targets Alibaba Cloud NVLink V100-SXM2 GPUs (with both the three-container single-forward runs and archived ten-step inference timings collected on V100 only), while standalone bitsliced AES equivalence checks over 131,978 counter blocks ran on V100 and A100.
+
+Evaluated scope covers only short-context GPT-2 inference under topology-specific hybrid transport thresholds, excluding KV-cache, concurrent serving, newer accelerators, multi-host links, and training. Under the unified GPU-resident timing boundary, the matched first-use bitsliced single-forward suite reaches $44.60\times$--$50.24\times$ PyTorch FP32 P50 latency across Small, Medium, and Large while fitting Large within 32\,GiB V100 memory, whereas the archived $45.58\times$ ten-step pretrained GPT-2 Small decode (measured separately under the earlier eager-copy bitsliced path) already satisfied this timing window and required no rerun. Standalone single-forward synthetic suites and multi-step pretrained decoding therefore differ in model state, batch geometry, decode depth, and copy-scheduling plan rather than timing boundary. Archived ten-step resident profiling points directly to PRG generation and exchange under scalar AES, and---once bitsliced AES is applied---to LayerNorm, masked softmax, combined embedding, synchronization, and device memory as the main optimization opportunities.
+\FloatBarrier
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{flashprove} Roy Rinberg et al. \href{https://assets.claude.com/a492b1fea80e6dcfe4e908ed77bd44961f8c02c2.pdf}{FlashProve: an open-source library for provable inference}. Technical report, November 2026.
+
+\bibitem{aby3} Payman Mohassel and Peter Rindal. \href{https://eprint.iacr.org/2018/403}{ABY3: A Mixed Protocol Framework for Machine Learning}. ACM CCS, 2018.
+
+\bibitem{spu} Junming Ma et al. \href{https://www.usenix.org/conference/atc23/presentation/ma}{SecretFlow-SPU: A Performant and User-Friendly Framework for Privacy-Preserving Machine Learning}. USENIX ATC, 2023.
+
+\bibitem{cora} Zhenghang Ren et al. \href{https://www.usenix.org/conference/usenixsecurity24/presentation/ren}{Accelerating Secure Collaborative Machine Learning with Protocol-Aware RDMA}. USENIX Security, 2024.
+
+\bibitem{truncation} Anders Dalskov, Daniel Escudero, and Marcel Keller. \href{https://arxiv.org/abs/1910.12435}{Secure Evaluation of Quantized Neural Networks}. Proceedings on Privacy Enhancing Technologies, 2020.
+
+\bibitem{maestro} Hiraku Morita et al. \href{https://eprint.iacr.org/2024/1317}{MAESTRO: Multi-party AES Using Lookup Tables}. USENIX Security, 2025.
+
+\bibitem{bolt} Qi Pang et al. \href{https://eprint.iacr.org/2023/1893}{BOLT: Privacy-Preserving, Accurate and Efficient Inference for Transformers}. IEEE Symposium on Security and Privacy, 2024.
+
+\bibitem{bearssl} Thomas Pornin. \href{https://bearssl.org/constanttime.html}{Constant-Time Crypto}. BearSSL, section on bitslicing.
+
+\bibitem{nvvmm} NVIDIA Corporation, \textit{CUDA 12.8 Driver API, Virtual Memory Management}, \url{https://docs.nvidia.com/cuda/archive/12.8.0/cuda-driver-api/group__CUDA__VA.html}.
+
+\bibitem{nvipc} NVIDIA Corporation, \textit{CUDA C++ Programming Guide 12.8, Interprocess Communication}, \url{https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#interprocess-communication}.
+
+\bibitem{nvaccess} NVIDIA Corporation, \textit{NVIDIA Container Toolkit, GPU Enumeration}, \url{https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html#gpu-enumeration}.
+
+\bibitem{hostdata} GPU-MPC. Resident single-forward synthetic GPT-2 raw measurement records, \path{RESULTS.md}, and first-use plan audit under \path{experiments/resident-gpt2/single-forward/}.
+
+\bibitem{resdata} GPU-MPC. Resident GPT-2 Small ten-step decode. \path{experiments/resident-gpt2/}, files \path{torch.json}, \path{flax.json}, \path{mpc.json}, and \path{bitsliced/results.json}.
+
+\bibitem{profiledata} GPU-MPC. Resident GPT-2 Small per-operator event intervals, medians, and plaintext profiles. \path{experiments/AES-Bitsliced-Opt/operator-summary.json}, \path{experiments/AES-Bitsliced-Opt/stages.tsv.gz}, and \path{experiments/resident-gpt2/profile/}.
+
+\bibitem{aesdata} GPU-MPC. Matched AES implementations and round-elision diagnostic. \path{experiments/AES-Bitsliced-Opt/README.md} and \path{experiments/resident-gpt2/profile/prg-aes-rounds.json}.
+\end{thebibliography}
+\end{document}

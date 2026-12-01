@@ -1,0 +1,50 @@
+load("@rules_cuda//cuda:defs.bzl", "requires_cuda")
+
+FIXTURE_DEPS = [
+    "//src/protocols/aby3:lower",
+    "//src/pphlo_to_hal/native:hal",
+    "@llvm-project//mlir:FuncDialect",
+    "@llvm-project//mlir:Parser",
+]
+
+cc_binary(
+    name = "aby3_cpu_fixture",
+    testonly = True,
+    srcs = ["aby3_fixture.cc"],
+    deps = FIXTURE_DEPS + ["//src/protocols/aby3:cpu"],
+)
+
+cc_binary(
+    name = "aby3_gpu_fixture",
+    testonly = True,
+    srcs = ["aby3_fixture.cc"],
+    local_defines = ["ABY3_GPU_FIXTURE"],
+    target_compatible_with = requires_cuda(),
+    deps = FIXTURE_DEPS + ["//src/protocols/aby3:gpu"],
+)
+
+cc_test(
+    name = "transfer_plan_test",
+    srcs = ["transfer_plan_test.cc"],
+    copts = ["-UNDEBUG"],
+    deps = ["//src/protocols/aby3:execution"],
+)
+
+cc_test(
+    name = "mask_plan_test",
+    srcs = ["mask_plan_test.cc"],
+    deps = ["//src/protocols/aby3:graph"],
+)
+
+cc_test(
+    name = "plan_arena_test",
+    srcs = ["plan_arena_test.cc"],
+    copts = ["-UNDEBUG"],
+    deps = ["//src/protocols/aby3:plan_arena"],
+)
+
+cc_test(
+    name = "one_hot_test",
+    srcs = ["one_hot_test.cc"],
+    deps = FIXTURE_DEPS + ["//src/protocols/aby3:cpu"],
+)

@@ -1,0 +1,6 @@
+cc_binary(
+    name = "compiler",
+    srcs = ["compiler.cc", "//src/pphlo_to_hal/native:PlanInputs.h"],
+    deps = ["//src/protocols/aby3:lower", "//src/pphlo_to_hal/native:hal",
+            "@spulib//libspu/dialect/pphlo/IR:dialect", "@llvm-project//mlir:Parser"],
+)

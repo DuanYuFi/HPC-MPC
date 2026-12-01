@@ -1,0 +1,14 @@
+common --experimental_repo_remote_exec
+common --experimental_cc_shared_library
+build --enable_platform_specific_config
+build --nocheck_visibility
+build --incompatible_new_actions_api=false
+build --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+build --@rules_cuda//cuda:enable=false
+build:linux --copt=-fopenmp --linkopt=-fopenmp
+build:macos --copt=-Xclang=-fopenmp --copt=-Wno-unused-command-line-argument
+build:macos --features=-supports_dynamic_linker
+build:macos --macos_minimum_os=13.0 --host_macos_minimum_os=13.0
+test --test_output=errors
+# The pinned msgpack supports the 3.5 policy baseline with CMake 4.
+build --action_env=CMAKE_POLICY_VERSION_MINIMUM=3.5

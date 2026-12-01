@@ -1,0 +1,109 @@
+--- a/src/protocols/aby3/PlanWorker.cu
++++ b/src/protocols/aby3/PlanWorker.cu
+@@ -107,6 +107,51 @@
+   const Program &program;
+   Stream stream;
+   std::array<ReplayEdge<PlanMailbox>, 3> edges;
++  // This benchmark assigns ranks 0,1,2 to physical GPUs 0,1,2.
++  std::array<U, 3> cutoff{};
++  std::array<Mailbox, 3> largeBoxes;
++  struct Slot { U original, packed, bytes; };
++  std::array<std::vector<Slot>, 3> largeIn, largeOut;
++  static U capacity(const std::vector<Slot> &slots) {
++    if (slots.empty()) return 1;
++    const auto &last = slots.back();
++    return last.packed + last.bytes;
++  }
++  void openLarge() {
++    for (unsigned peer = 0; peer < 3; ++peer) {
++      if (peer == party.rank) continue;
++      const bool nv1 = (peer + party.rank == 2);
++      auto setting = std::getenv(nv1 ? "NV1_CUTOFF" : "NV2_CUTOFF");
++      if (!setting) throw std::runtime_error("set both link cutoffs in bytes");
++      cutoff[peer] = std::stoull(setting);
++      auto &out = largeOut[peer];
++      for (const auto &c : program.commands) {
++        if (c.op != Op::Copy || c.bytes <= cutoff[peer]) continue;
++        const auto &dst = c.args.at(0);
++        const auto &region = program.buffers.at(dst.buffer);
++        if (region.kind != Region::Outgoing || region.index != peer) continue;
++        const U packed = out.empty() ? 0 : (capacity(out) + 255) / 256 * 256;
++        if (!out.empty() && dst.offset < out.back().original + out.back().bytes)
++          throw std::runtime_error("hybrid expects distinct monotone transfer slots");
++        out.push_back({dst.offset, packed, c.bytes});
++      }
++      auto &in = largeIn[peer];
++      auto send = [&] {
++        U n = out.size();
++        party.write(peer, &n, sizeof(n));
++        if (n) party.write(peer, out.data(), n * sizeof(Slot));
++      };
++      auto receive = [&] {
++        U n;
++        party.read(peer, &n, sizeof(n));
++        in.resize(n);
++        if (n) party.read(peer, in.data(), n * sizeof(Slot));
++      };
++      if (party.rank < peer) { send(); receive(); }
++      else { receive(); send(); }
++      largeBoxes[peer].open(party, peer, capacity(in));
++    }
++  }
+   std::array<char *, 3> destinations{};
+   char *symmetric = nullptr;
+   void openSymmetric() {
+@@ -199,6 +244,23 @@
+     if (arg.offset > capacity || bytes > capacity - arg.offset ||
+         !arg.value.empty())
+       throw std::runtime_error("invalid plan relocation");
++    const auto &region = program.buffers.at(arg.buffer);
++    if (region.kind == Region::Incoming || region.kind == Region::Outgoing) {
++      bool incoming = region.kind == Region::Incoming;
++      auto peer = region.index;
++      const auto &slots = incoming ? largeIn.at(peer) : largeOut.at(peer);
++      auto it = std::upper_bound(slots.begin(), slots.end(), arg.offset,
++          [](U offset, const Slot &slot) { return offset < slot.original; });
++      if (it != slots.begin()) {
++        const auto &slot = *std::prev(it);
++        const U delta = arg.offset - slot.original;
++        if (delta < slot.bytes) {
++          if (bytes > slot.bytes - delta) throw std::runtime_error("IPC slot overflow");
++          void *base = incoming ? largeBoxes[peer].local : largeBoxes[peer].remote;
++          return static_cast<char *>(base) + slot.packed + delta;
++        }
++      }
++    }
+     return static_cast<char *>(addresses.at(arg.buffer)) + arg.offset;
+   }
+   void bindNode(const Command &c) {
+@@ -253,6 +315,7 @@
+     checkCuda(cudaStreamCreateWithFlags(&stream.handle, cudaStreamNonBlocking),
+               "create plan stream");
+     openSymmetric();
++    openLarge();
+     for (const auto &b : program.buffers) {
+       void *addr = nullptr;
+       switch (b.kind) {
+@@ -322,7 +385,8 @@
+     checkCuda(cudaGraphCreate(&handles.graph, 0), "create plan graph");
+     for (size_t i = 0; i < program.commands.size(); ++i) {
+       const auto &c = program.commands[i];
+-      if (c.op == Op::Copy && program.buffers.at(c.args.at(0).buffer).kind == Region::Outgoing)
++      if (c.op == Op::Copy && program.buffers.at(c.args.at(0).buffer).kind == Region::Outgoing &&
++          c.bytes <= cutoff.at(program.buffers.at(c.args[0].buffer).index))
+         bindSend(c, program.commands.at(++i));
+       else
+         bindNode(c);
+@@ -362,6 +426,12 @@
+   }
+   void close() {
+     party.barrier();
++    for (auto &box : largeBoxes) {
++      if (!box.remote) continue;
++      checkCuda(cudaIpcCloseMemHandle(box.remote), "unmap IPC payload mailbox");
++      box.remote = nullptr;
++    }
++    party.barrier();
+     nvshmem_free(symmetric);
+     nvshmem_finalize();
+   }

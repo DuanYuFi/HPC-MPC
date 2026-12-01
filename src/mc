@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${VIRTUAL_ENV:-}" ]; then
+    python="$VIRTUAL_ENV/bin/python"
+elif [ -x "$src/../build/mc-venv/bin/python" ]; then
+    python="$src/../build/mc-venv/bin/python"
+    if [ "$(uname -s)" = Linux ]; then
+        # torch-xla needs the shared libpython from the base installation.
+        python_lib=$("$python" -c 'import sys; print(sys.base_prefix + "/lib")')
+        export LD_LIBRARY_PATH="$python_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
+elif [ -x "$src/../.venv/bin/python" ]; then
+    python="$src/../.venv/bin/python"
+else
+    python=python3
+fi
+if [ "$(uname -sm)" = 'Linux x86_64' ] && ! grep -qw avx /proc/cpuinfo; then
+    # The pinned JAX/XLA wheels require AVX. Only emulate the offline compiler.
+    export TORCHINDUCTOR_COMPILE_THREADS=${TORCHINDUCTOR_COMPILE_THREADS:-1}
+    exec qemu-x86_64 -cpu max "$python" "$src/mc.py" "$@"
+fi
+exec "$python" "$src/mc.py" "$@"

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+root=$(cd "$here/../.." && pwd)
+if [ -n "${VIRTUAL_ENV:-}" ]; then
+    python="$VIRTUAL_ENV/bin/python"
+elif [ -x "$root/build/mc-venv/bin/python" ]; then
+    python="$root/build/mc-venv/bin/python"
+elif [ -x "$root/.venv/bin/python" ]; then
+    python="$root/.venv/bin/python"
+else
+    python=python3
+fi
+if [ "$(uname -s)" = Linux ]; then
+    python_lib=$("$python" -c 'import sys; print(sys.base_prefix + "/lib")')
+    export LD_LIBRARY_PATH="$python_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+export PJRT_DEVICE=CPU
+exec "$python" "$here/test_programs.py" -v "$@"

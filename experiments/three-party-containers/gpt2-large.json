@@ -1,0 +1,299 @@
+{
+  "signals": [
+    {
+      "src": 1,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "storage": "device"
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "storage": "device"
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "storage": "device"
+    }
+  ],
+  "routing": [
+    {
+      "src": 0,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 6842,
+      "p2p_memcpy": 615
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "cutoff_bytes": 458752,
+      "put_signal": 13942,
+      "p2p_memcpy": 1371
+    },
+    {
+      "src": 1,
+      "dst": 0,
+      "cutoff_bytes": 196608,
+      "put_signal": 13434,
+      "p2p_memcpy": 1261
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "cutoff_bytes": 196608,
+      "put_signal": 6552,
+      "p2p_memcpy": 400
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "cutoff_bytes": 458752,
+      "put_signal": 6297,
+      "p2p_memcpy": 290
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "cutoff_bytes": 196608,
+      "put_signal": 13868,
+      "p2p_memcpy": 1479
+    }
+  ],
+  "mask_exchange": [
+    {
+      "src": 0,
+      "peer": 1,
+      "total_blocks": 89613384,
+      "first_block": 0,
+      "generated_blocks": 44806692
+    },
+    {
+      "src": 0,
+      "peer": 2,
+      "total_blocks": 482562904,
+      "first_block": 0,
+      "generated_blocks": 241281452
+    },
+    {
+      "src": 1,
+      "peer": 0,
+      "total_blocks": 89613384,
+      "first_block": 44806692,
+      "generated_blocks": 44806692
+    },
+    {
+      "src": 1,
+      "peer": 2,
+      "total_blocks": 79123648,
+      "first_block": 0,
+      "generated_blocks": 39561824
+    },
+    {
+      "src": 2,
+      "peer": 0,
+      "total_blocks": 482562904,
+      "first_block": 241281452,
+      "generated_blocks": 241281452
+    },
+    {
+      "src": 2,
+      "peer": 1,
+      "total_blocks": 79123648,
+      "first_block": 39561824,
+      "generated_blocks": 39561824
+    }
+  ],
+  "arenas": [
+    {
+      "src": 1,
+      "dst": 0,
+      "bytes": 975175680
+    },
+    {
+      "src": 2,
+      "dst": 0,
+      "bytes": 285212672
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "bytes": 6593445888
+    },
+    {
+      "src": 2,
+      "dst": 1,
+      "bytes": 1136656384
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "bytes": 1061158912
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "bytes": 375390208
+    }
+  ],
+  "batches": [
+    {
+      "prg_base": 0,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.014908432960510254,
+      "top1": 16
+    },
+    {
+      "prg_base": 651299936,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.017757534980773926,
+      "top1": 16
+    },
+    {
+      "prg_base": 1302599872,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016582608222961426,
+      "top1": 16
+    },
+    {
+      "prg_base": 1953899808,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016201525926589966,
+      "top1": 16
+    },
+    {
+      "prg_base": 2605199744,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.015444844961166382,
+      "top1": 16
+    },
+    {
+      "prg_base": 3256499680,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01609852910041809,
+      "top1": 16
+    },
+    {
+      "prg_base": 3907799616,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01696455478668213,
+      "top1": 16
+    },
+    {
+      "prg_base": 4559099552,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01624348759651184,
+      "top1": 16
+    },
+    {
+      "prg_base": 5210399488,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01557934284210205,
+      "top1": 16
+    },
+    {
+      "prg_base": 5861699424,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01748707890510559,
+      "top1": 16
+    },
+    {
+      "prg_base": 6512999360,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016366705298423767,
+      "top1": 16
+    },
+    {
+      "prg_base": 7164299296,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016232043504714966,
+      "top1": 16
+    },
+    {
+      "prg_base": 7815599232,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.014904379844665527,
+      "top1": 16
+    },
+    {
+      "prg_base": 8466899168,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.017643481492996216,
+      "top1": 16
+    },
+    {
+      "prg_base": 9118199104,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016411781311035156,
+      "top1": 16
+    },
+    {
+      "prg_base": 9769499040,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01740315556526184,
+      "top1": 16
+    },
+    {
+      "prg_base": 10420798976,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.015555411577224731,
+      "top1": 16
+    },
+    {
+      "prg_base": 11072098912,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01637318730354309,
+      "top1": 16
+    },
+    {
+      "prg_base": 11723398848,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.018920719623565674,
+      "top1": 16
+    },
+    {
+      "prg_base": 12374698784,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.016294091939926147,
+      "top1": 16
+    },
+    {
+      "prg_base": 13025998720,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.01710951328277588,
+      "top1": 16
+    },
+    {
+      "prg_base": 13677298656,
+      "prg_blocks": 651299936,
+      "max_abs_error": 0.017735034227371216,
+      "top1": 16
+    }
+  ],
+  "model": "large",
+  "batch_size": 2,
+  "sequence_length": 8,
+  "warmup": 2,
+  "formal": 20,
+  "peak_mib": 23656,
+  "plan_sha256": {
+    "P1": "3c3cda4569a1d084f66d922aaa4fabc4975fb8608e37aa5f6f6c305c96f86068",
+    "P2": "a44cf979a84eac4193727cdcc908f6536c0637259b3eab4a52c37abbfbac397f",
+    "P3": "ee69cc80228227e5f14b51dc14e36c0ee07afa621c0528942008eff94741613b"
+  }
+}

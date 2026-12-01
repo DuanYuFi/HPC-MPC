@@ -1,0 +1,79 @@
+load("@rules_cuda//cuda:defs.bzl", "cuda_library", "requires_cuda")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "graph",
+    srcs = ["Graph.cc"],
+    hdrs = ["Graph.h", "Local.h", "Encode.h", "Plan.h"],
+)
+
+cc_library(
+    name = "plan_arena",
+    srcs = ["PlanArena.cc"],
+    hdrs = ["PlanArena.h"],
+    deps = [":graph"],
+)
+
+cc_library(
+    name = "gelu",
+    srcs = ["Gelu.cc"],
+    hdrs = ["Gelu.h"],
+    deps = ["//src/pphlo_to_hal/native:lowering_headers"],
+)
+
+cc_library(
+    name = "lower",
+    srcs = ["Bindings.cc", "Lower.cc", "CompilePlan.cc"],
+    hdrs = ["Bindings.h", "Lower.h", "CompilePlan.h"],
+    deps = [
+        ":graph",
+        ":plan_arena",
+        ":gelu",
+        "//src/pphlo_to_hal/native:hal",
+        "@llvm-project//mlir:FuncDialect",
+    ],
+)
+
+cc_library(
+    name = "execution",
+    srcs = ["Party.cc"],
+    hdrs = ["Execution.h", "Party.h"],
+    deps = [":graph"],
+)
+
+cc_library(
+    name = "cpu",
+    srcs = ["Cpu.cc"],
+    hdrs = ["Cpu.h"],
+    deps = [":execution", "@yacl//yacl/crypto/tools:prg"],
+)
+
+cuda_library(
+    name = "gpu",
+    srcs = ["Gpu.cu"],
+    hdrs = ["Aes.cuh", "BatchedRandom.cuh", "CudaPrimitives.cuh", "Gpu.h"],
+    copts = ["-std=c++17"],
+    target_compatible_with = requires_cuda(),
+    deps = [":execution"],
+)
+
+WORKER_DEPS = [
+    ":lower",
+    "//src/pphlo_to_hal/native:hal",
+    "@llvm-project//mlir:Parser",
+]
+
+cc_binary(
+    name = "cpu_worker",
+    srcs = ["Worker.cc"],
+    deps = WORKER_DEPS + [":cpu"],
+)
+
+cc_binary(
+    name = "gpu_worker",
+    srcs = ["Worker.cc"],
+    local_defines = ["ABY3_GPU_WORKER"],
+    target_compatible_with = requires_cuda(),
+    deps = WORKER_DEPS + [":gpu"],
+)
