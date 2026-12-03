@@ -1,0 +1,229 @@
+{
+  "decode": {
+    "coarse": {
+      "request_p50_ms": 4175.463967,
+      "request_p95_ms": 4176.2823005,
+      "ln_p50_ms": 1239.4270699999997,
+      "ln_p95_ms": 1240.0118845000004,
+      "max_abs_formal": 0.32928466796875,
+      "phase_p50_ms": {}
+    },
+    "split": {
+      "request_p50_ms": 4177.8934420000005,
+      "request_p95_ms": 4178.68262575,
+      "ln_p50_ms": 1242.050563999997,
+      "ln_p95_ms": 1242.608570899998,
+      "max_abs_formal": 0.326202392578125,
+      "phase_p50_ms": {
+        "other_stats": 53.958144000000104,
+        "public_width_div": 337.05984000000024,
+        "reduction": 70.40921599999994,
+        "range": 384.6098450000002,
+        "poly": 85.855744,
+        "restore": 251.58246199999982,
+        "affine": 58.60864000000001
+      },
+      "rsqrt_p50_ms": 722.025531
+    },
+    "clocks": {
+      "request_p50_ms": 4179.381132,
+      "request_p95_ms": 4180.396166,
+      "ln_p50_ms": 1243.2890469999993,
+      "ln_p95_ms": 1243.8847427,
+      "max_abs_formal": 0.32684326171875,
+      "phase_p50_ms": {
+        "affine": 58.83033599999999,
+        "stats": 460.133385,
+        "rsqrt": 724.299285
+      }
+    },
+    "classes": {
+      "request_p50_ms": 4189.086932,
+      "request_p95_ms": 4190.43694945,
+      "ln_p50_ms": 1253.1861020000115,
+      "ln_p95_ms": 1253.9018851000108,
+      "max_abs_formal": 0.3300628662109375,
+      "phase_p50_ms": {
+        "affine": 59.83231999999984,
+        "stats": 462.3478429999986,
+        "rsqrt": 730.9987710000158
+      }
+    }
+  },
+  "forward": {
+    "small": {
+      "ln_p50_ms": 165.68521700000002,
+      "rsqrt_p50_ms": 102.48653,
+      "max_abs_formal": 0.01545456051826477,
+      "min_top1_formal": 16
+    },
+    "medium": {
+      "ln_p50_ms": 327.702011,
+      "rsqrt_p50_ms": 201.807885,
+      "max_abs_formal": 0.016826748847961426,
+      "min_top1_formal": 15
+    }
+  },
+  "wait_probe": {
+    "P1": {
+      "affine": 22.875647999999998,
+      "load_and_poll_ms": 154.43404800000002,
+      "wait_calls": 20750.0,
+      "waits_with_retry": 14408.5,
+      "rsqrt": 76.59263999999999,
+      "stats": 54.99136
+    },
+    "P2": {
+      "affine": 23.130624,
+      "load_and_poll_ms": 157.61868800000002,
+      "wait_calls": 20770.0,
+      "waits_with_retry": 14901.5,
+      "rsqrt": 83.216896,
+      "stats": 51.296256
+    },
+    "P3": {
+      "affine": 23.586304,
+      "load_and_poll_ms": 160.00511999999998,
+      "wait_calls": 21980.0,
+      "waits_with_retry": 14619.5,
+      "rsqrt": 82.866176,
+      "stats": 53.574656000000004
+    }
+  },
+  "plan_counts_P2": {
+    "affine": {
+      "commands": 14740,
+      "fused": 1500,
+      "local_kernel": 10220,
+      "nodes": 13240,
+      "send": 1500,
+      "send_bytes": 105984000,
+      "wait": 1520
+    },
+    "other_stats": {
+      "commands": 16502,
+      "fused": 1500,
+      "local_kernel": 12042,
+      "local_one_block": 5532,
+      "nodes": 15002,
+      "send": 1500,
+      "send_bytes": 53061000,
+      "wait": 1460
+    },
+    "poly": {
+      "commands": 29670,
+      "fused": 2750,
+      "local_kernel": 21400,
+      "local_one_block": 21400,
+      "nodes": 26920,
+      "send": 2750,
+      "send_bytes": 253000,
+      "wait": 2770
+    },
+    "public_width_div": {
+      "commands": 182980,
+      "fused": 2000,
+      "local_kernel": 176940,
+      "local_one_block": 176940,
+      "nodes": 180980,
+      "send": 2000,
+      "send_bytes": 184000,
+      "wait": 2040
+    },
+    "range": {
+      "commands": 207820,
+      "fused": 8500,
+      "local_kernel": 182320,
+      "local_one_block": 182320,
+      "nodes": 199320,
+      "send": 8500,
+      "send_bytes": 782000,
+      "wait": 8500
+    },
+    "reduction": {
+      "commands": 33940,
+      "local_kernel": 33940,
+      "local_one_block": 15160,
+      "nodes": 33940
+    },
+    "restore": {
+      "commands": 133760,
+      "fused": 4750,
+      "local_kernel": 119780,
+      "local_one_block": 119780,
+      "nodes": 129010,
+      "send": 4750,
+      "send_bytes": 437000,
+      "wait": 4480
+    }
+  },
+  "sampled_30_calls_ms": {
+    "sample_local": 123.25273600000162,
+    "sample_stats_local": 47.89964800000008,
+    "sample_link": 39.00518400000008,
+    "sample_stats_link": 9.441792000000008,
+    "sample_rsqrt_local": 71.87251200000063,
+    "sample_rsqrt_link": 23.500287999999706,
+    "sample_affine_local": 3.489279999999996,
+    "sample_affine_link": 6.075391999999996,
+    "sample_total_ms": 162.28454399999998,
+    "same_calls_coarse_ms": 149.353975
+  },
+  "globaltimer_unit": "ns; wait sums converted to ms, independently on each GPU",
+  "graph_calibration": [
+    {
+      "words": 0,
+      "nodes": 128,
+      "graph_p50_ms": 0.11776,
+      "graph_p95_ms": 0.1198592
+    },
+    {
+      "words": 0,
+      "nodes": 1024,
+      "graph_p50_ms": 1.04396796,
+      "graph_p95_ms": 1.05169922
+    },
+    {
+      "words": 0,
+      "nodes": 2048,
+      "graph_p50_ms": 2.08383989,
+      "graph_p95_ms": 2.0982272
+    },
+    {
+      "words": 7,
+      "nodes": 128,
+      "graph_p50_ms": 0.140288,
+      "graph_p95_ms": 0.1444352
+    },
+    {
+      "words": 7,
+      "nodes": 1024,
+      "graph_p50_ms": 1.30969596,
+      "graph_p95_ms": 1.31609601
+    },
+    {
+      "words": 7,
+      "nodes": 2048,
+      "graph_p50_ms": 2.61324787,
+      "graph_p95_ms": 2.62553596
+    },
+    {
+      "words": 16,
+      "nodes": 128,
+      "graph_p50_ms": 0.139264,
+      "graph_p95_ms": 0.1404928
+    },
+    {
+      "words": 16,
+      "nodes": 1024,
+      "graph_p50_ms": 1.31020808,
+      "graph_p95_ms": 1.31686401
+    },
+    {
+      "words": 16,
+      "nodes": 2048,
+      "graph_p50_ms": 2.60351992,
+      "graph_p95_ms": 2.61790711
+    }
+  ]
+}
