@@ -1,0 +1,30 @@
+{
+  "pretrained-small-10step": {
+    "calls": 250,
+    "max_abs_row_sum": 3697.5878503993154,
+    "max_row_sum_squares": 9540188.51254214,
+    "min_variance_eps": 0.0283563379873193,
+    "max_variance_eps": 12399.150413690757
+  },
+  "small": {
+    "calls": 50,
+    "max_abs_row_sum": 61.66577006876469,
+    "max_row_sum_squares": 2216.483705918712,
+    "min_variance_eps": 0.000744732699986644,
+    "max_variance_eps": 2.8860410540993704
+  },
+  "medium": {
+    "calls": 98,
+    "max_abs_row_sum": 252.77657014504075,
+    "max_row_sum_squares": 9841.779646964531,
+    "min_variance_eps": 0.0007303732925930252,
+    "max_variance_eps": 9.579528084696092
+  },
+  "large": {
+    "calls": 146,
+    "max_abs_row_sum": 446.411887422204,
+    "max_row_sum_squares": 30267.848567137575,
+    "min_variance_eps": 0.0007612897966093129,
+    "max_variance_eps": 23.646341041572928
+  }
+}
