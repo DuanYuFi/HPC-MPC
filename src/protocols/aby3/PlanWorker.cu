@@ -47,7 +47,10 @@ Function lookup(Op op) {
   case Op::Decode:
     return {(const void *)decodeOutput, {ptr, ptr, 8}};
   case Op::Element:
+  case Op::RoundedDiv:
     return {(const void *)elementwise, {ptr, ptr, ptr, 8, sizeof(Binary)}};
+  case Op::RsqrtFactors:
+    return {(const void *)rsqrtFactors, {ptr, ptr, 8}};
   case Op::RotateRows: return {(const void *)rotateKernel, {ptr,ptr,ptr,8,8,8}};
   case Op::Matmul:
     return {(const void *)matmul, {ptr, ptr, ptr, 8, 8, 8}};

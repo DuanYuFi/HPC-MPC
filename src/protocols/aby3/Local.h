@@ -10,7 +10,7 @@
 #endif
 
 namespace gpu_mpc::aby3 {
-enum class Binary { Add, Sub, Matmul, Mul, And, Xor, Left, Right };
+enum class Binary { Add, Sub, Matmul, Mul, And, Xor, Left, Right, RoundedDiv };
 enum class ShiftKind { Arithmetic, Right, Left };
 struct Shift { unsigned bits; ShiftKind kind = ShiftKind::Arithmetic; };
 
@@ -23,6 +23,15 @@ ABY3_HD inline uint64_t element(Binary op, uint64_t x, uint64_t y) {
     case Binary::Xor: return x ^ y;
     case Binary::Left: return y < 64 ? x << y : 0;
     case Binary::Right: return y < 64 ? x >> y : 0;
+    case Binary::RoundedDiv: {
+      // Public signed division rounded to nearest, ties away from zero.
+      // Unsigned magnitudes also cover INT64_MIN without signed overflow.
+      if (!y) return 0;
+      uint64_t a = x >> 63 ? -x : x, b = y >> 63 ? -y : y;
+      uint64_t q = a / b, r = a % b;
+      q += r >= b - r;
+      return (x ^ y) >> 63 ? -q : q;
+    }
     default: return 0;  // Matmul has its own kernel.
   }
 }
@@ -34,6 +43,24 @@ ABY3_HD inline uint64_t shiftWord(uint64_t value, Shift op) {
   if (op.kind == ShiftKind::Arithmetic)
     shifted |= (0 - (value >> 63)) << (64 - op.bits);
   return shifted;
+}
+
+// The reconstructed z is zero or one-hot. For bit j < 36 the old rsqrt
+// normalization factor was 1 << (35-j), and its correction factor was
+// (j even ? 724 : 512) << (17-j/2). Extending these columns by XOR maps
+// arbitrary Boolean share words locally and also covers z == 0.
+struct RsqrtFactors {};
+ABY3_HD inline void rsqrtFactorWords(uint64_t prefix, uint64_t &normalization,
+                                     uint64_t &correction) {
+  uint64_t z = (prefix ^ (prefix >> 1)) << 1;
+  normalization = 0;
+  correction = 0;
+  for (unsigned k = 0; k < 18; ++k) {
+    uint64_t even = (z >> (2 * k)) & 1;
+    uint64_t odd = (z >> (2 * k + 1)) & 1;
+    normalization |= (2 * even + odd) << (34 - 2 * k);
+    correction ^= ((724 * even) ^ (512 * odd)) << (17 - k);
+  }
 }
 
 struct RotateRows { uint64_t period; };

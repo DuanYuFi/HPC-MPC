@@ -31,6 +31,12 @@ cc_test(
 )
 
 cc_test(
+    name = "public_division_test",
+    srcs = ["public_division_test.cc"],
+    deps = ["//src/protocols/aby3:graph"],
+)
+
+cc_test(
     name = "mask_plan_test",
     srcs = ["mask_plan_test.cc"],
     deps = ["//src/protocols/aby3:graph"],
@@ -47,4 +53,10 @@ cc_test(
     name = "one_hot_test",
     srcs = ["one_hot_test.cc"],
     deps = FIXTURE_DEPS + ["//src/protocols/aby3:cpu"],
+)
+
+cc_test(
+    name = "rsqrt_factors_test",
+    srcs = ["rsqrt_factors_test.cc"],
+    deps = ["//src/protocols/aby3:graph"],
 )

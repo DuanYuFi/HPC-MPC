@@ -47,6 +47,10 @@ Words compute(const Node &node, const std::array<const Words *, 3> &args, size_t
     for (size_t i = 0; i < out.size(); ++i) out[i] = join->get(i, args[0]->data(), args[1]->data());
   } else if (auto shift = std::get_if<Shift>(&node.op)) {
     for (size_t i = 0; i < out.size(); ++i) out[i] = shiftWord((*args[0])[i], *shift);
+  } else if (std::holds_alternative<RsqrtFactors>(node.op)) {
+    size_t n = args[0]->size();
+    for (size_t i = 0; i < n; ++i)
+      rsqrtFactorWords((*args[0])[i], out[i], out[n + i]);
   } else if (auto r = std::get_if<RotateRows>(&node.op)) {
     auto width = node.shape.dims.back();
     for (size_t i = 0; i < out.size(); ++i) {

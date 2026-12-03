@@ -345,7 +345,12 @@ LogicalResult verifyInstruction(Operation *op, const Protocol &protocol) {
         return bad("invalid public math operation");
     }
   }
-  if (semantic == "ring.one_hot") {
+  if (semantic == "ring.rsqrt_factors") {
+    if (!isa<FloatType>(input(0).getElementType()) ||
+        !out.getElementType().isInteger(64) || out.getRank() != 2 ||
+        out.getDimSize(0) != 2 || out.getDimSize(1) != input(0).getNumElements())
+      return bad("expected two rows of raw FM64 rsqrt factors");
+  } else if (semantic == "ring.one_hot") {
     auto ids = input(0);
     auto depth = attrs.getAs<IntegerAttr>("depth");
     if (!depth || !depth.getType().isInteger(64) || depth.getInt() <= 0 ||
@@ -382,6 +387,10 @@ LogicalResult verifyInstruction(Operation *op, const Protocol &protocol) {
       isa<FloatType>(input(1).getElementType()) &&
       !out.getElementType().isInteger(64))
     return bad("two fixed-point operands require raw i64 product");
+  if (semantic == "ring.round_div" &&
+      (input(0) != input(1) || input(0) != out || out.getEncoding() ||
+       !out.getElementType().isInteger(64)))
+    return bad("rounded division requires matching public i64 tensors");
   if ((semantic == "ring.msb" || semantic == "ring.equal") &&
       !out.getElementType().isInteger(1))
     return bad("expected predicate result");

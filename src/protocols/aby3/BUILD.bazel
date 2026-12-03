@@ -5,7 +5,7 @@ package(default_visibility = ["//visibility:public"])
 cc_library(
     name = "graph",
     srcs = ["Graph.cc"],
-    hdrs = ["Graph.h", "Local.h", "Encode.h", "Plan.h"],
+    hdrs = ["Graph.h", "Local.h", "Encode.h", "Plan.h", "PublicDivision.h"],
 )
 
 cc_library(

@@ -1,4 +1,6 @@
 #include "src/protocols/aby3/Gelu.h"
+#include "src/protocols/aby3/Local.h"
+#include <array>
 // Differential runner for static tensor-valued HAL programs.
 #include <algorithm>
 #include <cmath>
@@ -106,6 +108,19 @@ Value eval(SPUContext* ctx, mlir::Operation& op, const std::vector<Value>& a) {
   MPC2(equal_aa);
 #undef MPC1
 #undef MPC2
+  if (name == "rsqrt_factors_b") {
+    auto wordType = makeType<mpc::aby3::BShrTy>(PT_U64, 64);
+    auto prefix = mpc::cast_type_b(ctx, a[0], wordType);
+    NdArrayRef packed(wordType, shape);
+    using Slots = std::array<uint64_t, 2>;
+    int64_t n = prefix.numel();
+    for (int64_t i = 0; i < n; ++i)
+      for (size_t s = 0; s < 2; ++s)
+        gpu_mpc::aby3::rsqrtFactorWords(prefix.data().at<Slots>(i)[s],
+                                         packed.at<Slots>(i)[s],
+                                         packed.at<Slots>(n + i)[s]);
+    return Value(std::move(packed), dt);
+  }
   if (name == "one_hot_a") {
     auto ids = hal::broadcast_to(ctx, a[0], shape, {0});
     auto vocab = hal::broadcast_to(ctx, hal::iota(ctx, a[0].dtype(), shape[1]), shape, {1});
@@ -126,6 +141,16 @@ Value eval(SPUContext* ctx, mlir::Operation& op, const std::vector<Value>& a) {
     return rows.size() == 1 ? rows.front() : hal::concatenate(ctx, rows, 0);
   }
   if (name == "a2b") return mpc::a2b(ctx, a[0]).setDtype(dt, true);
+  if (name == "round_div_pp") {
+    auto lhs = hal::dump_public_as<int64_t>(ctx, a[0]);
+    auto rhs = hal::dump_public_as<int64_t>(ctx, a[1]);
+    std::vector<int64_t> result;
+    result.reserve(lhs.size());
+    auto d = rhs.begin();
+    for (auto x : lhs)
+      result.push_back(gpu_mpc::aby3::element(gpu_mpc::aby3::Binary::RoundedDiv, x, *d++));
+    return hal::constant(ctx, PtBufferView(result.data(), PT_I64, shape, makeCompactStrides(shape)), dt);
+  }
   if (name == "mul_a1b") {
     // A2B may allocate an FM64-wide BShare even for a proven bit.
     auto bit =

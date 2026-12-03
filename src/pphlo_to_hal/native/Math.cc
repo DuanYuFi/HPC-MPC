@@ -1,6 +1,8 @@
 // Adapted from SPU 0.9.3b0 fxp_base.cc and fxp_approx.cc.
 // Copyright 2021 Ant Group Co., Ltd. SPDX-License-Identifier: Apache-2.0.
 #include "src/pphlo_to_hal/native/Lowering.h"
+#include "src/protocols/aby3/Encode.h"
+#include "src/protocols/aby3/PublicDivision.h"
 
 namespace gpu_mpc::lowering {
 Value Lower::publicMath(StringRef name, ValueRange args) {
@@ -92,6 +94,52 @@ Value Lower::reciprocal(Value x, Value numerator, bool positive) {
   return positive ? r : select(sign, neg(r), r);
 }
 Value Lower::divide(Value x, Value y) {
+  // Optional public division profile. No party branches on the numerator.
+  if (fixed(x) && fixed(y) && rep(x) == 'A' && rep(y) == 'P' &&
+      profile.named("round_div_pp")) {
+    Value source = y;
+    while (auto *op = source.getDefiningOp()) {
+      StringRef name = op->getName().getStringRef();
+      if (name != "hal.broadcast_to" && name != "hal.reshape")
+        break;
+      source = op->getOperand(0);
+    }
+    if (auto c = source.getDefiningOp<hal::Constant>()) {
+      auto fp = dyn_cast<DenseFPElementsAttr>(c.getValue());
+      if (fp && fp.isSplat()) {
+        // Use exactly the denominator that FM64/fxp18 encodes, including
+        // truncation toward zero and the saturation endpoints.
+        auto word = aby3::encodeFloat(fp.getSplatValue<APFloat>().convertToDouble());
+        auto [m, shift] = aby3::publicDivisor(word);
+        if (!m)
+          return share(literal(x, 0), 'A');
+        Value product = m == 1 ? x : mul(x, raw(x, m),
+                                         shift ? b.getI64Type() : dtype(x));
+        return shift ? trunc(product, dtype(x), shift) : product;
+      }
+    }
+    // A public tensor can contain different signed divisors in each lane.
+    // M = round(2^53 / D) represents 1/y at scale 2^35 (M=0 for D=0).
+    // Using centered limbs avoids multiplying the secret by the entire M.
+    Type i64 = b.getI64Type();
+    Value d = one("bitcast", y, like(y, i64));
+    Value scale = raw(y, int64_t{1} << 53);
+    if (auto *kernel = profile.find("ring.round_div", {scale, d})) {
+      Value m = invoke(*kernel, {scale, d}, {like(y, i64)},
+                       b.getDictionaryAttr({})).front();
+      Value hi = trunc(add(m, raw(y, 1 << 17)), i64, 18);
+      Value lo = sub(m, shl(hi, 18));
+      Value integer = trunc(add(hi, raw(y, 1 << 16)), i64, 17);
+      Value fraction = sub(hi, shl(integer, 17));
+      // |fraction| <= 2^16 and |lo| <= 2^17. Only these two products
+      // require the signed TruncPr range. The integer part is exact in FM64.
+      // For nonzero D, the error is < 2 + |X|/2^36 encoded units.
+      Value integralPart = mul(x, integer);
+      Value highPart = trunc(mul(x, fraction, i64), dtype(x), 17);
+      Value lowPart = trunc(mul(x, lo, i64), dtype(x), 35);
+      return add(integralPart, add(highPart, lowPart));
+    }
+  }
   if (fixed(x))
     return reciprocal(y, x);
   Value sx = msb(x), sy = msb(y);
@@ -105,12 +153,29 @@ Value Lower::divide(Value x, Value y) {
 }
 Value Lower::rsqrt(Value x) {
   Value prefix = prefixOr(x);
-  Value z = shl(bits("xor", prefix, shr(prefix, 1), dtype(x)), 1);
-  Value u = fmul(x, reverseLow(z, 36, dtype(x)));
+  Value z, normalization, correction;
+  if (auto *cap = fixed(x) ? profile.find("ring.rsqrt_factors", prefix) : nullptr) {
+    // Both factors depend solely on the prefix. Convert the packed rows with
+    // a single B2A before either is consumed by an arithmetic multiplication.
+    auto shape = tensor(x).getShape();
+    auto n = tensor(x).getNumElements();
+    auto packed = invoke(*cap, prefix, {Tensor::get({2, n}, b.getI64Type())},
+                         b.getDictionaryAttr({})).front();
+    auto arithmetic = share(packed, 'A');
+    normalization = reshape(section(arithmetic, 0, 0, 1), shape);
+    correction = reshape(section(arithmetic, 0, 1, 2), shape);
+  } else {
+    z = shl(bits("xor", prefix, shr(prefix, 1), dtype(x)), 1);
+    normalization = reverseLow(z, 36, dtype(x));
+  }
+  Value u = fmul(x, normalization);
   Value p = add(
       polynomial(u, {0, -15.47994394, 38.4714796, -49.86605845, 26.02942339},
                  true),
       literal(x, 4.14285016f));
+  if (correction)
+    return trunc(mul(p, correction, b.getI64Type()), dtype(x));
+
   Value shuffled = z;
   for (int gap = 1; gap <= 16; gap *= 2) {
     uint64_t move = 0;
@@ -236,7 +301,9 @@ Values Lower::nonlinear(Operation &s, Values args, Tensor t) {
   if (name == "divide")
     return {divide(x, y)};
   if (name == "remainder") {
-    Value q = divide(x, y);
+    // Remainder converts its quotient to an integer; even a small change in
+    // the division approximation can cross that integer boundary.
+    Value q = fixed(x) ? reciprocal(y, x) : divide(x, y);
     if (fixed(x))
       q = dtypeCast(dtypeCast(q, b.getI64Type()), dt);
     return {sub(x, product(q, y, dt))};

@@ -111,6 +111,8 @@ void compute(const Node &node, Buffer &out, const std::array<const Buffer *, 3> 
     if (op->bits >= 64 || args[0]->shape.elements() != n)
       throw std::invalid_argument("invalid shift");
     shift<<<grid, threads, 0, stream>>>(out.data, args[0]->data, n, *op);
+  } else if (std::holds_alternative<RsqrtFactors>(node.op)) {
+    rsqrtFactors<<<gridSize(n / 2), threads, 0, stream>>>(out.data, args[0]->data, n / 2);
   } else if (auto r = std::get_if<RotateRows>(&node.op)) {
     rotateKernel<<<grid,threads,0,stream>>>(out.data,args[0]->data,args[1]->data,n,
                                             node.shape.dims.back(),r->period);

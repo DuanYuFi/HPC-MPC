@@ -67,6 +67,15 @@ __global__ void concatenate(uint64_t *out, const uint64_t *a, const uint64_t *b,
   for (size_t i = firstIndex(); i < count; i += stride()) out[i] = join.get(i, a, b);
 }
 
+__global__ void rsqrtFactors(uint64_t *out, const uint64_t *prefix, size_t n) {
+  for (size_t i = firstIndex(); i < n; i += stride()) {
+    uint64_t normalization, correction;
+    rsqrtFactorWords(prefix[i], normalization, correction);
+    out[i] = normalization;
+    out[n + i] = correction;
+  }
+}
+
 __global__ void rotateKernel(uint64_t *out, const uint64_t *table, const uint64_t *amount,
                              size_t n, size_t width, size_t period) {
   for (size_t i = firstIndex(); i < n; i += stride()) {

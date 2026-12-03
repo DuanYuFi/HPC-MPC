@@ -104,6 +104,37 @@ class HalLoweringTest(unittest.TestCase):
                             # 2^-17 = 0.5 * 2^-16, so the fused truncation shifts 18 + 16 bits.
                             self.assertIn('bits = 34', code)
 
+    def test_public_division(self):
+        secret, public = 'tensor<4x!pphlo.secret<f32>>', 'tensor<4xf32>'
+        widths = [(768, 174763, 27), (-768, -174763, 27),
+                  (1024, 1, 10), (1280, 209715, 28), (0.25, 4, 0)]
+        for value, multiplier, shift in widths:
+            with self.subTest(divisor=value):
+                code = compile_generic(f'''func.func @main(%x: {secret}) -> {secret} {{
+                    %d = pphlo.constant dense<{float(value)}> : tensor<f32>
+                    %y = "pphlo.broadcast"(%d) {{broadcast_dimensions = array<i64>}}
+                         : (tensor<f32>) -> {public}
+                    %r = "pphlo.divide"(%x, %y) : ({secret}, {public}) -> {secret}
+                    return %r : {secret}
+                }}''')
+                self.assertEqual(code.count('"hal.trunc_a"'), int(shift != 0))
+                self.assertEqual(code.count('"hal.mul_ap"'), int(multiplier != 1))
+                if multiplier != 1:
+                    self.assertIn(f'dense<{multiplier}>', code)
+                if shift:
+                    self.assertIn(f'bits = {shift} : i64', code)
+        source = f'''func.func @main(%x: {secret}, %d: {public}) -> {secret} {{
+            %r = "pphlo.divide"(%x, %d) : ({secret}, {public}) -> {secret}
+            return %r : {secret}
+        }}'''
+        dynamic = compile_generic(source)
+        self.assertEqual(dynamic.count('"hal.round_div_pp"'), 1)
+        self.assertEqual(dynamic.count('"hal.trunc_a"'), 2)
+        self.assertEqual(dynamic.count('"hal.mul_ap"'), 3)
+        self.assertNotIn('"hal.a2p"', dynamic)
+        minimal = Path(__file__).parent / 'protocols' / 'minimal.json'
+        self.assertNotIn('"hal.round_div_pp"', compile_generic(source, minimal))
+
     def test_rejects_residual_and_secret_host_math(self):
         for op, msg in [('hal.less', 'unknown|unregistered'), ('hal._sub', 'unknown|unregistered'),
                         ('hal.mul_aa', 'raw i64'), ('hal.public', 'public tensors')]:

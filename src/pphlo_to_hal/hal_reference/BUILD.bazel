@@ -4,6 +4,7 @@ cc_binary(
     visibility = ["//visibility:public"],
     deps = [
         "//src/protocols/aby3:gelu",
+        "//src/protocols/aby3:graph",
         "//src/pphlo_to_hal/native:hal",
         "@spulib//libspu/dialect/pphlo/IR:dialect",
         "@spulib//libspu/mpc:ab_api",

@@ -132,6 +132,8 @@ void dumpGraph(std::ostream &out, const ProtocolGraph &graph,
         out << "layout offset=" << map->offset << " strides=[";
         for (size_t i = 0; i < map->rank; ++i) out << (i ? "," : "") << map->strides[i];
         out << "]";
+      } else if (std::holds_alternative<RsqrtFactors>(node.op)) {
+        out << "rsqrt_factors";
       } else if (std::holds_alternative<RotateRows>(node.op)) {
         out << "rotate_rows";
       } else if (std::holds_alternative<Select>(node.op)) {
@@ -142,6 +144,7 @@ void dumpGraph(std::ostream &out, const ProtocolGraph &graph,
         switch (*bin) {
           case Binary::Left: out << "lshift"; break;
           case Binary::Right: out << "rshift"; break;
+          case Binary::RoundedDiv: out << "round_div"; break;
           case Binary::Add: out << "add"; break;
           case Binary::Sub: out << "sub"; break;
           case Binary::Mul: out << "mul"; break;

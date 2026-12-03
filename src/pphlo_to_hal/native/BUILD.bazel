@@ -41,6 +41,7 @@ cc_binary(
     srcs = ["Composite.cc", "Lower.cc", "Lowering.h", "Regions.cc", "Sort.cc", "Windows.cc", "Tensor.cc", "Math.cc", "Lower.h", "Main.cc", "PlanInputs.h"],
     deps = [
         ":hal",
+        "//src/protocols/aby3:graph",
         "//src/protocols/aby3:lower",
         "@spulib//libspu/dialect/pphlo/IR:dialect",
         "@llvm-project//mlir:FuncDialect",

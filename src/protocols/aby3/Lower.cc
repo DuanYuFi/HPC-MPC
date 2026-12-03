@@ -141,6 +141,10 @@ class Builder {
         shares = arithmeticToBoolean(arg(0), out);
       } else if (name == "hal.and_bb") {
         shares = multiply(arg(0), arg(1), out, Binary::And);
+      } else if (name == "hal.rsqrt_factors_b") {
+        shares = slots([&](unsigned p, size_t s) {
+          return node(p, out, RsqrtFactors{}, {arg(0)[p][s]});
+        });
       } else if (name == "hal.xor_bb" || name == "hal.xor_bp") {
         // XORing a public word into all three components contributes it once.
         shares = combine(Binary::Xor, arg(0), arg(1));
@@ -149,6 +153,9 @@ class Builder {
       } else if (name == "hal.lshift_b" || name == "hal.rshift_b") {
         shares = combine(name == "hal.lshift_b" ? Binary::Left : Binary::Right,
                          arg(0), arg(1));
+      } else if (name == "hal.round_div_pp") {
+        for (unsigned p = 0; p < 3; ++p)
+          shares[p].fill(bin(Binary::RoundedDiv, arg(0)[p][0], arg(1)[p][0]));
       } else if (name == "hal.public") {
         auto semantic = op.getAttrOfType<mlir::StringAttr>("semantic").getValue();
         for (unsigned p = 0; p < 3; ++p) {

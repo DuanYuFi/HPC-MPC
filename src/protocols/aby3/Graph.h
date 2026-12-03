@@ -33,7 +33,7 @@ struct Select {};  // Locally held choice bit and two local messages.
 struct PrivateInput { size_t argument; };
 struct Transfer { unsigned from; };
 using Operation = std::variant<Input, PrivateInput, Literal, PairRandom, Binary, Shift,
-                               Layout, Join, Select, Transfer, RotateRows>;
+                               Layout, Join, Select, Transfer, RotateRows, RsqrtFactors>;
 
 // Each node produces one FM64 tensor on its owner. A transfer is the only
 // node with a dependency on another party and its node ID is its message ID.

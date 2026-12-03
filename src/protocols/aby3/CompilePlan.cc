@@ -109,7 +109,7 @@ class CompileParty {
                {dst, arg(0), arg(1), scalar(count), scalar(n.shape.cols()),
                 scalar(inner)});
       } else
-        kernel(Op::Element, blocks,
+        kernel(*bin == Binary::RoundedDiv ? Op::RoundedDiv : Op::Element, blocks,
                {dst, arg(0), arg(1), scalar(count), scalar(*bin)});
     } else if (auto join = std::get_if<Join>(&n.op)) {
       kernel(Op::Join, blocks, {dst, arg(0), arg(1), scalar(count), scalar(*join)});
@@ -117,6 +117,8 @@ class CompileParty {
       kernel(Op::Layout, blocks, {dst, arg(0), scalar(count), scalar(*layout)});
     } else if (auto shift = std::get_if<Shift>(&n.op)) {
       kernel(Op::Shift, blocks, {dst, arg(0), scalar(count), scalar(*shift)});
+    } else if (std::holds_alternative<RsqrtFactors>(n.op)) {
+      kernel(Op::RsqrtFactors, grid(count / 2), {dst, arg(0), scalar(count / 2)});
     } else if (auto r = std::get_if<RotateRows>(&n.op)) {
       kernel(Op::RotateRows, blocks, {dst, arg(0), arg(1), scalar(count),
                                      scalar(n.shape.dims.back()), scalar(r->period)});
