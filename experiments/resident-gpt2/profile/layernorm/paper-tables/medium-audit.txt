@@ -1,0 +1,3 @@
+P1.mplan old_arena=7708295168 new_arena=2854543360 share_copy_bytes=5677170944 share_copies=586 other_commands=169682 prg_blocks=143955816
+P2.mplan old_arena=7575868160 new_arena=2722116352 share_copy_bytes=5677170944 share_copies=586 other_commands=167263 prg_blocks=143955816
+P3.mplan old_arena=7646687744 new_arena=2792935936 share_copy_bytes=5677170944 share_copies=586 other_commands=169099 prg_blocks=143955816

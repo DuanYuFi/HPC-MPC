@@ -1,0 +1,11 @@
+{
+  "image_id": "sha256:3bdad6f121e59b8f7044cf3fccaf7bea7f4370687ba4ac2a3851a38c8461d8d3",
+  "hardware": "Tesla V100-SXM2-32GB, NVLink",
+  "driver": "580.126.09",
+  "optimized_lowering_sha256": "b65ed2d6aefb132f5120c31c24f9f62604beee6548fd833550d84b413a1e0cf1",
+  "decode_plan_checks": {
+    "P1.mplan": "1e7a15c1694e276393a2f5db6233d124959a2ea92f0c407c678bfc750dfd1f63",
+    "P2.mplan": "99e1b469d097d18e31be516147dfd4423d962aa4f0d1e14f108a414452971c9f",
+    "P3.mplan": "16ad309e96e64887ccb4f21394022c11a1d145a968754890f235ef7ca8673809"
+  }
+}

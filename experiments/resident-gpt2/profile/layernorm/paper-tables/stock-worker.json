@@ -1,0 +1,6 @@
+{
+  "worker_sha256": "350471acbf97048cdab4a71d874e2cff0b95e5dbaff53b721a1b3d8c46ba0c86",
+  "source_sha256": "d4051cbf20778565dcf1012ea182724fd9f935e36228351b40d6fdc4038d99d0",
+  "aes": "bitsliced",
+  "mask_header_sha256": "e2a15686093be2785ea18a73b1623a51595c319c8831d4c582e628decb983f29"
+}
