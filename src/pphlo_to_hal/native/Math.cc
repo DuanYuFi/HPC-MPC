@@ -95,8 +95,9 @@ Value Lower::reciprocal(Value x, Value numerator, bool positive) {
 }
 Value Lower::divide(Value x, Value y) {
   // Optional public division profile. No party branches on the numerator.
-  if (fixed(x) && fixed(y) && rep(x) == 'A' && rep(y) == 'P' &&
+  if (fixed(x) && fixed(y) && rep(x) != 'P' && rep(y) == 'P' &&
       profile.named("round_div_pp")) {
+    x = share(x, 'A');
     Value source = y;
     while (auto *op = source.getDefiningOp()) {
       StringRef name = op->getName().getStringRef();
