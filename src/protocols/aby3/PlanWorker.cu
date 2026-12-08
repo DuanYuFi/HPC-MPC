@@ -15,6 +15,7 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include "src/protocols/aby3/WordKernel.h"
 
 namespace gpu_mpc::aby3 {
 namespace {
@@ -49,6 +50,16 @@ Function lookup(Op op) {
   case Op::Element:
   case Op::RoundedDiv:
     return {(const void *)elementwise, {ptr, ptr, ptr, 8, sizeof(Binary)}};
+  case Op::MaskedMul:
+  case Op::MaskedAnd:
+    return {op == Op::MaskedMul ? (const void *)maskedProduct<false>
+                                : (const void *)maskedProduct<true>,
+            {ptr, ptr, ptr, ptr, ptr, ptr, ptr, 8}};
+  case Op::MaskedMatmul:
+    return {(const void *)maskedMatmul,
+            {ptr, ptr, ptr, ptr, ptr, ptr, ptr, 8, 8, 8}};
+  case Op::LayoutPair:
+    return {(const void *)layoutPair, {ptr, ptr, ptr, ptr, 8, sizeof(Layout)}};
   case Op::RsqrtFactors:
     return {(const void *)rsqrtFactors, {ptr, ptr, 8}};
   case Op::RotateRows: return {(const void *)rotateKernel, {ptr,ptr,ptr,8,8,8}};
@@ -128,6 +139,7 @@ class Session {
   std::array<MaskExchange, 3> exchanges;
   std::vector<void *> addresses;
   std::vector<cudaGraphNode_t> nodes;
+  WordKernels wordKernels;
   GraphHandles handles;
   ReplayBatch *batch = nullptr;
   void *out = nullptr;
@@ -353,7 +365,30 @@ class Session {
     if (c.predecessor > nodes.size())
       throw std::runtime_error("invalid plan dependency");
     const auto *dep = c.predecessor ? &nodes[c.predecessor - 1] : nullptr;
-    if (c.op == Op::Copy) {
+    if (c.op == Op::WordPhase) {
+      if (c.args.size() < 2 || c.args[1].buffer != UINT64_MAX || !c.grid ||
+          c.grid > 65535 || c.threads != 128)
+        throw std::runtime_error("invalid word phase launch");
+      U n = immediate(c.args[0]);
+      if (n > UINT64_MAX / 8)
+        throw std::runtime_error("invalid word phase extent");
+      auto func = wordKernels.get(c.args[1].value, c.args.size() - 2);
+      std::vector<void *> ptrs(c.args.size() - 2), params{&n};
+      for (size_t i = 0; i < ptrs.size(); ++i) {
+        ptrs[i] = resolve(c.args[i + 2], 8 * n);
+        params.push_back(&ptrs[i]);
+      }
+      CUDA_KERNEL_NODE_PARAMS launch{};
+      launch.func = func;
+      launch.gridDimX = c.grid;
+      launch.gridDimY = launch.gridDimZ = 1;
+      launch.blockDimX = c.threads;
+      launch.blockDimY = launch.blockDimZ = 1;
+      launch.kernelParams = params.data();
+      checkDriver(cuGraphAddKernelNode(&node, handles.graph, dep,
+                                       dep != nullptr, &launch),
+                  "bind local phase");
+    } else if (c.op == Op::Copy) {
       if (c.args.size() != 2)
         throw std::runtime_error("invalid memcpy operands");
       checkCuda(cudaGraphAddMemcpyNode1D(
@@ -382,6 +417,22 @@ class Session {
       params.func = const_cast<void *>(fn.entry);
       params.gridDim = dim3(c.grid);
       params.blockDim = dim3(c.threads);
+      if (c.op == Op::LayoutPair) {
+        Layout map;
+        std::memcpy(&map, c.args[5].value.data(), sizeof(map));
+        const U n = immediate(c.args[4]);
+        if (map.rank == 2 && !map.offset && map.dimensions[0] >= 32 &&
+            map.dimensions[1] >= 32 && map.strides[0] == 1 &&
+            map.strides[1] == map.dimensions[0] &&
+            n / map.dimensions[0] == map.dimensions[1] &&
+            n % map.dimensions[0] == 0) {
+          params.func = reinterpret_cast<void *>(transposePair);
+          params.blockDim = dim3(128);
+          params.gridDim =
+              dim3(std::min<U>(65535, ((map.dimensions[0] - 1) / 32 + 1) *
+                                          ((map.dimensions[1] - 1) / 32 + 1)));
+        }
+      }
       params.kernelParams = args.data();
       checkCuda(cudaGraphAddKernelNode(&node, handles.graph, dep,
                                        dep != nullptr, &params),

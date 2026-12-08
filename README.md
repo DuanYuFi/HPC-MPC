@@ -62,60 +62,68 @@ docker compose -f build/participants/compose.json exec -T p3 ./me /plan/P3.mplan
 
 - [三容器 GPT-2 推理](experiments/README.md#三容器-gpt-2-推理)：GPT-2 Small / Medium / Large 的容器部署、显存与输出校验
 - [与 SPU 的对照实验](experiments/README.md#与-spu-的对照实验)：基于 SPU `flax_gpt2` 示例核对十步解码结果；SPU CUDA 密态使用主机份额
-- [GPT-2 驻留单次前向实测结果](experiments/resident-gpt2/single-forward/RESULTS.md)：合成权重，batch 2、序列长 8，每批前向一次；下节的 45.58× 来自 batch 1 的十步解码
+- [GPT-2 驻留单次前向实测结果](experiments/resident-gpt2/single-forward/RESULTS.md)：合成权重，batch 2、序列长 8，每批前向一次
 - [两层 MLP CUDA Graph 推理与 S 盒优化](experiments/README.md#两层-mlp-cuda-graph-推理与-s-盒优化)：V100 / A100 上的两层 MLP 全图执行与 AES S 盒加速对照
 - [ABY3 GeLU 实现对照](experiments/README.md#aby3-gelu-实现对照)：原 tanh、BOLT 与 PUMA（及共享 A2B 变体）的精度与 AES 块数对照
-- [GPT-2 算子开销剖析](experiments/README.md#gpt-2-算子开销剖析)：驻留十步解码的算子耗时，以及单次前向计划的通信量与 PRG 块数
+- [GPT-2 算子开销剖析](experiments/README.md#gpt-2-算子开销剖析)：Medium 单次前向的模型阶段与接口耗时，以及历史计划的通信量与 PRG 块数
 - [CUDA IPC 与 NVSHMEM 混合收发对照](experiments/README.md#cuda-ipc-与-nvshmem-混合收发对照)：NVLink 上按链路和消息尺寸在建图时静态选路的往返微基准与模型消息统计
 - [GPT-2 TruncPrSp 定点截断对照](experiments/README.md#gpt-2-truncprsp-定点截断对照)：Trunc1 与 TruncPrSp 的截断误差、通信开销与精度对比
 
-### GPT-2 Small 显存驻留实验：十步贪心解码与逐算子耗时
+### GPT-2 单次前向
 
-2026-12-01 在阿里云 V100-SXM2 32 GiB 上复测 SPU 示例的 GPT-2 Small（12 层）。三组使用同一预训练 checkpoint 和固定 prompt `I enjoy walking with my cute dog`（7 个 token），batch size 为 1。每个请求从相同 prompt 开始，关闭 KV cache，对长度 7 至 16 的前缀各执行一次完整前向，贪心生成 10 个 token。
+在阿里云 V100-SXM2 32 GiB 上，HPC-MPC 使用三张 NVLink 互联的 GPU，PyTorch FP32 使用一张。每个请求对两条长度为 8 的序列执行一次完整前向，使用 seed 63 合成权重和两组交替输入。HPC-MPC 启用局部内核融合、bitsliced AES 和权重份额首次使用前复制。计时从显存中的输入与权重就绪开始，到主机可读取全部 804,112 个 logits 为止。每组预热 2 次，正式测量 20 次，三种规格的全部正式批均通过最大绝对误差 0.02 门槛。
 
-#### 端到端延迟与正确性
+| 模型 | PyTorch FP32 P50 / P95（ms） | HPC-MPC P50 / P95（ms） | MPC / PyTorch（P50） | 最大绝对误差 | Top-1 一致 | 单卡峰值显存（MiB） |
+|---|---:|---:|---:|---:|---:|---:|
+| Small（12 层） | 11.22 / 11.31 | 238.52 / 238.88 | 21.26× | 0.01451 | 320/320 | 4,980 |
+| Medium（24 层） | 20.46 / 20.58 | 507.68 / 507.82 | 24.81× | 0.01744 | 310/320 | 10,968 |
+| Large（36 层） | 30.62 / 30.79 | 867.26 / 867.44 | 28.33× | 0.01755 | 320/320 | 20,808 |
 
-计时从 GPU 中的权重与 prompt 已就绪开始，到主机可读取全部 17 个 token ID 和末步完整 FP32 logits（形状 `[1, 16, 50257]`）为止。两组明文各用一张 V100。HPC-MPC 在三张 NVLink 互联的 V100 上运行三个容器，每方在会话初始化时将自己的两份 ABY3 复制份额装入显存。每批计入设备内份额复制、新鲜 PRG 掩码生成与交换、十步协议执行、P2 重构解码和回传，无跨批 PRG 预取。SPU 0.9.3b0 密态运行时使用主机份额，仅部分矩阵乘调用 CUDA，因此本次显存驻留实验共测三组。本样例的 HPC-MPC 使用 bitsliced AES 实验执行器。
+[单次前向实测与历史对照](experiments/resident-gpt2/single-forward/RESULTS.md) · [局部内核融合消融和逐请求记录](experiments/resident-gpt2/single-forward/communication-fusion/README.md)
 
-| 后端 | GPU 数 | 正式请求 | P50（ms） | P95（ms） | P50 / PyTorch | P50 / Flax | 末步 logits 最大绝对误差 |
+### 预训练 GPT-2 Small 十步贪心解码
+
+各后端使用同一 Flax checkpoint 和固定的 7-token 提示词 `I enjoy walking with my cute dog`。batch size 为 1，关闭 KV cache，对长度 7 至 16 的前缀各执行一次完整前向。HPC-MPC 使用融合内核和 bitsliced AES，每批现场生成并交换掩码。HPC-MPC 与两组明文从显存驻留状态计时，到主机可读取 17 个 token ID 和末步完整 logits。SPU 0.9.3b0 使用主机份额，其协议窗口从最早进入 `Runtime.run` 到最后一个参与方返回，输入分发和输出重构在窗口之外。各组预热 2 次。
+
+| 后端 | GPU 数 | 正式请求 | P50 / P95（ms） | P50 / PyTorch | P50 / Flax | 末步 logits 最大绝对误差 | 新 token 一致 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| PyTorch FP32 | 1 | 20 | 91.61 | 91.72 | — | — | 8.0109e-05 |
-| SPU 示例 Flax/JAX FP32 | 1 | 20 | 3,277.23 | 3,403.99 | — | — | 6.1035e-05 |
-| HPC-MPC bitsliced AES | 3 | 7 | 4,175.50 | 4,176.54 | 45.58× | 1.27× | 0.33014 |
+| PyTorch FP32 | 1 | 20 | 91.61 / 91.72 | — | — | 8.0109e-05 | 200/200 |
+| SPU 示例 Flax/JAX FP32 | 1 | 20 | 3,277.23 / 3,403.99 | — | — | 6.1035e-05 | 200/200 |
+| HPC-MPC | 3 | 7 | 2,336.43 / 2,336.98 | 25.51× | 0.71× | 0.33180 | 70/70 |
+| SPU CUDA ABY3（协议窗口） | 3 | 7 | 100,182.74 / 100,765.61 | — | — | 0.95578 | 70/70 |
 
-各组先预热 2 次。明文沿用同一机器、同一任务的 20 次正式测量。AES 对照实验每版各测 7 次，仅在 PRG 起止处插入 CUDA 事件。明文两组各生成 200 个新 token，MPC 两版各生成 70 个，全部与固定 prompt 的参考结果一致。相比原 AES，PRG 阶段由 2,547.13 ms 降到 159.73 ms，端到端加速 **1.60×**。[优化前后完整对照](experiments/AES-Bitsliced-Opt/README.md) · [端到端逐请求数据](experiments/resident-gpt2/bitsliced/results.json)
+[十步解码的设置与结果](experiments/resident-gpt2/README.md) · [HPC-MPC 逐请求数据](experiments/resident-gpt2/profile/layernorm/paper-tables/table4-fused.json) · [SPU 协议窗口数据](experiments/spu-gpt2-comparison/table4-results.json) · [历史 bitsliced AES 对照](experiments/AES-Bitsliced-Opt/README.md)
 
-#### 十步请求内的算子分布
+### GPT-2 Medium 单次前向分项计时
 
-优化后，十步模型前向累计 **3,767.62 ms**。LayerNorm、掩码 Softmax、词嵌入及位置嵌入是前向耗时最高的三项，合计占前向的 **65.6%**。下表占比以逐算子插桩的整批 P50 **4,175.89 ms** 为分母。
+模型阶段沿用十步实验的算子分类。每组预热 2 次，正式测量 20 次。HPC-MPC 在 P2 的 CUDA Graph 上记录事件，区间含通信和对端等待。明文在 PyTorch FP32 的 CUDA stream 上记录事件，末尾回传计入其余墙钟时间。各项先按请求累加，再取 P50。占比以各自的插桩请求 P50 为分母，倍率用舍入前的 P50 相除。块内 Dense 合计包含四个缩进子项。
 
-| 项目 | MPC bitsliced AES（ms） | 占整批 | PyTorch 同步墙钟（ms） | Flax 同步墙钟（ms） | PyTorch CUDA 活动（ms） |
+| 阶段 | HPC-MPC（ms） | 占整批 | PyTorch FP32（ms） | 占整批 | HPC-MPC / PyTorch |
 |---|---:|---:|---:|---:|---:|
-| PRG 掩码生成与交换 | 154.50 | 3.70% | — | — | — |
-| 常驻份额的设备内复制 | 5.62 | 0.13% | — | — | — |
-| LayerNorm（250 次） | 1,239.68 | 29.69% | 15.31 | 872.28 | 1.24 |
-| 词嵌入及位置嵌入 | 582.29 | 13.94% | 1.05 | 32.25 | 0.11 |
-| 掩码 Softmax（120 次） | 649.17 | 15.55% | 30.23 | 303.75 | 3.02 |
-| 块内 Dense 合计（480 次） | 542.00 | 12.98% | 42.78 | 1,280.44 | 11.71 |
-| ↳ QKV 投影 | 92.20 | 2.21% | 9.85 | 317.81 | 2.77 |
-| ↳ 注意力输出投影 | 74.33 | 1.78% | 9.91 | 322.96 | 1.56 |
-| ↳ MLP 升维投影 | 96.91 | 2.32% | 10.02 | 315.87 | 3.51 |
-| ↳ MLP 降维投影 | 278.57 | 6.67% | 12.44 | 323.79 | 3.86 |
-| QKᵀ 与缩放 | 198.12 | 4.74% | 16.15 | 218.43 | 0.75 |
-| 注意力概率乘 V、合并头 | 162.97 | 3.90% | 12.42 | 64.68 | 0.82 |
-| GeLU | 277.52 | 6.65% | 6.22 | 89.57 | 0.38 |
-| LM head（10 次） | 114.17 | 2.73% | 3.34 | 19.44 | 2.67 |
-| 选 token、拼接与打包 | 235.60 | 5.64% | 1.23 | 22.21 | 0.32 |
-| 残差加法 | 1.73 | 0.04% | 8.35 | 22.50 | 0.52 |
-| 图内准备 | 0.33 | 0.01% | — | — | — |
-| 重构解码与回传 | 0.60 | 0.01% | — | — | — |
-| 其余墙钟时间 | 11.67 | 0.28% | 31.18 | 426.09 | — |
-| 未归属到模型算子的 CUDA 活动 | — | — | — | — | 1.41 |
-| 整批墙钟 / CUDA 活动合计 | 4,175.89 | 100% | 168.79 | 3,354.97 | 22.90 |
+| 词嵌入及位置嵌入 | 25.44 | 4.99% | 0.12 | 0.43% | 206.99× |
+| GeLU | 57.71 | 11.33% | 0.48 | 1.69% | 119.03× |
+| LM head | 20.99 | 4.12% | 0.40 | 1.40% | 52.17× |
+| LayerNorm（49 次） | 67.12 | 13.18% | 3.32 | 11.54% | 20.24× |
+| 注意力概率乘 V、合并头 | 48.69 | 9.56% | 3.01 | 10.49% | 16.15× |
+| QKᵀ 与缩放 | 58.46 | 11.48% | 3.81 | 13.25% | 15.35× |
+| 掩码 Softmax（24 次） | 72.17 | 14.17% | 5.48 | 19.05% | 13.18× |
+| 其余墙钟时间 | 11.01 | 2.16% | 0.98 | 3.41% | 11.25× |
+| 块内 Dense 合计（96 次） | 104.19 | 20.46% | 9.33 | 32.44% | 11.17× |
+| ↳ QKV 投影 | 19.28 | 3.79% | 2.45 | 8.52% | 7.87× |
+| ↳ 注意力输出投影 | 14.47 | 2.84% | 2.16 | 7.53% | 6.68× |
+| ↳ MLP 升维投影 | 20.49 | 4.02% | 2.46 | 8.57% | 8.32× |
+| ↳ MLP 降维投影 | 49.94 | 9.81% | 2.25 | 7.82% | 22.21× |
+| 图内准备或掩码准备 | 0.05 | 0.01% | 0.13 | 0.44% | 0.39× |
+| 残差加法 | 0.35 | 0.07% | 1.69 | 5.88% | 0.21× |
+| PRG 掩码生成与交换 | 26.22 | 5.15% | — | — | — |
+| 常驻份额的设备内复制 | 16.45 | 3.23% | — | — | — |
+| 重构解码与回传 | 0.48 | 0.09% | — | — | — |
+| 插桩请求 | 509.31 | 100.00% | 28.74 | 100.00% | 17.72× |
+| 无插桩请求 | 507.83 | — | 20.89 | — | 24.31× |
 
-MPC 的逐算子实验各预热 2 次，再对 20 个正式请求分别累加十步中同类算子的耗时，并取 P50。MPC 在输出方 P2 的 CUDA Graph 上记录事件，各段包含等待其他方的时间。两版使用相同的边界，覆盖 1,185,662 条 P2 命令和 1,492 个模型及输出区间。本轮细分计时中，优化版 PRG 的 P50 为 154.50 ms。前述 159.73 ms 来自仅记录 PRG 起止的 7 次正式请求。Dense 合计含表中四个缩进的投影项，LM head 单列。各项中位数之和可能与请求中位数略有差异。
+接口级计时在同一 Medium 配置上测量 ABY3 对外 HAL 接口与明文原生 ATen 调用。HPC-MPC 接口插桩的整批 P50 为 637.17 ms，PyTorch 为 53.25 ms。MPC 侧耗时最高的接口是 `matmul_aa`（151.00 ms）、`trunc_a`（86.93 ms）和 `gelu_a`（57.37 ms），明文侧是 `linear`（12.10 ms）、`matmul`（6.44 ms）和 `layer_norm`（5.36 ms）。两侧接口各自按累计耗时排名。
 
-明文分段在算子边界同步 GPU，扣除嵌套子区间。预热 2 次后，各交替测量 4 次插桩和 4 次对照。PyTorch 的插桩／对照 P50 为 168.79／94.66 ms，Flax 为 3,354.97／3,260.59 ms。PyTorch CUDA 活动由 Kineto 归到启动它的最近算子，累计 P50 为 22.90 ms。明文端到端倍率使用上表独立测量的整批墙钟。[优化后逐算子 P50/P95](experiments/AES-Bitsliced-Opt/operator-summary.json) · [逐区间原始记录](experiments/AES-Bitsliced-Opt/stages.tsv.gz) · [明文分段数据](experiments/resident-gpt2/profile/README.md)
+[技术报告 Table 4 和 Table 5](report/technical/gpu-mpc.pdf) · [逐请求计时和边界映射](experiments/resident-gpt2/single-forward/medium-breakdown/measurements.zip) · [复算脚本](experiments/resident-gpt2/single-forward/medium-breakdown/summarize.py) · [历史 Small 十步逐算子剖析](experiments/resident-gpt2/profile/README.md)
 
 ## 基本架构
 

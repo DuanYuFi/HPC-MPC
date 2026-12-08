@@ -44,7 +44,8 @@ enum class Op : U {
   MaskRanges,
   RotateRows = 18,  // Preserve the opcode of existing arithmetic one-hot plans.
   RsqrtFactors = 19,
-  RoundedDiv = 20  // Older workers must reject a plan using the new public kernel.
+  RoundedDiv = 20,
+  WordPhase, MaskedMul, MaskedAnd, MaskedMatmul, LayoutPair
 };
 struct Tensor {
   std::string name, type;

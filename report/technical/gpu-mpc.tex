@@ -56,7 +56,7 @@
 \vspace{5pt}\hrule\vspace{4pt}
 \begingroup\small\tableofcontents\endgroup
 \vspace{9pt}\hrule\vspace{6pt}
-{\itshape HPC-MPC runs private GPT-2 inference with three parties on three NVLink-connected V100 GPUs using replicated secret sharing under a trusted single-host, semi-honest single-corruption model. Benchmarks compare HPC-MPC against a single-GPU PyTorch FP32 baseline under one GPU-resident timing boundary. Both start with weights and inputs resident on device (tensors or replicated shares) and end with CPU-readable logits on host, including resident copies, host transfer, and HPC-MPC's fresh PRG masks. Measured median latency spans $32.46\times$--$42.78\times$ single-GPU PyTorch for synthetic single-forward GPT-2 Small, Medium, and Large, and $37.89\times$ for pretrained Small ten-step decoding benchmark in Table~\ref{tab:resident-decode}.\par}
+{\itshape HPC-MPC executes private GPT-2 inference across three parties on three NVLink-connected V100 GPUs using replicated secret sharing under a trusted single-host, semi-honest single-corruption model. We benchmark HPC-MPC against a single-GPU PyTorch FP32 baseline under one GPU-resident timing boundary. Both start with weights and inputs resident on device as plaintext tensors or replicated shares and end with CPU-readable logits on host, covering resident share copies, host transfer, and HPC-MPC's fresh PRG masks. With bitsliced AES and narrowly scoped local kernel fusion, measured median latency spans $21.26\times$--$28.33\times$ single-GPU PyTorch for synthetic single-forward GPT-2 Small, Medium, and Large using first-use share copies (Table~\ref{tab:resident-forward}) and $25.51\times$ for pretrained GPT-2 Small ten-step decoding (Table~\ref{tab:resident-decode}).\par}
 
 \section{Introduction}
 
@@ -204,7 +204,7 @@ In the benchmarked GPU-resident path, each worker starts from its pre-positioned
 The common wall-clock window therefore spans from the minimum start timestamp across all three ranks (P1, P2, and P3) until P2 holds all CPU-readable decoded logits in host RAM.
 Inside each timed graph execution, workers perform resident D2D share copies, generate and exchange fresh pairwise PRG masks, evaluate the protocol across the three GPUs, and have P2 reconstruct, decode, and copy the complete logits back to host memory via terminal D2H transfer.
 
-Workers progress concurrently across GPUs, whereas each plan executes as a serial predecessor chain with no general DAG-parallel multi-stream scheduler or general operator fusion.
+All three GPU workers execute concurrently with a serial command chain per GPU. Before runtime, the compiler fuses compatible local commands within individual HAL operations without general cross-operation fusion, leaves communication boundaries intact, and emits the plan that each GPU executes.
 Each nonempty directed transfer targets a statically planned, variable-length, 256-byte-aligned mailbox slot paired with an individual epoch flag.
 Arena reuse, the mailbox handshake and transport route selection, protocol approximations, and PRG acceleration follow in Section~\ref{sec:opt}.
 
@@ -290,7 +290,7 @@ Each draw of $n$ 64-bit words reserves $\lceil n/2\rceil$ AES-128 counter blocks
 
 Even with peer splitting, AES round computation dominates mask generation. In a separate resident mask-only control that skips the ten AES rounds while leaving writes and synchronization unchanged, the generation-and-exchange phase falls from $2{,}547.04$\,ms (pooled complete AES) to $162.86$\,ms, saving $2{,}384.18$\,ms. That stripped control is purely diagnostic and unusable for inference. It measures the contribution of full AES round computation as a whole---including S-box, linear, and round-key work---rather than S-box arithmetic alone, and it is not a hardware utilization or saturation measurement.
 
-The bitsliced kernel evaluates 32 S-boxes in parallel. Each CUDA thread packs the 32 bytes of two AES counter blocks into eight 32-bit bit planes and applies the Boyar--Peralta Boolean circuit from BearSSL~\cite{bearssl}. The 11 transposed round keys reside in shared memory. Tests on 131,978 counters per architecture produced the same bytes as scalar AES on both A100 and V100 GPUs~\cite{aesdata}. On the optimized ten-step GPT-2 Small plan (batch size 1, three NVLink V100s), replacing scalar AES with bitsliced AES reduced median P2 mask generation and exchange time from 2,546.95 to 157.33\,ms ($16.19\times$). Median end-to-end request latency fell from 5,974.93 to 3,472.03\,ms ($1.72\times$), measured over 20 requests per implementation after two warmups~\cite{papertables}.
+The bitsliced kernel evaluates 32 S-boxes in parallel. Each CUDA thread packs the 32 bytes of two AES counter blocks into eight 32-bit bit planes and applies the Boyar--Peralta Boolean circuit from BearSSL~\cite{bearssl}. The 11 transposed round keys reside in shared memory. Tests on 131,978 counters per architecture produced the same bytes as scalar AES on both A100 and V100 GPUs~\cite{aesdata}. An earlier matched Small ten-step experiment at batch size~1 on three NVLink V100 GPUs, run after LayerNorm specialization and before fusion, used 2 warmups and 20 requests per variant. Switching from scalar to bitsliced AES lowered median P2 mask generation and exchange from $2546.95$ to $157.33$~ms ($16.19\times$) and median request latency from $5974.93$ to $3472.03$~ms ($1.72\times$)~\cite{papertables}.
 
 \FloatBarrier
 \section{Security analysis}\label{sec:security}
@@ -335,21 +335,23 @@ Repository acceptance checks verify six-direction 16\,MiB container transfers, s
 \FloatBarrier
 \section{Experimental results}\label{sec:evaluation}
 
-Three-container HPC-MPC evaluations target one Alibaba Cloud NVLink V100-SXM2 32\,GiB server (one executing GPU per party), alongside single-GPU plaintext baselines on the same host~\cite{hostdata,resdata}, with archived ten-step operator profiles and V100/A100 AES validation~\cite{profiledata,aesdata}. All HPC-MPC GPT-2 benchmarks share one GPU-resident end-to-end wall-clock definition on the common monotonic clock, without summing per-party times. Although production \texttt{me} supports a raw-host request path, benchmark workers begin from each party's pre-positioned replicated input and weight shares on device. Timing starts at the minimum rank start across all three workers (P1, P2, and P3) and ends when P2 holds complete CPU-readable decoded logits in host RAM, excluding raw host input and weight construction, staging, H2D upload, encoding, and initial sharing while keeping resident D2D share copies, fresh PRG mask generation and exchange (without cross-batch prefetch), protocol execution, reconstruction, decoding, and terminal D2H transfer inside the measured interval.
+Experiments share the same Alibaba Cloud host with NVLink-connected V100-SXM2 cards (32~GiB each), one GPU per party and one for PyTorch~\cite{hostdata}. HPC-MPC starts at the earliest worker batch start with resident weight and input shares, including device copies, fresh PRG mask generation and exchange without cross-batch prefetch, protocol execution, and P2 reconstruction and decoding through host-readable complete logits~\cite{resdata}.
 
-The single-GPU PyTorch FP32 baseline mirrors this boundary by holding model weights and the selected input resident on device before timing while including the final complete host logits, omitting file I/O, setup, compilation, and checks. The two subsections below separate standalone synthetic single-forward GPT-2 Small/Medium/Large from pretrained ten-step GPT-2 Small decoding because they evaluate different workloads under this same start and end convention. A deployment with resident weights and fresh per-request host prompts was not directly measured, and no separate prompt-sharing stage was timed to add directly to resident latency.
+Single-GPU PyTorch starts resident and returns complete logits. Initial sharing and upload are excluded. Section~\ref{sec:llm-inference} covers synthetic standalone single-forward execution and pretrained ten-step decoding under that boundary. SPU has a distinct host-share timing window specified alongside its result, and fresh host prompt provisioning was not measured.
 
-\subsection{Resident single-forward inference}
+\subsection{LLM Inference Experiment}\label{sec:llm-inference}
+
+\paragraph{Synthetic single-forward inference.}
 
 Three Docker containers run \texttt{me} workers P1, P2, and P3 (internal ranks 0, 1, and 2), with one executing GPU per party (GPUs 0, 1, and 2)~\cite{hostdata}. Each container requires visibility of all three GPUs because single-GPU visibility breaks CUDA virtual memory mailbox import. This setup assumes a trusted single host, private pairwise channels, and a semi-honest adversary corrupting at most one party, with no hardware-isolation claim.
 
 The standalone synthetic single-forward suite covers GPT-2 Small (12 blocks), Medium (24), and Large (36) at batch size 2 and sequence length 8, using synthetic weights (\texttt{seed=63}) and two alternating preloaded token batches. Each party begins from pre-positioned replicated input and weight shares on device using ABY3 replicated \texttt{FM64/fxp18} sharing, \texttt{TruncPrSp} (valid within $[-2^{62}, 2^{62})$), BOLT GeLU, masked one-hot embedding, NVLink hybrid transport, pairwise PRG work splitting, bitsliced AES, and fresh per-batch PRG mask generation and exchange without cross-batch prefetch. Each headline group executes 2 prewarm batches followed by 20 formal batches timed from minimum rank start across P1, P2, and P3 through resident D2D share copies, PRG mask generation and exchange, protocol execution, reconstruction, decoding, and terminal D2H transfer until P2 holds all $804{,}112$ CPU-readable FP32 logits ($2 \times 8 \times 50{,}257$), matched against actual single-GPU PyTorch FP32 inference (using standard embedding gather on the same preloaded weights and alternating token batches) with complete host logits inside timing~\cite{hostdata}. Production's raw-host request path is excluded.
 
-In the original eager-copy experiments, GPT-2 Large exhausted device memory on the 32\,GiB V100s during CUDA graph instantiation. The first-use schedule moves each consumed P1 weight-share copy immediately before its first consumer, preserving P2 token copies and all unused weight-share copies. In the optimized Large plan this retains 874 resident copies (12,384,481,536 bytes per party) and reduces the temporary arena by 11,355,207,680 bytes per GPU. Eager and first-use plans have identical per-request PRG block counts for each size, with 57,986,856 on Small, 143,955,816 on Medium, and 264,272,040 on Large. Table~\ref{tab:resident-forward} uses the first-use plan for all three sizes. Table~\ref{tab:single-forward-breakdown} uses eager copies~\cite{papertables}.
+In the original eager-copy experiments, GPT-2 Large exhausted device memory on the 32\,GiB V100s during CUDA graph instantiation. The first-use schedule moves each consumed P1 weight-share copy immediately before its first consumer, preserving P2 token copies and all unused weight-share copies. In the optimized Large plan this retains 874 resident copies (12,384,481,536 bytes per party) and reduces the temporary arena by 9.48--9.49\,GiB per GPU relative to eager copies with the same fused kernels. Eager and first-use plans have identical per-request PRG block counts for each size, with 57,986,856 on Small, 143,955,816 on Medium, and 264,272,040 on Large. Table~\ref{tab:resident-forward} uses the fused first-use plan for all three sizes~\cite{papertables,fusiondata}.
 
 \begin{table}[H]
 \centering
-\caption{Matched three-container HPC-MPC (first-use bitsliced) versus single-GPU PyTorch FP32 single-forward inference on Alibaba Cloud NVLink V100-SXM2 (32\,GiB), batch size 2, sequence length 8, synthetic weights (\texttt{seed=63}), and two alternating preloaded token batches (2 prewarm, 20 formal batches). The error is measured against PyTorch FP32 over all $804{,}112$ logits per forward pass~\cite{papertables}.}
+\caption{Matched three-container HPC-MPC (first-use copies, bitsliced AES and fused local kernels) versus single-GPU PyTorch FP32 single-forward inference on Alibaba Cloud NVLink V100-SXM2 (32\,GiB), batch size 2, sequence length 8, synthetic weights (\texttt{seed=63}), and two alternating preloaded token batches (2 prewarm, 20 formal batches). The error is measured against PyTorch FP32 over all $804{,}112$ logits per forward pass~\cite{papertables,fusiondata}.}
 \label{tab:resident-forward}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -359,59 +361,16 @@ In the original eager-copy experiments, GPT-2 Large exhausted device memory on t
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Model & P50 & P95 & P50 & P95 & \multicolumn{1}{c}{P50 ratio} & \multicolumn{1}{c}{logit error} & \multicolumn{1}{c}{(/320)} \\
 \midrule
-Small (12L) & 11.22 & 11.31 & 364.22 & 364.29 & $32.46\times$ & 0.0144 & 320/320 \\
-Medium (24L) & 20.46 & 20.58 & 769.39 & 769.94 & $37.60\times$ & 0.0164 & 310/320 \\
-Large (36L) & 30.62 & 30.79 & 1{,}309.89 & 1{,}310.26 & $42.78\times$ & 0.0176 & 320/320 \\
+Small (12L) & 11.22 & 11.31 & 238.52 & 238.88 & $21.26\times$ & 0.0145 & 320/320 \\
+Medium (24L) & 20.46 & 20.58 & 507.68 & 507.82 & $24.81\times$ & 0.0174 & 310/320 \\
+Large (36L) & 30.62 & 30.79 & 867.26 & 867.44 & $28.33\times$ & 0.0175 & 320/320 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For Small, Medium, and Large, the maximum absolute logit errors were 0.0144, 0.0164, and 0.0176, respectively. All 20 formal requests per model met the 0.02 threshold. Top-1 predictions matched at every position for Small and Large and at 310 of 320 positions for Medium. Peak device memory across the three GPUs, sampled every 200\,ms, was 4,856, 10,976, and 20,980\,MiB, respectively. These checks use synthetic weights and two alternating inputs.
+For Small, Medium, and Large, the maximum absolute logit errors were 0.0145, 0.0174, and 0.0175, respectively. All 20 formal requests per model met the 0.02 threshold. Top-1 predictions matched at every position for Small and Large and at 310 of 320 positions for Medium. Peak device memory across the three GPUs, sampled every 200\,ms, was 4,980, 10,968, and 20,808\,MiB, respectively. These checks use synthetic weights and two alternating inputs.
 
-\paragraph{Single-Forward Stage Breakdown.}
-Table~\ref{tab:single-forward-breakdown} reports synthetic Small and Medium forward passes under the original eager resident-copy policy, with the same optimized LayerNorm, BOLT, TruncPrSp, hybrid VMM, and paired bitsliced AES as the first-use runs. Both the stock and the event-instrumented worker process two warmups and 20 formal requests~\cite{papertables}.
-
-The Small and Medium plans contain 77,287 and 167,849 serial P2 commands. The event intervals include local work, communication, and peer waits. Each stage median is taken after summing its intervals within a request.
-
-On the same inputs, single-GPU PyTorch FP32 wall medians with operator events were 14.84 and 28.38\,ms for Small and Medium. The interleaved controls took 11.03 and 20.55\,ms. Table~\ref{tab:resident-forward} uses independently measured native-gather baselines.
-
-\begin{table}[H]
-\centering
-\caption{Selected single-forward P2 stage and wall medians (ms) for synthetic batch $2\times 8$ (2 warmup, 20 formal runs). P2 intervals include waits and need not sum to median wall time.}
-\label{tab:single-forward-breakdown}
-\begin{tabular}{lrr}
-\toprule
-Stage / Metric & Small (ms) & Medium (ms) \\
-\midrule
-LayerNorm & 54.58 & 109.32 \\
-Softmax & 57.59 & 116.59 \\
-Attention $QK^\top$ & 37.57 & 99.46 \\
-Attention $PV$ & 31.63 & 84.21 \\
-MLP down-projection & 30.06 & 79.92 \\
-GeLU & 31.69 & 70.36 \\
-Embedding & 38.36 & 40.07 \\
-LM head & 31.14 & 39.28 \\
-MLP up-projection & 11.67 & 32.08 \\
-QKV projection & 10.73 & 29.14 \\
-Attention output & 8.01 & 22.73 \\
-PRG generation and exchange & 7.30 & 21.88 \\
-D2D resident copies & 5.59 & 15.32 \\
-Outside P2 events & 7.51 & 8.03 \\
-\midrule
-Stock wall median (uninstrumented) & 363.92 & 769.20 \\
-Instrumented wall median & 364.03 & 769.20 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Protocol and transport ablations.}
-Complete resident ablations---covering Small and Medium GeLU and communication, Small/Medium/Large embeddings, Large truncation, and an independent single-block diagnostic---are archived in~\cite{hostdata}. In a pairwise, same-HAL Large first-use-plan comparison with $\tanh$ GeLU and comparison-based embedding held fixed (independent of the BOLT plus random one-hot headline), changing only the truncation protocol gives $1313.345\,\mathrm{ms}$ for \texttt{trunc1} versus $1691.055\,\mathrm{ms}$ for \texttt{truncprsp}, but reduces the pass rate under the $0.02$ per-batch max-abs threshold from $20/20$ to $14/20$ (maxima $4.469$ vs.\ $0.017$; $315$ vs.\ $320$ top-1 matches), indicating that the faster truncation trades numerical and token-level accuracy for latency.
-
-On Small, PUMA ($453.115\,\mathrm{ms}$) and PUMA-shared ($453.661\,\mathrm{ms}$) GeLU ran to completion with matching argmax, yet neither passed the $0.02$ full-logit threshold ($0/20$ batches; max abs $0.080$). For scale and profiling context, reproducing the historic one-block diagnostic ($\tanh$/comparison) in the current window yields $152.131\,\mathrm{ms}$ MPC against its own $2.411\,\mathrm{ms}$ resident single-GPU one-hot denominator, separate from 12-layer Small and the headline PyTorch gather.
-
-Transport ablations compare the CUDA VMM mailbox with graph memcpy, device copy-plus-publish, and a topology-selected hybrid. Historical native NVSHMEM~3.3.9 full 3-PE symmetric heaps expose pairwise mailboxes to the third worker, and SPU~0.9.3b0 cannot begin from GPU-resident shares because its host-share runtime offloads selected matmuls, precluding measured same-contract backends. On GPT-2 Large across three containers with the same variant-worker binary, first-use plan policy, bitsliced AES, native-gather baseline, and two warmups plus 20 formal runs each, all pass at P50 1528.92~ms (local per-endpoint masks, plain CUDA VMM peer copy), 1494.08~ms (local masks, hybrid), and 1513.18~ms (paired-mask division, same hybrid). Cutting redundant AES block work establishes no latency gain, and exchanging the half-stream did not improve median wall time in this matched control.
-
-\subsection{Resident ten-step pretrained decoding}
+\paragraph{Pretrained ten-step decoding.}
 
 A December 2026 run evaluates pretrained GPT-2 Small (124M) from one Flax checkpoint at batch 1 without KV-cache, resetting the fixed seven-token prompt (``I enjoy walking with my cute dog'') per request for ten greedy forwards over prefix lengths 7 through 16~\cite{resdata}. Offline setup encodes and shares weights and prompt once into GPU memory (two replicated shares per party).
 
@@ -419,103 +378,163 @@ Timed work runs from the earliest party's batch start across D2D share copies, f
 
 Secure SPU 0.9.3b0 uses host-resident ABY3 shares and runs CUDA MatMulAA with one V100 per party. After all three parties install the input shares, we measure from the first \texttt{Runtime.run} entry to the last return, excluding input sharing, distribution, and output reconstruction. Because the HPC-MPC row includes reconstruction and host return, we omit ratios for SPU.
 
-Table~\ref{tab:resident-decode} reports seven formal requests on the optimized bitsliced HPC-MPC plan after two warmups. Median ten-step latency was 3,471.53\,ms, or 37.89$\times$ the PyTorch FP32 median and 1.06$\times$ the Flax FP32 median. Each single-GPU baseline used 20 formal requests. HPC-MPC reproduced all ten reference tokens in every request (70/70 across repetitions of the same prompt). The largest absolute difference from the Flax reference across the seven final-forward logit tensors was 0.32768~\cite{papertables,resdata}.
+Table~\ref{tab:resident-decode} reports seven formal requests on the HPC-MPC plan with fused local kernels and bitsliced AES after two warmups. Median ten-step latency was 2,336.43\,ms, or 25.51$\times$ the PyTorch FP32 median and 0.71$\times$ the Flax FP32 median. Each single-GPU baseline used 20 formal requests. HPC-MPC reproduced all ten reference tokens in every request (70/70 across repetitions of the same prompt). The largest absolute difference from the Flax reference across the seven final-forward logit tensors was 0.33180~\cite{fusiondata,resdata}.
 
 \begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\caption{Resident-weight ten-step greedy GPT-2 Small (124M) decoding on one fixed prompt (batch 1, no KV-cache, 2 warmups, 1 GPU for FP32, 3 GPUs for each secure backend, no cross-batch prefetch). The error is measured against the Flax FP32 reference over all logits from the tenth forward pass. The secure SPU row reports the protocol window~\cite{resdata,papertables,spuwindow}.}
+\caption{Resident-weight ten-step greedy GPT-2 Small (124M) decoding on one fixed prompt (batch 1, no KV-cache, 2 warmups, 1 GPU for FP32, 3 GPUs for each secure backend, no cross-batch prefetch). The error is measured against the Flax FP32 reference over all logits from the tenth forward pass. The HPC-MPC row uses fused local kernels and bitsliced AES. The secure SPU row reports the protocol window~\cite{resdata,fusiondata,spuwindow}.}
 \label{tab:resident-decode}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \shortstack[l]{Backend} &
 \shortstack[r]{\# of runs} &
 \shortstack[r]{P50 / P95\\(ms)} &
-\shortstack[r]{P50 vs.\\PyTorch} &
+\shortstack[r]{P50 vs.\\SPU} &
 \shortstack[r]{P50 vs.\\Flax} &
 \shortstack[r]{Max abs.\\logit error} &
 \shortstack[r]{New token\\matches} \\
 \midrule
 PyTorch FP32         & 20 &   91.61 / 91.72   & --            & --           & $8.0109\times 10^{-5}$ & 200/200 \\
 SPU-plaintext.\ Flax FP32   & 20 & 3277.23 / 3403.99 & --            & --           & $6.1035\times 10^{-5}$ & 200/200 \\
-% HPC-MPC scalar AES   &  7 & 6674.18 / 6674.96 & 72.86$\times$ & 2.04$\times$ & 0.32414                &  70/70  \\
 \midrule
-HPC-MPC &  7 & 3471.53 / 3471.91 & 37.89$\times$ & 1.06$\times$ & 0.32768                &  70/70  \\
+HPC-MPC &  7 & 2336.43 / 2336.98 & 42.88$\times$ & 0.71$\times$ & 0.33180                &  70/70  \\
 SPU & 7 & 100182.74 / 100765.61 & -- & -- & 0.95578 & 70/70 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Matched bitsliced AES ablation}
+\paragraph{Single-forward protocol and transport ablations.}
+Complete resident ablations---covering Small and Medium GeLU and communication, Small/Medium/Large embeddings, Large truncation, and an independent single-block diagnostic---are archived in~\cite{hostdata}. In a pairwise, same-HAL Large first-use-plan comparison with $\tanh$ GeLU and comparison-based embedding held fixed (independent of the BOLT plus random one-hot headline), changing only the truncation protocol gives $1313.345\,\mathrm{ms}$ for \texttt{trunc1} versus $1691.055\,\mathrm{ms}$ for \texttt{truncprsp}, but reduces the pass rate under the $0.02$ per-batch max-abs threshold from $20/20$ to $14/20$ (maxima $4.469$ vs.\ $0.017$; $315$ vs.\ $320$ top-1 matches), indicating that the faster truncation trades numerical and token-level accuracy for latency.
 
-In the earlier seven-record resident A/B comparison before the LayerNorm optimizations, bitsliced AES preserves all 902,408,914 counter blocks per request along with the AES-128 key schedule, counter layout, mask order, and communication paths, producing identical output for any given key and counter~\cite{aesdata}. Because separate benchmark sessions generate fresh pairwise keys at startup (whereas the seven records per variant can come from one or more independent sessions rather than seven distinct sessions), identical key values across the timed variants are not evidenced. Differential tests matched scalar AES across 131,978 counter blocks on each architecture (V100 and A100), covering carries, tails, and unaligned starts across local and outgoing buffers.
+On Small, PUMA ($453.115\,\mathrm{ms}$) and PUMA-shared ($453.661\,\mathrm{ms}$) GeLU ran to completion with matching argmax, yet neither passed the $0.02$ full-logit threshold ($0/20$ batches; max abs $0.080$). For scale and profiling context, reproducing the historic one-block diagnostic ($\tanh$/comparison) in the current window yields $152.131\,\mathrm{ms}$ MPC against its own $2.411\,\mathrm{ms}$ resident single-GPU one-hot denominator, separate from 12-layer Small and the headline PyTorch gather.
 
-Request P50 drops from 6,674.18 to 4,175.50\,ms (37.4\% less latency, 1.60$\times$ speedup), while P2 CUDA-event PRG and exchange drops from 2,547.13 to 159.73\,ms (15.95$\times$, 38.16\% to 3.83\% of wall time). A mask-only A/B/A diagnostic (2 warmups, 5 timed per phase) measured 2,546.60\,ms full, 162.86\,ms skipping 10 rounds, and 2,547.50\,ms restored. Subtracting 162.86\,ms from the 2,547.04\,ms pooled full median leaves 2,384.18\,ms (93.61\% of former PRG time, 35.72\% of original request time), identifying AES rounds as the dominant cost on the scalar PRG critical path while bundling indexing, memory, exchange, and sync inside the remainder rather than pure network time. Neither that delta nor PRG speedup equals end-to-end gain, and neither resident speedup transfers directly to host-origin runs.
+Transport ablations compare the CUDA VMM mailbox with graph memcpy, device copy-plus-publish, and a topology-selected hybrid. Historical native NVSHMEM~3.3.9 full 3-PE symmetric heaps expose pairwise mailboxes to the third worker, and SPU~0.9.3b0 cannot begin from GPU-resident shares because its host-share runtime offloads selected matmuls, precluding measured same-contract backends. On GPT-2 Large across three containers with the same variant-worker binary, first-use plan policy, bitsliced AES, native-gather baseline, and two warmups plus 20 formal runs each, all pass at P50 1528.92~ms (local per-endpoint masks, plain CUDA VMM peer copy), 1494.08~ms (local masks, hybrid), and 1513.18~ms (paired-mask division, same hybrid). Cutting redundant AES block work establishes no latency gain, and exchanging the half-stream did not improve median wall time in this matched control.
 
-\subsection{Operator breakdown and profiling boundaries}
+\subsection{Stage Breakdown}\label{sec:stage-breakdown}
 
-Table~\ref{tab:operator-breakdown} reports the operator profile of the optimized ten-step plan with bitsliced AES. For each category, we sum the P2 CUDA-event intervals within each request and report the median over 20 formal requests after two warmups. The percentage column gives each median as a share of median request latency. The P2 plan contains 787,744 commands and 1,494 timed intervals. Every request reproduced all 17 reference token IDs. P2 intervals include peer waits. The four indented projection rows partition the block dense aggregate. The LM head is counted separately~\cite{papertables}.
+We profile the Medium row of Table~\ref{tab:resident-forward} (24 blocks, two length-8 sequences, fused first-use plans) with identical synthetic weights and two alternating inputs on three GPUs for HPC-MPC and one GPU for PyTorch FP32 with native embedding gather~\cite{mediumprofile}. Each forward returns 804,112 logits without token selection. After two warmups, all 20 formal requests in each MPC session met the 0.02 maximum absolute error threshold across all logits.
 
-With bitsliced AES, the median ten-step LayerNorm interval is 539.55\,ms, compared with 647.06\,ms for masked softmax and 581.66\,ms for token and position embedding. Together their medians account for 50.93\% of median request time.
-
-Table~\ref{tab:resident-decode} measures the optimized plan with CUDA events only at the PRG boundaries. Table~\ref{tab:operator-breakdown} profiles the same plan with events at every operator boundary. Each plaintext backend interleaves four synchronized operator profiles and four uninstrumented controls after two warmups. The control medians were 97.90 and 3,441.89\,ms for PyTorch and Flax, respectively. The PyTorch CUDA column reports Kineto kernel activity and excludes device idle time and CPU scheduling.
+In Table~\ref{tab:medium-model-stages}, the four block projections form the largest model-stage subtotal in both profiles. They take 104.19~ms in HPC-MPC and 9.33~ms in PyTorch, accounting for 20.46\% and 32.44\% of their respective profiled request times. GeLU takes 57.71~ms (11.33\%) versus 0.48~ms (1.69\%), and masked one-hot embedding takes 25.44 versus 0.12~ms for native gather. MPC separates first-use D2D copies and counts D2H in reveal, whereas PyTorch D2H lies in ``Outside measured intervals.''
 
 \begin{table}[H]
 \centering
 \small
-\setlength{\tabcolsep}{4.5pt}
-\caption{Ten-step resident GPT-2 Small operator breakdown with bitsliced AES, in milliseconds (2 warmups, 20 formal MPC requests on P2 CUDA events, four instrumented and four control plaintext runs interleaved per backend, and Kineto PyTorch CUDA activity)~\cite{papertables}.}
-\label{tab:operator-breakdown}
-\begin{tabular}{@{}lrrrrr@{}}
+\caption{GPT-2 Medium single-forward latency breakdown by model stage on V100-SXM2, delimited by CUDA events for MPC on P2 and PyTorch FP32. Percentages divide each category median by that run's instrumented request wall median, and the four indented projections partition the dense subtotal. Rate is HPC-MPC over PyTorch latency computed from unrounded medians, with dashes indicating a missing comparator.}
+\label{tab:medium-model-stages}
+\begin{tabular}{lrrrrr}
 \toprule
-\shortstack[l]{Operator or stage} &
-\shortstack[r]{Bitsliced\\MPC} &
-\shortstack[r]{Bitsliced\\(\%)} &
-\shortstack[r]{PyTorch\\sync} &
-\shortstack[r]{Flax\\sync} &
-\shortstack[r]{PyTorch\\CUDA} \\
+ & \multicolumn{2}{c}{HPC-MPC (P2)} & \multicolumn{2}{c}{PyTorch FP32} &  \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Model stage & ms & \% & ms & \% & rate \\
 \midrule
-PRG mask gen.\ and exchange & 157.33 & 4.53 & -- & -- & -- \\
-D2D resident shares & 5.62 & 0.16 & -- & -- & -- \\
-LayerNorm (250 calls) & 539.55 & 15.54 & 15.52 & 922.37 & 1.24 \\
-Token and pos.\ embedding & 581.66 & 16.75 & 1.10 & 33.62 & 0.11 \\
-Masked softmax (120) & 647.06 & 18.64 & 31.61 & 327.36 & 3.02 \\
-Block dense aggregate (480) & 541.41 & 15.59 & 43.14 & 1{,}340.58 & 11.85 \\
-\quad QKV projections & 92.03 & 2.65 & 10.11 & 332.68 & 2.81 \\
-\quad Attention output & 74.23 & 2.14 & 10.34 & 338.15 & 1.58 \\
-\quad MLP up & 96.72 & 2.79 & 10.31 & 329.66 & 3.55 \\
-\quad MLP down & 278.47 & 8.02 & 12.46 & 340.10 & 3.90 \\
-$QK^\top$ and scaling & 197.57 & 5.69 & 16.45 & 234.14 & 0.75 \\
-$PV$ and head merge & 162.72 & 4.69 & 13.00 & 68.20 & 0.83 \\
-GeLU & 276.83 & 7.97 & 6.37 & 96.45 & 0.38 \\
-LM head (10) & 119.26 & 3.43 & 3.39 & 20.14 & 2.72 \\
-Token select, concat., pack & 228.93 & 6.59 & 1.28 & 24.27 & 0.32 \\
-Residual adds & 1.74 & 0.05 & 8.55 & 24.80 & 0.52 \\
-Graph setup within batch & 0.33 & 0.01 & -- & -- & -- \\
-Reveal, decode, and return & 0.60 & 0.02 & -- & -- & -- \\
-Other wall time & 11.61 & 0.33 & 31.71 & 444.41 & -- \\
-Unattributed CUDA activity & -- & -- & -- & -- & 1.40 \\
+Token and position embedding & 25.44 & 4.99 & 0.12 & 0.43 & $206.99\times$ \\
+GeLU & 57.71 & 11.33 & 0.48 & 1.69 & $119.03\times$ \\
+LM head & 20.99 & 4.12 & 0.40 & 1.40 & $52.17\times$ \\
+LayerNorm (49) & 67.12 & 13.18 & 3.32 & 11.54 & $20.24\times$ \\
+$PV$ and head merge & 48.69 & 9.56 & 3.01 & 10.49 & $16.15\times$ \\
+$QK^\top$ and scaling & 58.46 & 11.48 & 3.81 & 13.25 & $15.35\times$ \\
+Masked softmax (24) & 72.17 & 14.17 & 5.48 & 19.05 & $13.18\times$ \\
+Outside measured intervals & 11.01 & 2.16 & 0.98 & 3.41 & $11.25\times$ \\
+Block dense projections (96) & 104.19 & 20.46 & 9.33 & 32.44 & $11.17\times$ \\
+\quad QKV & 19.28 & 3.79 & 2.45 & 8.52 & $7.87\times$ \\
+\quad Attention output & 14.47 & 2.84 & 2.16 & 7.53 & $6.68\times$ \\
+\quad MLP up & 20.49 & 4.02 & 2.46 & 8.57 & $8.32\times$ \\
+\quad MLP down & 49.94 & 9.81 & 2.25 & 7.82 & $22.21\times$ \\
+Graph or mask setup & 0.05 & 0.01 & 0.13 & 0.44 & $0.39\times$ \\
+Residual additions & 0.35 & 0.07 & 1.69 & 5.88 & $0.21\times$ \\
+PRG generation and exchange & 26.22 & 5.15 & -- & -- & -- \\
+Resident share copies & 16.45 & 3.23 & -- & -- & -- \\
+Reveal, decode and host transfer & 0.48 & 0.09 & -- & -- & -- \\
 \midrule
-Whole wall / sum CUDA & 3{,}472.03 & 100.00 & 172.11 & 3{,}536.34 & 23.10 \\
+Profiled request & 509.31 & 100.00 & 28.74 & 100.00 & $17.72\times$ \\
+Uninstrumented request & 507.83 & -- & 20.89 & -- & $24.31\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:medium-interface-stages} times caller-visible ABY3 HAL ops entering lowering (keeping generic tensor ops and charging BOLT expansion once to \texttt{gelu\_a}) alongside native ATen CUDA stream-event dispatch. P2 spans include peer waits, while ATen includes dispatch gaps and metadata views. Fine instrumentation perturbs wall time---the MPC request rises from 507.83 to 637.17~ms (27,401 intervals, 91,424 commands) and FP32 from 20.89 to 53.25~ms---so these intervals describe the instrumented execution.
+
+On P2, \texttt{matmul\_aa} (151.00~ms, 23.70\%), \texttt{trunc\_a} (86.93~ms, 13.64\%), and \texttt{gelu\_a} (57.37~ms, 9.00\%) lead interface time, while FP32 \texttt{linear} and \texttt{matmul} total 18.54~ms (34.81\%) without a standalone rescaling step. An independent Kineto trace attributes 4.41 of 6.33~ms device activity (69.56\%) to \texttt{addmm}/\texttt{mm}/\texttt{bmm}, distinguishing dispatch intervals from active kernel time.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{GPT-2 Medium single-forward latency by HAL and ATen interface. Percentages use the instrumented request wall median for each backend. Call counts, tensor shapes, and lowering can differ. The matrix family compares \texttt{matmul\_aa} with \texttt{linear} plus \texttt{matmul}, with indented rows showing the components of each matrix or elementwise multiplication total. Each subtotal is summed per request before taking the median. Unpaired interfaces are ranked independently.}
+\label{tab:medium-interface-stages}
+\begin{tabular}{@{}lrr@{\hspace{1.65em}}lrr@{}}
+\toprule
+\multicolumn{3}{c}{HPC-MPC (\texttt{hal.} prefix omitted)} & \multicolumn{3}{c}{PyTorch FP32 (\texttt{aten::} prefix omitted)} \\
+\cmidrule(lr){1-3} \cmidrule(lr){4-6}
+HAL interface & ms & \% & ATen operation & ms & \% \\
+\midrule
+\texttt{matmul\_aa} & 151.00 & 23.70 & \texttt{linear} + \texttt{matmul} & 18.54 & 34.81 \\
+ &  &  & \quad \texttt{linear} & 12.10 & 22.72 \\
+ &  &  & \quad \texttt{matmul} & 6.44 & 12.10 \\
+\texttt{gelu\_a} & 57.37 & 9.00 & \texttt{gelu} & 1.28 & 2.40 \\
+Share multiplications & 27.83 & 4.37 & \texttt{mul} & 2.10 & 3.94 \\
+\quad \texttt{mul\_aa} & 17.73 & 2.78 &  &  & \\
+\quad \texttt{mul\_a1b} & 5.36 & 0.84 &  &  & \\
+\quad \texttt{mul\_ap} & 4.75 & 0.74 &  &  & \\
+\texttt{reshape} & 26.94 & 4.23 & \texttt{reshape} & 2.84 & 5.34 \\
+\texttt{slice} & 26.49 & 4.16 & \texttt{slice} & 1.54 & 2.89 \\
+\texttt{transpose} & 18.70 & 2.93 & \texttt{transpose} & 2.20 & 4.13 \\
+\texttt{add\_aa} & 12.76 & 2.00 & \texttt{add} & 3.30 & 6.20 \\
+\midrule
+\texttt{trunc\_a} & 86.93 & 13.64 & \texttt{layer\_norm} & 5.36 & 10.08 \\
+\texttt{constant} & 14.41 & 2.26 & \texttt{masked\_fill} & 2.45 & 4.61 \\
+\texttt{msb\_a2b} & 11.87 & 1.86 & \texttt{sum} & 1.92 & 3.61 \\
+\texttt{xor\_bb} & 9.73 & 1.53 & \texttt{amax} & 1.81 & 3.40 \\
+\texttt{b2a} & 9.23 & 1.45 & \texttt{where} & 1.71 & 3.21 \\
+\texttt{a2b} & 9.22 & 1.45 & \texttt{sub} & 1.49 & 2.79 \\
+\texttt{and\_bb} & 8.70 & 1.36 & \texttt{div} & 1.42 & 2.67 \\
+\texttt{rshift\_b} & 8.33 & 1.31 & \texttt{exp} & 1.37 & 2.57 \\
+\texttt{concatenate} & 5.97 & 0.94 & \texttt{permute} & 1.17 & 2.20 \\
+\texttt{and\_bp} & 5.62 & 0.88 & \texttt{unbind} & 1.12 & 2.10 \\
+\texttt{lshift\_b} & 5.47 & 0.86 & \texttt{to} & 1.01 & 1.89 \\
+\texttt{broadcast\_to} & 4.32 & 0.68 & \texttt{arange} & 0.13 & 0.24 \\
+\texttt{one\_hot\_a} & 1.74 & 0.27 & \texttt{embedding} & 0.10 & 0.19 \\
+\texttt{rsqrt\_factors\_b} & 0.46 & 0.07 & \texttt{unsqueeze} & 0.08 & 0.15 \\
+\texttt{public} & 0.25 & 0.04 & \texttt{lt} & 0.07 & 0.13 \\
+\texttt{p2a} & 0.01 & $<0.01$ & \texttt{detach} & 0.06 & 0.11 \\
+ &  &  & \texttt{resolve\_conj} & 0.03 & 0.06 \\
+ &  &  & \texttt{resolve\_neg} & 0.03 & 0.06 \\
+\midrule
+PRG and exchange & 26.22 & 4.12 &  &  & \\
+Resident share copies & 16.49 & 2.59 &  &  & \\
+Reveal and return & 0.48 & 0.08 &  &  & \\
+Outside intervals & 90.64 & 14.23 & Outside intervals & 0.11 & 0.20 \\
+\midrule
+Profiled request & 637.17 & 100.00 & Profiled request & 53.25 & 100.00 \\
+Uninstrumented & 507.83 & -- & Uninstrumented & 20.89 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \FloatBarrier
+
+\subsection{Matched bitsliced AES ablation}
+
+In the earlier seven-record resident A/B comparison before the LayerNorm optimizations, bitsliced AES preserves all 902,408,914 counter blocks per request along with the AES-128 key schedule, counter layout, mask order, and communication paths, producing identical output for any given key and counter~\cite{aesdata}. Because separate benchmark sessions generate fresh pairwise keys at startup (whereas the seven records per variant can come from one or more independent sessions rather than seven distinct sessions), identical key values across the timed variants are not evidenced. Differential tests matched scalar AES across 131,978 counter blocks on each architecture (V100 and A100), covering carries, tails, and unaligned starts across local and outgoing buffers.
+
+In that historical seven-request comparison, request P50 dropped from 6,674.18 to 4,175.50\,ms (37.4\% less latency, 1.60$\times$ speedup), while P2 CUDA-event PRG and exchange dropped from 2,547.13 to 159.73\,ms (15.95$\times$, 38.16\% to 3.83\% of wall time). A mask-only A/B/A diagnostic (2 warmups, 5 timed per phase) measured 2,546.60\,ms full, 162.86\,ms skipping 10 rounds, and 2,547.50\,ms restored. Subtracting 162.86\,ms from the 2,547.04\,ms pooled full median leaves 2,384.18\,ms (93.61\% of former PRG time, 35.72\% of original request time), identifying AES rounds as the dominant cost on the scalar PRG critical path while bundling indexing, memory, exchange, and sync inside the remainder rather than pure network time. Neither that delta nor PRG speedup equals end-to-end gain, and neither resident speedup transfers directly to host-origin runs.
+
+\FloatBarrier
 \section{Limitations}\label{sec:limitations}
 
-Device memory on 32~GiB V100 GPUs remains a practical scaling constraint because each party holds two replicated shares of model parameters, masks, and intermediate activations on one GPU. On GPT-2 Large, the eager-copy resident plan ran out of device memory during CUDA graph instantiation before any timed batches; first-use scheduling of consumed P1 weight-share copies removed $11{,}355{,}207{,}680$\,bytes from the temporary arena per GPU and the latest first-use run peaked at $20,980$\,MiB, yet scaling to larger models, longer contexts, or KV-cache state still motivates tighter tensor lifetime reuse and reduced intermediate materialization before turning to offloading or multi-GPU sharding per party.
+Device memory on 32~GiB V100 GPUs remains a practical scaling constraint because each party holds two replicated shares of model parameters, masks, and intermediate activations on one GPU. On GPT-2 Large, the eager-copy resident plan ran out of device memory during CUDA graph instantiation before any timed batches; first-use scheduling of consumed P1 weight-share copies reduced the fused plan's temporary arena by 9.48--9.49\,GiB per GPU and the latest first-use run peaked at $20,808$\,MiB, yet scaling to larger models, longer contexts, or KV-cache state still motivates tighter tensor lifetime reuse and reduced intermediate materialization before turning to offloading or multi-GPU sharding per party.
 
 Measured bottlenecks represent optimization priorities rather than a fundamental latency floor, and measurements do not mandate a single engineering choice. Production deployments that invoke the unbenchmarked raw-host request path still incur per-request staging, upload, and sharing costs, whereas the GPU-resident benchmarks isolate device-side execution through host-readable outputs. Integrating bitsliced AES into the production build, adding KV-cache support, and reducing cross-party synchronization remain candidate improvements whose net end-to-end gain requires direct measurement because integration overheads and compute-communication overlap are not isolated.
 
-In the updated ten-step pretrained GPT-2 Small profile with bitsliced AES, LayerNorm, masked softmax, and combined token+position embedding together account for 50.93\% of request time. Because that combined interval reflects interactive comparisons, frequent round synchronization across LayerNorm and truncation, and combined token-plus-position embedding work rather than masked lookup alone, future protocol and memory research can target fewer softmax comparison rounds, lower memory footprints for private embeddings and activations, and reduced synchronization across LayerNorm and truncation stages while preserving $[-2^{62}, 2^{62})$ bounds for \texttt{TruncPrSp}.
+The stage profiles in Section~\ref{sec:stage-breakdown} cover one synthetic Medium forward pass at batch size 2 and sequence length 8. The pretrained ten-step request in Table~\ref{tab:resident-decode} has a different model size, batch shape, and decode depth. Estimating the effect of a protocol or kernel change on that workload requires a separate end-to-end measurement.
 
-Numerical drift arises from \texttt{FM64/fxp18} fixed-point scaling, approximate nonlinear protocols, and stochastic rounding rather than from ABY3 replication altering arithmetic semantics. In the synthetic single-forward suite (Table~\ref{tab:resident-forward}), full-logit verification across 20 formal batches per size showed bounded maximum absolute errors up to $0.0176$ and at least $310/320$ top-1 token matches, validating numerical agreement only on those synthetic weights and alternating inputs. In the pretrained Small ten-step decode, token agreement with the reference was checked over seven repeats of one fixed prompt without perplexity or multi-prompt evaluations, establishing numerical agreement only within that test scope rather than generation quality across arbitrary prompts.
+In the original Table~\ref{tab:resident-forward} evaluation across 20 formal batches per size, the largest absolute error is approximately $0.0175$ with at least $310/320$ top-1 matches. A fresh Medium model-stage profile records $309/320$ top-1 matches with a maximum absolute error of $0.01814$. These differences arise from FM64/fxp18 arithmetic, approximations, and stochastic truncation, which permits different sessions to differ. Seven repeats of one pretrained prompt agree on ten new tokens, and together these measurements provide limited accuracy evidence.
 
 Trust and hardware scope remain narrow. Both HPC-MPC inference benchmark suites co-locate P1, P2, and P3 (internal ranks 0, 1, and 2) on one server, where CUDA VMM mailbox import required exposing all three GPUs to every container after single-GPU isolation failed. Security in this co-located deployment therefore assumes a trusted single host, private pairwise channels, and at most one semi-honest corrupt party, without hardware isolation, constant-time guarantees, or formal equivalence and implementation security proofs. The GPU-resident three-party inference setup targets Alibaba Cloud NVLink V100-SXM2 GPUs (with both the three-container single-forward runs and archived ten-step inference timings collected on V100 only), while standalone bitsliced AES equivalence checks over 131,978 counter blocks ran on V100 and A100.
 
-Evaluated scope covers only short-context GPT-2 inference under topology-specific hybrid transport thresholds, excluding KV-cache, concurrent serving, newer accelerators, multi-host links, and training. Under the unified GPU-resident timing boundary, the matched first-use bitsliced single-forward suite reaches $32.46\times$--$42.78\times$ PyTorch FP32 P50 latency across Small, Medium, and Large while fitting Large within 32\,GiB V100 memory. Under the same timing boundary, pretrained Small ten-step decoding takes 37.89$\times$ the PyTorch median. Standalone single-forward synthetic suites and multi-step pretrained decoding therefore differ in model state, batch geometry, decode depth, and copy-scheduling plan rather than timing boundary. Archived ten-step resident profiling points directly to PRG generation and exchange under scalar AES, and---once bitsliced AES is applied---to LayerNorm, masked softmax, combined embedding, synchronization, and device memory as the main optimization opportunities.
+Evaluated scope covers only short-context GPT-2 inference under topology-specific hybrid transport thresholds, excluding KV-cache, concurrent serving, newer accelerators, multi-host links, and training. Under the unified GPU-resident timing boundary, the matched first-use bitsliced single-forward suite (Table~\ref{tab:resident-forward}) reaches $21.26\times$--$28.33\times$ PyTorch FP32 P50 latency across Small, Medium, and Large while fitting Large within 32\,GiB V100 memory. Under the same timing boundary, pretrained Small ten-step decoding (Table~\ref{tab:resident-decode}) takes $25.51\times$ the PyTorch median.
 \FloatBarrier
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
@@ -545,13 +564,14 @@ Evaluated scope covers only short-context GPT-2 inference under topology-specifi
 
 \bibitem{resdata} HPC-MPC. Resident GPT-2 Small ten-step decode. \path{experiments/resident-gpt2/}, files \path{torch.json}, \path{flax.json}, \path{mpc.json}, and \path{bitsliced/results.json}.
 
-\bibitem{profiledata} HPC-MPC. Resident GPT-2 Small per-operator event intervals, medians, and plaintext profiles. \path{experiments/AES-Bitsliced-Opt/operator-summary.json}, \path{experiments/AES-Bitsliced-Opt/stages.tsv.gz}, and \path{experiments/resident-gpt2/profile/}.
-
 \bibitem{papertables} HPC-MPC. Matched December 3 reruns of the single-forward and ten-step profiles. \path{experiments/resident-gpt2/profile/layernorm/paper-tables/}.
 
 \bibitem{lnopt} HPC-MPC. LayerNorm protocol validation and matched division and reciprocal-square-root ablations. \path{experiments/resident-gpt2/profile/layernorm/}.
 
 \bibitem{aesdata} HPC-MPC. Matched AES implementations and round-elision diagnostic. \path{experiments/AES-Bitsliced-Opt/README.md} and \path{experiments/resident-gpt2/profile/prg-aes-rounds.json}.
 \bibitem{spuwindow} HPC-MPC. Secure SPU ten-step decode, per-party timestamps and output checks. \path{experiments/spu-gpt2-comparison/table4-results.json}.
+\bibitem{mediumprofile} GPT-2 Medium single-forward stage and interface breakdown archive and summarizer, \path{experiments/resident-gpt2/single-forward/medium-breakdown/measurements.zip} (three-party NVLink Tesla V100-SXM2 HPC-MPC and single-V100 PyTorch FP32 sessions, seed-63 synthetic weights, $[2,8]$ inputs, 2 warmups and 20 measured requests per session).
+
+\bibitem{fusiondata} HPC-MPC. Local kernel fusion measurements. Single-forward requests and plan audits in \path{experiments/resident-gpt2/single-forward/communication-fusion/measurements.zip} and ten-step requests in \path{experiments/resident-gpt2/profile/layernorm/paper-tables/table4-fused.json}.
 \end{thebibliography}
 \end{document}

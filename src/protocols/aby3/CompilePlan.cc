@@ -2,6 +2,8 @@
 
 #include "src/protocols/aby3/PlanArena.h"
 
+#include "src/protocols/aby3/FusePlan.h"
+
 #include <algorithm>
 #include <limits>
 #include <filesystem>
@@ -171,12 +173,15 @@ public:
              {masks[peer], table, scalar(tiles.size()), scalar(blocks),
               deviceBatch, key});
     }
+    std::vector<size_t> commandAt(graph.nodes.size() + 1);
     for (NodeId id = 0; id < graph.nodes.size(); ++id) {
+      commandAt[id] = program.commands.size();
       if (std::holds_alternative<Transfer>(graph.nodes[id].op))
         transfer(id);
       else if (graph.nodes[id].party == rank)
         local(id, random);
     }
+    commandAt.back() = program.commands.size();
     auto result = graph.privateOutputs.at(0);
     Arg src{}, host{};
     U size = 0;
@@ -199,6 +204,16 @@ public:
         kernel(Op::Publish, 1, {inSignal[peer], deviceBatch}, 1);
     if (rank == 1)
       copy(host, src, size);
+    std::vector<std::pair<size_t, size_t>> ranges;
+    for (const auto &step : graph.steps) {
+      const auto &k = step.kernel;
+      if (k == "hal.matmul_aa" || k == "hal.trunc_a" || k == "hal.msb_a2b" ||
+          k == "hal.transpose" || k == "hal.slice" || k == "hal.reshape" ||
+          k == "hal.mul_aa" || k == "hal.mul_a1b" || k == "hal.b2a" ||
+          k == "hal.a2b")
+        ranges.emplace_back(commandAt.at(step.begin), commandAt.at(step.end));
+    }
+    fusion::apply(program, ranges);
     arena.relocate(program, storage.buffer);
     return std::move(program);
   }

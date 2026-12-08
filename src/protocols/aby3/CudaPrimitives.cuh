@@ -62,6 +62,75 @@ __global__ void layout(uint64_t *out, const uint64_t *in, size_t count, Layout m
   for (size_t i = firstIndex(); i < count; i += stride()) out[i] = in[map.source(i)];
 }
 
+template <bool boolean>
+__global__ void maskedProduct(uint64_t *out, const uint64_t *x0,
+                              const uint64_t *x1, const uint64_t *y0,
+                              const uint64_t *y1, const uint64_t *next,
+                              const uint64_t *prev, size_t count) {
+  for (size_t i = firstIndex(); i < count; i += stride()) {
+    if constexpr (boolean)
+      out[i] = (x0[i] & (y0[i] ^ y1[i])) ^ (x1[i] & y0[i]) ^ next[i] ^ prev[i];
+    else
+      out[i] = x0[i] * (y0[i] + y1[i]) + x1[i] * y0[i] + next[i] - prev[i];
+  }
+}
+
+__global__ void maskedMatmul(uint64_t *out, const uint64_t *x0,
+                             const uint64_t *x1, const uint64_t *y0,
+                             const uint64_t *y1, const uint64_t *next,
+                             const uint64_t *prev, size_t count, size_t cols,
+                             size_t inner) {
+  for (size_t i = firstIndex(); i < count; i += stride()) {
+    size_t row = i / cols, col = i % cols;
+    uint64_t sum = 0;
+    for (size_t k = 0; k < inner; ++k) {
+      auto y = y0[k * cols + col];
+      sum += x0[row * inner + k] * (y + y1[k * cols + col]) +
+             x1[row * inner + k] * y;
+    }
+    out[i] = sum + next[i] - prev[i];
+  }
+}
+
+// Two replicated components share tile coordinates. Padding lets warps
+// read a column from shared memory while global loads and stores stay
+// contiguous.
+__global__ void transposePair(uint64_t *aOut, uint64_t *bOut, const uint64_t *a,
+                              const uint64_t *b, size_t count, Layout map) {
+  __shared__ uint64_t tileA[32][33], tileB[32][33];
+  const size_t rows = map.dimensions[1], cols = map.dimensions[0];
+  const size_t across = (cols + 31) / 32, down = (rows + 31) / 32;
+  unsigned x = threadIdx.x % 32, y = threadIdx.x / 32;
+  for (size_t tile = blockIdx.x; tile < across * down; tile += gridDim.x) {
+    size_t r = 32 * (tile / across), c = 32 * (tile % across);
+    for (unsigned j = y; j < 32; j += blockDim.x / 32) {
+      if (r + j < rows && c + x < cols) {
+        size_t index = (r + j) * cols + c + x;
+        tileA[j][x] = a[index];
+        tileB[j][x] = b[index];
+      }
+    }
+    __syncthreads();
+    for (unsigned j = y; j < 32; j += blockDim.x / 32) {
+      if (c + j < cols && r + x < rows) {
+        size_t index = (c + j) * rows + r + x;
+        aOut[index] = tileA[x][j];
+        bOut[index] = tileB[x][j];
+      }
+    }
+    __syncthreads();
+  }
+}
+
+__global__ void layoutPair(uint64_t *aOut, uint64_t *bOut, const uint64_t *a,
+                           const uint64_t *b, size_t n, Layout map) {
+  for (size_t i = firstIndex(); i < n; i += stride()) {
+    size_t index = map.source(i);
+    aOut[i] = a[index];
+    bOut[i] = b[index];
+  }
+}
+
 __global__ void concatenate(uint64_t *out, const uint64_t *a, const uint64_t *b,
                             size_t count, Join join) {
   for (size_t i = firstIndex(); i < count; i += stride()) out[i] = join.get(i, a, b);

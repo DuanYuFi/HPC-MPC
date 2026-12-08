@@ -119,6 +119,7 @@ class Builder {
         }
         continue;
       }
+      auto begin = graph_.nodes.size();
       auto name = op.getName().getStringRef();
       if (op.getNumResults() != 1)
         throw std::runtime_error("expected single-result ABY3 instruction: " + name.str());
@@ -224,7 +225,7 @@ class Builder {
         throw std::runtime_error("unsupported ABY3 instruction " + name.str());
       }
       values[op.getResult(0)] = shares;
-      graph_.steps.push_back({name.str(), shares});
+      graph_.steps.push_back({name.str(), shares, begin, graph_.nodes.size()});
     }
     return std::move(graph_);
   }

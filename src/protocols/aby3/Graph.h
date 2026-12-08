@@ -47,6 +47,7 @@ struct Node {
 struct ProtocolStep {
   std::string kernel;
   Replicated result;
+  NodeId begin{}, end{};
 };
 
 struct ProtocolGraph {

@@ -5,7 +5,7 @@ package(default_visibility = ["//visibility:public"])
 cc_library(
     name = "graph",
     srcs = ["Graph.cc"],
-    hdrs = ["Graph.h", "Local.h", "Encode.h", "Plan.h", "PublicDivision.h"],
+    hdrs = ["Graph.h", "Local.h", "Encode.h", "Plan.h", "Phase.h", "PublicDivision.h"],
 )
 
 cc_library(
@@ -25,7 +25,7 @@ cc_library(
 cc_library(
     name = "lower",
     srcs = ["Bindings.cc", "Lower.cc", "CompilePlan.cc"],
-    hdrs = ["Bindings.h", "Lower.h", "CompilePlan.h"],
+    hdrs = ["Bindings.h", "Lower.h", "CompilePlan.h", "FusePlan.h"],
     deps = [
         ":graph",
         ":plan_arena",

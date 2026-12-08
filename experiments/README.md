@@ -6,14 +6,14 @@ GPT-2 推理从输入和权重已在 GPU 显存中就绪时开始计时。HPC-MP
 
 | 任务 | 工作负载与记录 |
 |---|---|
-| 十步贪心解码 | GPT-2 Small，batch 1，固定 7-token prompt，无 KV cache，输出完整 17 个 token ID 和末步 logits。[三后端逐请求结果](resident-gpt2/README.md) · [算子剖析](resident-gpt2/profile/README.md) · [bitsliced AES 对照](AES-Bitsliced-Opt/README.md) |
-| 单次前向 | GPT-2 Small / Medium / Large，batch 2，序列长 8，输出完整 logits。各规格的明文、MPC 延迟和精度见[单次前向实测结果](resident-gpt2/single-forward/RESULTS.md)。十步解码的 45.58× 对应上一行工作负载。 |
+| 十步贪心解码 | GPT-2 Small，batch 1，固定 7-token prompt，无 KV cache。融合内核的 HPC-MPC 请求 P50 为 2,336.43 ms，是 PyTorch FP32 的 25.51×。[十步解码结果](resident-gpt2/README.md) · [历史算子剖析](resident-gpt2/profile/README.md) · [bitsliced AES 对照](AES-Bitsliced-Opt/README.md) |
+| 单次前向 | GPT-2 Small / Medium / Large，batch 2，序列长 8。HPC-MPC 请求 P50 分别为 238.52、507.68、867.26 ms。[单次前向实测结果](resident-gpt2/single-forward/RESULTS.md) · [局部内核融合消融](resident-gpt2/single-forward/communication-fusion/README.md) |
 
 下列历史 GPT-2 文件保留正确性、显存、协议工作量和硬件验收数据。旧计时样本及由其计算的倍率已移除。
 
 ## 与 SPU 的对照实验
 
-相同 checkpoint 和 prompt 的十步解码中，HPC-MPC 正式批的 200 个新 token、SPU 0.9.3b0 CUDA ABY3 正式批的 10 个新 token 均与 Flax 参考一致。SPU 密态实现持有主机份额，当前无同口径的驻留推理耗时。[逐批误差、环境与代码](spu-gpt2-comparison/README.md)
+相同 checkpoint 和 prompt 的十步解码中，HPC-MPC 融合版与 SPU 0.9.3b0 CUDA ABY3 均得到 70/70 个与参考一致的新 token。SPU 的 100,182.74 ms P50 使用主机份额的协议窗口，输入分发和输出重构在计时之外。[SPU 协议窗口原始数据](spu-gpt2-comparison/table4-results.json) · [环境与复现代码](spu-gpt2-comparison/README.md)
 
 ## 三容器 GPT-2 推理
 
@@ -43,7 +43,7 @@ GPT-2 推理从输入和权重已在 GPU 显存中就绪时开始计时。HPC-MP
 
 ## GPT-2 算子开销剖析
 
-历史 12 层 Small 计划按算子统计 AES 块、定向消息和有效载荷。数值校验和计划哈希随记录保留。[计划工作量](gpt2-operator-profile/README.md) · [驻留十步解码算子计时](resident-gpt2/profile/README.md)
+Medium 单次前向分别按模型阶段和 ABY3 HAL 接口记录 P2 耗时，并与 PyTorch FP32 对照。技术报告 Table 4 和 Table 5 给出完整分布。[原始计时](resident-gpt2/single-forward/medium-breakdown/measurements.zip) · [复算脚本](resident-gpt2/single-forward/medium-breakdown/summarize.py) · [历史 Small 计划工作量](gpt2-operator-profile/README.md) · [历史十步逐算子计时](resident-gpt2/profile/README.md)
 
 ## CUDA IPC 与 NVSHMEM 混合收发对照
 

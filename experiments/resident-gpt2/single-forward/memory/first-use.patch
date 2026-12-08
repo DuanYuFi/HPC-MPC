@@ -6,11 +6,11 @@
 +#include "experiments/resident-gpt2/single-forward/memory/FirstUse.h"
  #include "src/protocols/aby3/PlanArena.h"
  
- #include <algorithm>
-@@ -213,6 +214,7 @@
-         kernel(Op::Publish, 1, {inSignal[peer], deviceBatch}, 1);
-     if (rank == 1)
-       copy(host, src, size);
+ #include "src/protocols/aby3/FusePlan.h"
+@@ -214,6 +215,7 @@
+         ranges.emplace_back(commandAt.at(step.begin), commandAt.at(step.end));
+     }
+     fusion::apply(program, ranges);
 +    deferWeightCopies(program, inputs);
      arena.relocate(program, storage.buffer);
      return std::move(program);
